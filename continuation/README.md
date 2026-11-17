@@ -69,3 +69,23 @@ distance-coverage tables, `figures/` (PNG + PDF + the CSV each figure plots), `r
   63 m), so it can remove the earliest true detections. This is reported, not corrected.
 * With min_fraction < 1 the sustained range can credit up to (1 − q) × window metres before the true
   onset (0.4 m for the 2 m / 0.8 primary).
+
+## Server continuation (Ubuntu, 2026-11-17)
+
+Environment: conda env `scdf` (Python 3.12.16, numpy 2.1.3, pandas 2.2.3, matplotlib, pytest);
+existing environments untouched. Tier A (24/24) and the synthetic tests reproduce on the server.
+
+STOP re-evaluation: `server_v1` (frozen v1 protocol) and `server_v2` (accepted, development-scene;
+**post-hoc** GT-only frame-eligibility rule that removes border-clipped signs). Details, commands and
+results: `docs/stop_reeval_server_v2.md`.
+
+New modules in `continuation/stop_eval/`:
+
+| File | Role |
+|---|---|
+| `eligibility.py` | GT-geometry-only eligibility rules (primary `gt_touches_border`, sensitivity `gt_border_and_aspect`) |
+| `eligibility_v2_frozen.json` | frozen rules + excluded-frame list + code/config hashes (written by `--freeze`, never overwritten) |
+| `run_stop_reeval_v2.py` | verifies the frozen file, gates on unfiltered parity, runs the unchanged v1 pipeline on eligible frames |
+| `compare_detectors.py` | post-hoc YOLO-vs-RF-DETR tables for one run (no threshold selection) |
+| `compare_versions.py` | manuscript vs v1 vs v2 (+ v2 frames at v1 thresholds) tables |
+| `sustained_truncation_sensitivity.py` | the v1 post-hoc check that motivated v2 |
