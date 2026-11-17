@@ -1,0 +1,43 @@
+{
+ "client_version": "0.9.16",
+ "server_version": "0.9.16",
+ "available_maps": [
+  "AnnotationColorLandscape",
+  "Town01",
+  "Town01_Opt",
+  "Town02",
+  "Town02_Opt",
+  "Town03",
+  "Town03_Opt",
+  "Town04",
+  "Town04_Opt",
+  "Town05",
+  "Town05_Opt",
+  "Town10HD",
+  "Town10HD_Opt"
+ ],
+ "carla_module": "/home/user1/miniconda3/envs/scdf-carla/lib/python3.12/site-packages/carla/__init__.py",
+ "map_load_s": 1.96,
+ "map": "Carla/Maps/Town10HD_Opt",
+ "poses_timed": 60,
+ "seconds": 13.73,
+ "poses_per_s_rgb+seg": 4.37,
+ "ticks_per_s": 8.74,
+ "seg_tags_present": [
+  1,
+  2,
+  3,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  20,
+  21,
+  22,
+  24,
+  25
+ ],
+ "rgb_mean": 66.292607421875
+}

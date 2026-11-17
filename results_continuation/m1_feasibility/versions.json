@@ -1,0 +1,8 @@
+{
+"carla_archive_sha256": "09e3ebb28df17962f0c997e66f4b914ad5ea6f1d6a6dbbf13c9f87eb38346d57",
+"carla_version_file": "0.9.16",
+"nvidia_driver": "595.91.07",
+"yolo26s_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+"scdf_carla_pip_freeze_sha256": "dd0cd6145fb085d17ee8b6ad8c4ae0d898373db91edf173e2042c0e552ff7b7e",
+"scdf_det_pip_freeze_sha256": "d719e701a3c99bcc2dcae3b3cbcbf3f9cc23e5b7b6df5ad279e44909c59d4b87"
+}

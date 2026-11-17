@@ -1,0 +1,12 @@
+town,x,y,intersection,nearest_signbox_to_trigger_m,traffic_sign_pixels_at_15m,approach_len_m,yaw_span_last_60m,junction_in_last_60m,yaw_span_last_40m,junction_in_last_40m,marked_frac_last_60m,other_stop_signs_in_view_at_45m
+Town05,-256.47,-0.3,0,8.85,1196,90.0,0.0,True,0.0,False,0.92,21
+Town05,-272.19,-15.06,0,7.8,1603,92.5,30.1,False,0.0,False,1.0,11
+Town05,-268.99,18.56,0,8.33,1257,87.3,33.1,False,0.0,False,1.0,9
+Town05,-261.01,17.97,0,5.94,1317,82.0,39.7,False,0.0,False,1.0,9
+Town05,42.7,136.7,1,5.94,1966,89.0,16.9,False,8.5,False,1.0,0
+Town05,142.23,6.05,2,5.94,1191,92.4,89.9,True,47.5,True,0.69,0
+Town05,-279.64,-15.16,0,5.94,1715,97.5,26.7,False,0.0,False,1.0,11
+Town05,-257.11,-8.83,0,5.94,1296,90.0,0.0,True,0.0,False,0.93,21
+Town10HD_Opt,35.35,53.6,3,6.3,1648,87.3,89.1,True,89.1,True,0.52,1
+Town10HD_Opt,26.1,75.15,3,6.76,2184,87.2,7.6,True,0.0,False,0.92,1
+Town10HD_Opt,57.45,61.15,3,6.34,1393,84.5,89.7,True,46.3,True,0.33,0

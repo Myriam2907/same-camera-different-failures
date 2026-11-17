@@ -1,0 +1,13 @@
+{
+ "n_blueprints": 214,
+ "sign_related": [
+  "static.prop.busstoplb",
+  "static.prop.trafficwarning",
+  "static.prop.trafficcone02",
+  "static.prop.streetsign04",
+  "static.prop.busstop",
+  "static.prop.streetsign01",
+  "static.prop.streetsign",
+  "static.prop.trafficcone01"
+ ]
+}

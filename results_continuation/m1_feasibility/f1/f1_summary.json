@@ -1,0 +1,9 @@
+{
+ "images": 20,
+ "identical_images": 0,
+ "max_abs_diff": 235,
+ "max_frac_pixels_diff": 0.7251334635416666,
+ "min_psnr_db": 26.942921171193255,
+ "min_ssim": 0.8376923347519211,
+ "transforms_and_gt_max_abs_diff": 0.0
+}

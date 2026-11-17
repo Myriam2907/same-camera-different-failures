@@ -1,0 +1,30 @@
+{
+ "poses": 40,
+ "max_vehicle_pos_err_m": 1.9072959000273228e-06,
+ "max_camera_pos_err_m": 6.408369306119129e-06,
+ "max_camera_yaw_err_deg": 4.999947122996673e-10,
+ "max_sign_box_err_px": 0.0001392562013506904,
+ "max_lane_gt_err_px": 0.0006802802865877311,
+ "image_vs_original": {
+  "clear": {
+   "identical": 0,
+   "mean_abs_mean": 7.6446307146990735,
+   "max_abs_max": 255,
+   "frac_pixels_diff_mean": 0.8362459309895833,
+   "psnr_db_median": 25.333034727068142,
+   "psnr_db_min": 21.087652508396147,
+   "ssim_median": 0.7529611001159812,
+   "ssim_min": 0.6236900516265835
+  },
+  "fog30": {
+   "identical": 0,
+   "mean_abs_mean": 4.198698459201388,
+   "max_abs_max": 192,
+   "frac_pixels_diff_mean": 0.9232154405381945,
+   "psnr_db_median": 31.715043425657313,
+   "psnr_db_min": 26.363891570497294,
+   "ssim_median": 0.8823536885506618,
+   "ssim_min": 0.8004810136130669
+  }
+ }
+}
