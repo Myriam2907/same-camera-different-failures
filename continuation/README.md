@@ -89,3 +89,20 @@ New modules in `continuation/stop_eval/`:
 | `compare_detectors.py` | post-hoc YOLO-vs-RF-DETR tables for one run (no threshold selection) |
 | `compare_versions.py` | manuscript vs v1 vs v2 (+ v2 frames at v1 thresholds) tables |
 | `sustained_truncation_sensitivity.py` | the v1 post-hoc check that motivated v2 |
+
+## Lane evaluation v1 (CSV-only methodology correction, accepted)
+
+`continuation/lane_eval/`: numpy port of the CARLA projection (validated against every saved
+CARLA-derived value), detector-independent eligibility mask rebuilt from route/map metadata and frozen
+before any prediction is read, availability vs conditional geometric error kept separate, consistent
+clear-weather gate audit. Report: `docs/lane_eval_v1.md`. Frozen mask:
+`results_continuation/lane_eval/v1/eligibility_frozen.json` + `eligibility/`; full metric tables stay on
+disk in `results_continuation/lane_eval/v1/metrics/` (not committed). Note: `config.py`, `geometry.py`,
+`eligibility.py` and `run_lane_v1.py` keep CRLF line endings because their SHA-256 is recorded in the
+frozen file.
+
+```bash
+python -m continuation.lane_eval.run_lane_v1 --stage eligibility --run v1
+python -m continuation.lane_eval.run_lane_v1 --stage metrics --run v1
+python -m continuation.lane_eval.report --run v1
+```

@@ -1,0 +1,226 @@
+{
+ "frozen_utc": "2026-11-17T20:34:27.111699+00:00",
+ "git_commit": "0cb6c60cf5d764596357a87de6310f3bf1e28f93",
+ "rule": "E1 ego non-junction; E2 row crossing inside image; E3 target segment non-junction (route CSV); E4 markings present from saved CARLA map samples (bracketed, else UNDETERMINED)",
+ "code_sha256": {
+  "config.py": "b68f4408b29937207de8c3f82c4b4bc3b021277f891061381e04f6a5f6fcbe20",
+  "geometry.py": "8591b85a8273e4c498f2a5a96c1dd6aac0c0a4ba7e2d136dc72d1f390b202f52",
+  "eligibility.py": "16b805152175c2673a38b70ea4007fb8cacc6b11ebfc5e38b80eae3dae070541"
+ },
+ "eligibility_sha256": "1d15726ab61a30bcb1ca766ba88a0b77a22cb24689f96f38b91f14f735d084e0",
+ "config": {
+  "IMAGE_W": 1280,
+  "IMAGE_H": 720,
+  "FOV_DEG": 90.0,
+  "CAMERA_XYZ": [
+   1.5,
+   0.0,
+   1.7
+  ],
+  "LOOK_FORWARD_M": 60.0,
+  "ROUTE_CSV": "data/routes/stop3_route.csv",
+  "SEVERITIES": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90
+  ],
+  "TRIALS": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ROWS": {
+   "504": "near_8.9m",
+   "410": "range_25m",
+   "402": "expl_30m",
+   "396": "expl_35m",
+   "391": "expl_40m"
+  },
+  "FORMAL_ROWS": [
+   504,
+   410
+  ],
+  "MIN_ELIGIBLE_PER_TRIAL": 50,
+  "MARKING_MAX_GAP_M": 1.0,
+  "MARKING_S_TOL_M": 1e-05,
+  "WIDTH_BAND": [
+   0.5,
+   1.5
+  ],
+  "TAU_M": 0.3,
+  "TAU_GRID": [
+   0.15,
+   0.3,
+   0.5
+  ],
+  "GATE": {
+   "availability_min": 0.9,
+   "beats_trivial_on_same_frames": true,
+   "abs_bias_max_frac_width": 0.1,
+   "boundary_corr_min": 0.0,
+   "straddle_min": 0.95,
+   "width_mae_max_frac": 0.15,
+   "width_cv_max": 0.1
+  },
+  "LEGACY_FAILURE_PX": 640.0,
+  "LEGACY_EPS_PX": 1.0
+ },
+ "counts": [
+  {
+   "pose_set": "pilot",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "pilot",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "pilot",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "pilot",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "pilot",
+   "row_y": 504,
+   "n": 88
+  },
+  {
+   "pose_set": "trial_1",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "trial_1",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "trial_1",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "trial_1",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "trial_1",
+   "row_y": 504,
+   "n": 88
+  },
+  {
+   "pose_set": "trial_2",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "trial_2",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "trial_2",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "trial_2",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "trial_2",
+   "row_y": 504,
+   "n": 88
+  },
+  {
+   "pose_set": "trial_3",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "trial_3",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "trial_3",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "trial_3",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "trial_3",
+   "row_y": 504,
+   "n": 88
+  },
+  {
+   "pose_set": "trial_4",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "trial_4",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "trial_4",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "trial_4",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "trial_4",
+   "row_y": 504,
+   "n": 88
+  },
+  {
+   "pose_set": "trial_5",
+   "row_y": 391,
+   "n": 24
+  },
+  {
+   "pose_set": "trial_5",
+   "row_y": 396,
+   "n": 35
+  },
+  {
+   "pose_set": "trial_5",
+   "row_y": 402,
+   "n": 45
+  },
+  {
+   "pose_set": "trial_5",
+   "row_y": 410,
+   "n": 55
+  },
+  {
+   "pose_set": "trial_5",
+   "row_y": 504,
+   "n": 88
+  }
+ ]
+}
