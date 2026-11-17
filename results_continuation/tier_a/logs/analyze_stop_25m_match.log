@@ -1,0 +1,107 @@
+====================================================================================================
+POST-HOC MATCHED-DISTANCE STOP ANALYSIS
+====================================================================================================
+Frozen selected physical range: 24.193 to 26.159 m
+Frozen selected median: 25.176 m
+Frames per controlled configuration: 5
+
+====================================================================================================
+HSV
+====================================================================================================
+
+====================================================================================================
+Template
+====================================================================================================
+
+====================================================================================================
+YOLO
+====================================================================================================
+
+====================================================================================================
+RF-DETR
+====================================================================================================
+
+========================================================================================================================
+MATCHED ~25 m STOP RESULTS
+========================================================================================================================
+
+HSV
+ severity  output_availability_mean_pct  output_availability_std_pct  correct_detection_mean_pct  correct_detection_std_pct  conditional_iou_mean
+        0                         100.0                          0.0                       100.0                   0.000000              0.931958
+       15                         100.0                          0.0                        68.0                  17.888544              0.609063
+       30                          20.0                         20.0                         0.0                   0.000000              0.000000
+       45                          20.0                         20.0                         4.0                   8.944272              0.129628
+       60                           0.0                          0.0                         0.0                   0.000000                   NaN
+       75                           0.0                          0.0                         0.0                   0.000000                   NaN
+       90                           0.0                          0.0                         0.0                   0.000000                   NaN
+
+Template
+ severity  output_availability_mean_pct  output_availability_std_pct  correct_detection_mean_pct  correct_detection_std_pct  conditional_iou_mean
+        0                         100.0                     0.000000                       100.0                   0.000000              0.791080
+       15                          16.0                     8.944272                        16.0                   8.944272              0.795285
+       30                           0.0                     0.000000                         0.0                   0.000000                   NaN
+       45                           0.0                     0.000000                         0.0                   0.000000                   NaN
+       60                           0.0                     0.000000                         0.0                   0.000000                   NaN
+       75                           0.0                     0.000000                         0.0                   0.000000                   NaN
+       90                           0.0                     0.000000                         0.0                   0.000000                   NaN
+
+YOLO
+ severity  output_availability_mean_pct  output_availability_std_pct  correct_detection_mean_pct  correct_detection_std_pct  conditional_iou_mean
+        0                         100.0                          0.0                       100.0                        0.0              0.952469
+       15                         100.0                          0.0                       100.0                        0.0              0.956775
+       30                         100.0                          0.0                       100.0                        0.0              0.951512
+       45                         100.0                          0.0                       100.0                        0.0              0.954515
+       60                         100.0                          0.0                       100.0                        0.0              0.955847
+       75                         100.0                          0.0                       100.0                        0.0              0.960319
+       90                         100.0                          0.0                       100.0                        0.0              0.962005
+
+RF-DETR
+ severity  output_availability_mean_pct  output_availability_std_pct  correct_detection_mean_pct  correct_detection_std_pct  conditional_iou_mean
+        0                         100.0                          0.0                       100.0                        0.0              0.924326
+       15                         100.0                          0.0                       100.0                        0.0              0.946695
+       30                         100.0                          0.0                       100.0                        0.0              0.934717
+       45                         100.0                          0.0                       100.0                        0.0              0.931356
+       60                         100.0                          0.0                       100.0                        0.0              0.924184
+       75                         100.0                          0.0                       100.0                        0.0              0.916850
+       90                         100.0                          0.0                       100.0                        0.0              0.911138
+
+========================================================================================================================
+LANE vs STOP OUTPUT AVAILABILITY AT ~25 m
+========================================================================================================================
+detector   Lane_UFLD    HSV  RF-DETR  Template   YOLO
+severity                                             
+0         100.000000  100.0    100.0     100.0  100.0
+15         99.636364  100.0    100.0      16.0  100.0
+30         85.454545   20.0    100.0       0.0  100.0
+45        100.000000   20.0    100.0       0.0  100.0
+60         99.636364    0.0    100.0       0.0  100.0
+75         88.727273    0.0    100.0       0.0  100.0
+90         56.727273    0.0    100.0       0.0  100.0
+
+========================================================================================================================
+STOP CORRECT-DETECTION RATE AT ~25 m
+========================================================================================================================
+detector    HSV  RF-DETR  Template   YOLO
+severity                                 
+0         100.0    100.0     100.0  100.0
+15         68.0    100.0      16.0  100.0
+30          0.0    100.0       0.0  100.0
+45          4.0    100.0       0.0  100.0
+60          0.0    100.0       0.0  100.0
+75          0.0    100.0       0.0  100.0
+90          0.0    100.0       0.0  100.0
+
+========================================================================================================================
+SAVED
+========================================================================================================================
+C:\UTA\Courses\Fall2026\Computer vision\project\scdf\results_continuation\tier_a\sandbox\results\final\stop_matched_25m\matched_25m_per_frame.csv
+C:\UTA\Courses\Fall2026\Computer vision\project\scdf\results_continuation\tier_a\sandbox\results\final\stop_matched_25m\matched_25m_per_trial.csv
+C:\UTA\Courses\Fall2026\Computer vision\project\scdf\results_continuation\tier_a\sandbox\results\final\stop_matched_25m\matched_25m_summary.csv
+C:\UTA\Courses\Fall2026\Computer vision\project\scdf\results_continuation\tier_a\sandbox\results\final\stop_matched_25m\matched_25m_lane_stop_comparison.csv
+
+Interpretation rule:
+- output availability = detector emitted an accepted result
+- correct-detection rate = accepted result also passed IoU >= 0.5
+- these are post-hoc matched-distance diagnostics
+
+--- STDERR ---

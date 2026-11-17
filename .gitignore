@@ -4,3 +4,6 @@ data/recordings/
 __pycache__/
 *.pyc
 data/lane_gt_test/
+
+# Continuation: regenerated sandboxes are not versioned
+results_continuation/**/sandbox/

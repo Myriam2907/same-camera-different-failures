@@ -1,0 +1,71 @@
+# Continuation work (branch `continuation/phase2`)
+
+Rules followed here: original `data/`, `results/` and scripts are never modified; new code lives in
+`continuation/`, new outputs in `results_continuation/`; regenerated sandboxes are git-ignored.
+
+## Setup log (2026-11-17, Windows 11, Python 3.12.10, numpy 2.1.3, pandas 2.2.3)
+
+```bash
+git ls-remote https://github.com/Myriam2907/same-camera-different-failures   # branches: main, final-recovered-2026-11-15, luan, myriam
+GIT_LFS_SKIP_SMUDGE=1 git clone --no-checkout https://github.com/Myriam2907/same-camera-different-failures.git scdf
+cd scdf && git config core.longpaths true
+GIT_LFS_SKIP_SMUDGE=1 git switch -c continuation/phase2 origin/final-recovered-2026-11-15
+git branch --unset-upstream          # prevents an accidental push to the recovered branch
+# targeted LFS restore (proves objects are downloadable without a 22 GB pull)
+git lfs pull --include="yolo26s.pt,data/recordings/stop3_fog_30_drift_0p75_trial_1/**,data/recordings/stop3_clear_0_drift_0p75_trial_1/**"
+```
+
+LFS inventory: 24,106 objects, about 22 GB (`data/recordings` 12.3 GB, `data/recordings_manualexp` 4.5 GB,
+`results/final` debug JPGs 2.8 GB). Git keeps a second copy in `.git/lfs/objects`, so a full pull needs
+about 44 GB. Pull further paths only when a task needs them.
+
+## Tier A reproduction (CSV only)
+
+```bash
+python continuation/repro/tier_a.py            # -> results_continuation/tier_a/
+```
+
+* Original-code checks: `recover_final_yolo.py`, `recover_final_rfdetr.py`,
+  `analysis/split_lane_range_metrics.py`, `analysis/preregister_stop_25m_match.py`,
+  `analysis/analyze_stop_25m_match.py`, `analysis/compare_same_frames_25m_intersection.py` are copied
+  byte-identical (SHA-256 checked) into a mirror sandbox with only their input CSVs and run there.
+* Independent re-derivations: HSV/Template per-trial and summary; lane-range per-trial; y=504 lane summary.
+* Tolerance: `rtol=1e-9, atol=1e-12` (loose check `1e-3` for two different y=504 runners).
+* Result: 24/24 pass; the 18 original-code outputs are bit-identical.
+
+## STOP re-evaluation (plan section 3)
+
+```bash
+python continuation/tests/test_stop_eval.py                                        # synthetic unit tests
+python -m continuation.stop_eval.run_stop_reeval --stage inputs    --run <name>   # load + parity gate
+python -m continuation.stop_eval.run_stop_reeval --stage calibrate --run <name>   # freeze thresholds
+python -m continuation.stop_eval.run_stop_reeval --stage all       --run <name>   # full evaluation
+```
+
+Outputs: `results_continuation/stop_reeval/<run>/` with `input_manifest.csv` (SHA-256 of every input),
+`parity_check.csv`, `thresholds_frozen.json`, per-recording and summary tables, sweeps, persistence and
+distance-coverage tables, `figures/` (PNG + PDF + the CSV each figure plots), `run_meta.json`.
+
+### Protocol decisions (all in `continuation/stop_eval/config.py`)
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Calibration data | pilot clear recording `clear_drift` only | the information the original thresholds used; the 35 runs are never used for selection |
+| Status of the 35 runs | development-scene evaluation | same route as calibration; not independent or held-out validation |
+| Matching | one-to-one, IoU ≥ 0.5; extra overlapping boxes are FPs | standard detection convention; the original lenient count is reported alongside |
+| Sweep floor | YOLO 0.001, RF-DETR 0.020 | below this the saved RF-DETR box set appears truncated |
+| Operating points | original (0.041/0.043); FP budget 0.01/0.05/0.10/0.50 FP boxes per frame; matched recall 0.5/0.6/0.7 | fair comparison at a common FP budget and, where achievable, matched recall |
+| Sustained range | spatial windows of 2 m / 5 m route travel, correct fraction ≥ 0.8 / 1.0; "first window" and "continuous to the end" | frozen poses have no time axis; continuous = no isolated far patches |
+| Persistence filter | causal, GT-free; ≥ M earlier frames within W m with a geometrically consistent box; W ∈ {1, 2, 3} m, M ∈ {1, 2} | plan: spatial persistence, no GT in filtering; reports FP removed and TP lost |
+| Uncertainty | mean and min–max over 5 trials, no CIs | trials are lateral-phase variants of one route, not independent samples |
+
+### Known limitations of the saved data
+
+* HSV/Template saved one output per frame at their frozen operating point: they appear as single points and
+  cannot be swept or PR-curved without rerunning on images.
+* No boxes were saved for frames where the sign is not in view, so false alarms on sign-free frames cannot
+  be scored for any detector.
+* The persistence filter has less history at the start of the evaluable approach (sign enters view at about
+  63 m), so it can remove the earliest true detections. This is reported, not corrected.
+* With min_fraction < 1 the sustained range can credit up to (1 − q) × window metres before the true
+  onset (0.4 m for the 2 m / 0.8 primary).
