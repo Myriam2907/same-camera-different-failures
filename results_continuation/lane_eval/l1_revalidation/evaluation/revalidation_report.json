@@ -1,0 +1,107 @@
+{
+ "utc": "2026-11-17T20:55:15.779756+00:00",
+ "original_strict_S3": {
+  "result": "FAIL",
+  "n_compared": 786,
+  "rows": [
+   504,
+   410,
+   402,
+   396,
+   391
+  ],
+  "tolerance_px": 0.5,
+  "success_mismatches": 2,
+  "nan_pattern_mismatches": 3,
+  "missing_new": 0,
+  "max_abs_diff_px": 6.051497911010983,
+  "max_abs_diff_by_row": {
+   "391": 3.1895878373774167,
+   "396": 0.2962101387865914,
+   "402": 0.023945326037505765,
+   "410": 6.051497911010983,
+   "504": 0.5411587842227163
+  },
+  "S3_pass": false
+ },
+ "denominators": {
+  "cells_total": 610,
+  "cells_by_row": {
+   "391": 94,
+   "396": 94,
+   "402": 94,
+   "410": 110,
+   "504": 218
+  },
+  "success_flags": {
+   "denominator_cells": 610,
+   "mismatches": 2,
+   "agreement": 0.9967213114754099
+  },
+  "missing_values": {
+   "denominator_boundaries": 1220,
+   "mismatches": 3,
+   "cells_with_any": 3
+  },
+  "coordinates": {
+   "denominator_boundaries_both_present": 804,
+   "over_0p5px": 4,
+   "cells_with_any": 4,
+   "median_px": 0.004673662591187622,
+   "p90_px": 0.011406879494506946,
+   "p99_px": 0.023672339223960538,
+   "max_px": 6.051497911010983
+  },
+  "outlier_cells_union": 7,
+  "overlap": {
+   "flag_and_nan": 2,
+   "flag_and_coord": 0,
+   "nan_and_coord": 0
+  }
+ },
+ "revised_protocol": {
+  "success_flag_agreement": 0.9967213114754099,
+  "success_flag_agreement_pass": true,
+  "coordinate_p99_px": 0.023672339223960538,
+  "coordinate_p99_pass": true,
+  "outliers": 7,
+  "outliers_explained": 7,
+  "outliers_all_explained_pass": true,
+  "REVISED_REPRODUCTION_PASS": true
+ },
+ "S4": {
+  "runs": [
+   "run_1",
+   "run_2",
+   "run_3"
+  ],
+  "pairwise": [
+   {
+    "pair": "run_1 vs run_2",
+    "decoded_identical": true,
+    "logits_sha_identical": true,
+    "anchor_tables_identical": true
+   },
+   {
+    "pair": "run_1 vs run_3",
+    "decoded_identical": true,
+    "logits_sha_identical": true,
+    "anchor_tables_identical": true
+   }
+  ],
+  "smoke_r2_vs_run_1_decoded_identical": true,
+  "near_tie_cells_identical_across_runs": true,
+  "S4_pass": true
+ },
+ "materiality": {
+  "y504_availability_equal": true,
+  "y504_cond_mae_px_change_ok": true,
+  "y410_availability_change_ok": true,
+  "y410_sign_preserved": true,
+  "y410_cond_mae_m_change_ok": true,
+  "geom_valid_preserved": true,
+  "corridor_equals_availability_preserved": true,
+  "NO_MATERIAL_CHANGE": true
+ },
+ "statement": "Not an exact reproduction. Revised post-hoc cross-environment criteria only."
+}

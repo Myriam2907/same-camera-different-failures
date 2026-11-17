@@ -1,0 +1,293 @@
+{
+ "frozen_utc": "2026-11-17T21:51:23.485782+00:00",
+ "status": "Full L1 in the validated new environment. NOT an exact cross-environment reproduction of v1: original strict S3 FAILED (l1_smoke_r2); revised post-hoc protocol PASSED (l1_revalidation).",
+ "grid": {
+  "primary_target_m_to_row": {
+   "9": 503,
+   "10": 488,
+   "11": 476,
+   "12": 466,
+   "13": 457,
+   "14": 450,
+   "15": 444,
+   "16": 439,
+   "17": 434,
+   "19": 426,
+   "21": 420,
+   "23": 415,
+   "25": 410
+  },
+  "extra_target_m_to_row": {
+   "18": 430,
+   "20": 423,
+   "22": 417,
+   "24": 412
+  },
+  "reference_rows": {
+   "504": "v1 near row (8.9 m)",
+   "410": "v1 25.1 m row (= 25 m grid row)"
+  },
+  "all_rows": [
+   410,
+   412,
+   415,
+   417,
+   420,
+   423,
+   426,
+   430,
+   434,
+   439,
+   444,
+   450,
+   457,
+   466,
+   476,
+   488,
+   503,
+   504
+  ],
+  "anchor_note": "UFLD row anchors y = 302.4 + 5.882 k; anchor range step 0.35 m at 9 m to 2.9 m at 25 m"
+ },
+ "frames": {
+  "sample_ids": [
+   51,
+   137
+  ],
+  "recordings": 35,
+  "n_frames": 3045,
+  "verification_summary": {
+   "frames": 3045,
+   "pointers": 0,
+   "sha_ok": 3045,
+   "size_ok": 3045,
+   "wh_ok": 3045,
+   "modes": {
+    "RGBA": 3045
+   },
+   "total_bytes": 4549846517,
+   "ALL_OK": true
+  }
+ },
+ "eligibility": {
+  "rule": "lane_eval v1 rules E1-E4 (frozen v1 config/code), applied to integer rows by grid_feasibility.py",
+  "source": "results_continuation/lane_eval/l1_feasibility/eligibility_dense_rows.csv",
+  "source_sha256": "022bdbbcf0a56ccbba1da114f5a45cd5081048850ef1f3ba0e949e1bead947c7",
+  "v1_mask_agreement_rows_504_410": true,
+  "eligible_per_trial_by_row": {
+   "410": {
+    "trial_1": 55,
+    "trial_2": 55,
+    "trial_3": 55,
+    "trial_4": 55,
+    "trial_5": 55
+   },
+   "412": {
+    "trial_1": 57,
+    "trial_2": 57,
+    "trial_3": 57,
+    "trial_4": 57,
+    "trial_5": 57
+   },
+   "415": {
+    "trial_1": 59,
+    "trial_2": 59,
+    "trial_3": 59,
+    "trial_4": 59,
+    "trial_5": 59
+   },
+   "417": {
+    "trial_1": 61,
+    "trial_2": 61,
+    "trial_3": 61,
+    "trial_4": 61,
+    "trial_5": 61
+   },
+   "420": {
+    "trial_1": 63,
+    "trial_2": 63,
+    "trial_3": 63,
+    "trial_4": 63,
+    "trial_5": 63
+   },
+   "423": {
+    "trial_1": 65,
+    "trial_2": 65,
+    "trial_3": 65,
+    "trial_4": 65,
+    "trial_5": 65
+   },
+   "426": {
+    "trial_1": 67,
+    "trial_2": 67,
+    "trial_3": 67,
+    "trial_4": 67,
+    "trial_5": 67
+   },
+   "430": {
+    "trial_1": 69,
+    "trial_2": 69,
+    "trial_3": 69,
+    "trial_4": 69,
+    "trial_5": 69
+   },
+   "434": {
+    "trial_1": 71,
+    "trial_2": 71,
+    "trial_3": 71,
+    "trial_4": 71,
+    "trial_5": 71
+   },
+   "439": {
+    "trial_1": 73,
+    "trial_2": 73,
+    "trial_3": 73,
+    "trial_4": 73,
+    "trial_5": 73
+   },
+   "444": {
+    "trial_1": 75,
+    "trial_2": 75,
+    "trial_3": 75,
+    "trial_4": 75,
+    "trial_5": 75
+   },
+   "450": {
+    "trial_1": 77,
+    "trial_2": 77,
+    "trial_3": 77,
+    "trial_4": 77,
+    "trial_5": 77
+   },
+   "457": {
+    "trial_1": 79,
+    "trial_2": 79,
+    "trial_3": 79,
+    "trial_4": 79,
+    "trial_5": 79
+   },
+   "466": {
+    "trial_1": 81,
+    "trial_2": 81,
+    "trial_3": 81,
+    "trial_4": 81,
+    "trial_5": 81
+   },
+   "476": {
+    "trial_1": 83,
+    "trial_2": 83,
+    "trial_3": 83,
+    "trial_4": 83,
+    "trial_5": 83
+   },
+   "488": {
+    "trial_1": 85,
+    "trial_2": 85,
+    "trial_3": 85,
+    "trial_4": 85,
+    "trial_5": 85
+   },
+   "503": {
+    "trial_1": 87,
+    "trial_2": 87,
+    "trial_3": 87,
+    "trial_4": 87,
+    "trial_5": 87
+   },
+   "504": {
+    "trial_1": 88,
+    "trial_2": 88,
+    "trial_3": 88,
+    "trial_4": 88,
+    "trial_5": 88
+   }
+  }
+ },
+ "common_frame_set": {
+  "definition": "frames eligible at all 17 grid rows (primary + extra)",
+  "per_trial": {
+   "trial_1": [
+    51,
+    105,
+    55
+   ],
+   "trial_2": [
+    51,
+    105,
+    55
+   ],
+   "trial_3": [
+    51,
+    105,
+    55
+   ],
+   "trial_4": [
+    51,
+    105,
+    55
+   ],
+   "trial_5": [
+    51,
+    105,
+    55
+   ]
+  }
+ },
+ "checkpoint": {
+  "path": "/home/user1/Do_with_collected_data/third_party/Ultra-Fast-Lane-Detection-v2/weights/culane_res18.pth",
+  "size": 825264756,
+  "sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967"
+ },
+ "environment": {
+  "pip_freeze_sha256": "d878ef693e99bccdc27288de6cf4054e85da71400a49412f84daa68d24da25f5",
+  "equals_revalidation_env": true,
+  "s0": {
+   "python": "3.12.16",
+   "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+   "torch": "2.11.0+cu128",
+   "torchvision": "0.26.0+cu128",
+   "torch_cuda_build": "12.8",
+   "cudnn": 91900,
+   "cuda_available": true,
+   "device_count": 2,
+   "device_name": "NVIDIA H200 NVL",
+   "device_capability": [
+    9,
+    0
+   ],
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "tf32_matmul": false,
+   "tf32_cudnn": true,
+   "numpy": "2.1.3",
+   "pandas": "2.2.3",
+   "pillow": "13.0.0",
+   "ufld_commit": "c903880678454dfd9b55a63022368db05c00bc6d",
+   "ufld_tracked_changes": [],
+   "ufld_untracked": [
+    "weights/culane_res18.pth.sha256"
+   ],
+   "ufld_tree_clean": true,
+   "nvidia_driver": "595.91.07",
+   "S0_pass": true
+  }
+ },
+ "code_sha256": {
+  "run_ufld_l1.py": "615386d20e3127199f2da2fb5cf90d3da3cefa6c62236ef5087094a49b21b362",
+  "run_l1_full.py": "7e717863625afd825b00dd85914e9d56fbd64d68e0238805b864dbbdd7178cf9",
+  "decode+interp+infer+transform+anchors source": "6ca30a1346c240041ddaad43bc096a80935ef8ee589ca24982e520a92569679d"
+ },
+ "protocol": {
+  "decoding": "lane slots 1 (left) and 2 (right); local_width 1; np.interp at the row; None outside span",
+  "availability": "both boundaries finite, inside image, left < right (lane_eval v1 common rule)",
+  "conditional_error": "only on available outputs; |pred centre - GT centre| px and m (depth/fx); no penalty imputation",
+  "geometric_validity": "width within 0.5-1.5 x GT corridor and corridor straddles GT centre",
+  "correctness": "available AND geometrically valid AND |centre error| <= tau; tau primary 0.30 m, sensitivity 0.15 / 0.50 m",
+  "reliable_range": "farthest primary-grid distance d such that correctness >= q at EVERY primary grid row from 9 m out to d (continuous from the near field); q = 0.90 primary, 0.80 / 0.95 sensitivity; computed per trial and on the trial-mean rates; 0 if the 9 m row fails; full 17-row grid as sensitivity",
+  "frame_sets": "primary = common 55 frames per trial (paired across distances); secondary = all eligible frames per row",
+  "near_tie": "per boundary: bracketing-anchor loc_row top1-top2 margin < 0.01, or |p_exist-0.5| < 0.01 within one anchor spacing, or lane valid count 36/37",
+  "min_eligible_per_trial": 50,
+  "determinism": "two independent inference passes; per-frame logits SHA-256 and decoded cells identical",
+  "v1_comparison": "rows 504 and 410: per-trial availability / conditional error vs frozen v1; differences documented, never overwritten"
+ }
+}

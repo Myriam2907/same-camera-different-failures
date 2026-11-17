@@ -1,0 +1,45 @@
+{
+ "completeness": {
+  "frames_pass1": 3045,
+  "cells_pass1": 54810,
+  "expected_cells": 54810,
+  "rows": true,
+  "eligible_cells_not_run": 0
+ },
+ "determinism": {
+  "logits_sha_identical": true,
+  "decoded_identical": true,
+  "anchor_tables_identical": true,
+  "anchor_rows": 876960
+ },
+ "overlap_with_revalidation_run1": {
+  "cells": 348,
+  "identical": true
+ },
+ "paired_consistency": {
+  "eligible_counts_equal_across_severity": true,
+  "gt_identical_across_severity": true,
+  "common_frames_per_trial": {
+   "trial_1": 55,
+   "trial_2": 55,
+   "trial_3": 55,
+   "trial_4": 55,
+   "trial_5": 55
+  }
+ },
+ "v1_comparison_cells": {
+  "cells": 4970,
+  "v1_frames_at_504_outside_51_137": 35,
+  "availability_flag_mismatches": 7,
+  "nan_mismatches": 9,
+  "coord_boundaries": 9692,
+  "coord_median_px": 0.005763597080317595,
+  "coord_p99_px": 0.03337690768021048,
+  "coord_max_px": 6.051497911010983,
+  "coord_over_0p5": 22,
+  "outlier_cells": 31,
+  "outlier_cells_with_recorded_near_tie": 31
+ },
+ "anomaly_count": 4,
+ "ALL_VALIDATION_OK": true
+}

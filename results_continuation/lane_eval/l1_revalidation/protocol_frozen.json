@@ -1,0 +1,115 @@
+{
+ "frozen_utc": "2026-11-17T20:54:24.660997+00:00",
+ "protocol": {
+  "status": "POST-HOC revised cross-environment reproduction protocol (approved Option 1). Original strict S3 (identical flags, max |dx| <= 0.5 px) FAILED and is preserved.",
+  "comparison_unit": "unique (recording, sample_id, row_y) cell; y=504 saved in two sources (lane_ufld 109 frames, lane_ufld_range 88 frames) is counted once, after checking the two saved sources agree exactly",
+  "criteria": {
+   "success_flag_agreement_min": 0.99,
+   "coordinate_abs_diff_p99_max_px": 0.5,
+   "every_outlier_explained_by_recorded_near_tie": true
+  },
+  "outlier_definition": "cell with a success-flag mismatch, a missing-value (NaN pattern) mismatch on either boundary, or a boundary |dx| > 0.5 px",
+  "near_tie_definition": {
+   "loc_argmax_margin_max_logit": 0.01,
+   "exist_prob_abs_from_half_max": 0.01,
+   "lane_valid_count_threshold": 36,
+   "rule": "a mismatching boundary is explained if, for its lane slot, (a) an anchor bracketing the row (the anchors immediately above and below it) has loc_row top1-top2 logit margin < 0.01, or (b) an anchor within one anchor spacing of the row has |p_exist - 0.5| < 0.01, or (c) the lane's valid-anchor count is 36 or 37 (whole-lane drop threshold 36). A flag mismatch is explained if every boundary that differs (value or NaN) in that cell is explained."
+  },
+  "s4_determinism": "3 independent processes; logits SHA-256 per frame, decoded x/success per cell and all-lane anchor tables must be bit-identical across runs (and decoded values identical to the l1_smoke_r2 run)",
+  "materiality_stop_rules": {
+   "y504_availability_must_equal_v1": true,
+   "y504_cond_mae_px_abs_change_max": 0.1,
+   "y410_availability_abs_change_max_frames": 1,
+   "y410_clear_minus_fog30_availability_sign_preserved": true,
+   "y410_cond_mae_m_abs_change_max": 0.005,
+   "all_available_outputs_geometrically_valid_preserved": true,
+   "corridor_correct_tau0.3_equals_availability_preserved": true
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91900,
+  "cuda_available": true,
+  "device_count": 2,
+  "device_name": "NVIDIA H200 NVL",
+  "device_capability": [
+   9,
+   0
+  ],
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "tf32_matmul": false,
+  "tf32_cudnn": true,
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "pillow": "13.0.0",
+  "ufld_commit": "c903880678454dfd9b55a63022368db05c00bc6d",
+  "ufld_tracked_changes": [],
+  "ufld_untracked": [
+   "weights/culane_res18.pth.sha256"
+  ],
+  "ufld_tree_clean": true,
+  "nvidia_driver": "595.91.07",
+  "S0_pass": true,
+  "python_executable": "/home/user1/miniconda3/envs/scdf-ufld/bin/python",
+  "pip_freeze_sha256": "d878ef693e99bccdc27288de6cf4054e85da71400a49412f84daa68d24da25f5",
+  "conda_explicit_sha256": "60ea29435b1ac9a6650a642f3c7e44951d28a3487851b3338903b7c9deb13d0f"
+ },
+ "checkpoint": {
+  "path": "/home/user1/Do_with_collected_data/third_party/Ultra-Fast-Lane-Detection-v2/weights/culane_res18.pth",
+  "size": 825264756,
+  "sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967",
+  "expected_size": 825264756,
+  "expected_sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967"
+ },
+ "code_sha256": {
+  "run_ufld_l1.py": "615386d20e3127199f2da2fb5cf90d3da3cefa6c62236ef5087094a49b21b362",
+  "l1_revalidate.py": "32ad9a17d5654a340642c977099468f98667d218e93068751728a98de7771856",
+  "decode+interp+infer+transform source": "aa237ef53c73ecae1eac8ca8f8ca83a5b09bde7c3d0debda93d664415a66ff2b"
+ },
+ "ufld_commit": "c903880678454dfd9b55a63022368db05c00bc6d",
+ "decoding": {
+  "lane_slots": [
+   1,
+   2
+  ],
+  "local_width": 1,
+  "row_anchor": "linspace(0.42,1,72)*720",
+  "rows": [
+   504,
+   410,
+   402,
+   396,
+   391
+  ],
+  "interp": "np.interp on unique anchor y; None outside decoded span",
+  "success": "left and right exist and left < right"
+ },
+ "smoke_r2_s3_original": {
+  "n_compared": 786,
+  "rows": [
+   504,
+   410,
+   402,
+   396,
+   391
+  ],
+  "tolerance_px": 0.5,
+  "success_mismatches": 2,
+  "nan_pattern_mismatches": 3,
+  "missing_new": 0,
+  "max_abs_diff_px": 6.051497911010983,
+  "max_abs_diff_by_row": {
+   "391": 3.1895878373774167,
+   "396": 0.2962101387865914,
+   "402": 0.023945326037505765,
+   "410": 6.051497911010983,
+   "504": 0.5411587842227163
+  },
+  "S3_pass": false
+ }
+}

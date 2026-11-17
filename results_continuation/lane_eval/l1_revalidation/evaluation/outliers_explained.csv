@@ -1,0 +1,8 @@
+recording,sample_id,row_y,flag_mismatch,nan_mismatch,coord_outlier,left_saved,left_new,right_saved,right_new,differing_boundaries,evidence_left,evidence_right,explained
+stop3_clear_0_drift_0p75_trial_1,67,396,True,True,False,614.6956377388017,614.6997099925815,,679.1181857225242,right,,exist near-tie k15 p=0.5012,True
+stop3_clear_0_drift_0p75_trial_1,67,391,True,True,False,620.1251272996477,620.1301590483173,,678.370405466065,right,,exist near-tie k15 p=0.5012,True
+stop3_clear_0_drift_0p75_trial_1,86,410,False,False,True,622.7503486568228,624.7548975063446,713.0657473772568,713.0646964336318,left,loc near-tie k18 margin=0.0022,,True
+stop3_fog_30_drift_0p75_trial_1,135,504,False,False,True,581.6260518649281,581.0848930807053,830.3356356134118,830.3348369000173,left,loc near-tie k35 margin=0.0027,,True
+stop3_fog_30_drift_0p75_trial_1,52,391,False,False,True,602.0952290017345,605.284816839112,657.956997674142,657.9514942511814,left,loc near-tie k15 margin=0.0010,,True
+stop3_fog_30_drift_0p75_trial_1,66,410,False,False,True,598.8408787024352,598.8441924793236,688.3787260318294,682.3272281208184,right,,loc near-tie k18 margin=0.0021; loc near-tie k19 margin=0.0045,True
+stop3_fog_30_drift_0p75_trial_1,84,410,False,True,False,620.9708351439759,,,,left,exist near-tie k18 p=0.4907,,True

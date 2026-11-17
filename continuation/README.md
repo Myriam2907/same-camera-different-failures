@@ -106,3 +106,10 @@ python -m continuation.lane_eval.run_lane_v1 --stage eligibility --run v1
 python -m continuation.lane_eval.run_lane_v1 --stage metrics --run v1
 python -m continuation.lane_eval.report --run v1
 ```
+
+## Lane L1 (multi-distance UFLD-v2 re-inference)
+
+New environment `scdf-ufld`; strict cross-environment S3 FAILED (preserved), revised post-hoc protocol PASSED; L1 uses the
+new environment as reference. Code: `continuation/lane_eval/{grid_feasibility,run_ufld_l1,l1_revalidate,run_l1_full,
+l1_analyze}.py`. Summary and commands: `docs/lane_l1.md`. Committed: protocols, S3 failure records, revalidation
+summary, small summary tables; inference artifacts stay on disk.
