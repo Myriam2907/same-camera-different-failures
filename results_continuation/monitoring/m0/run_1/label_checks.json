@@ -1,0 +1,87 @@
+{
+ "G1_pass": true,
+ "lane": {
+  "lane_fail_19": {
+   "cells": 2345,
+   "cells_l1": 2345,
+   "failures": 2,
+   "failures_by_fog": {
+    "0": 0,
+    "15": 0,
+    "30": 0,
+    "45": 0,
+    "60": 0,
+    "75": 0,
+    "90": 2
+   },
+   "label_disagreements": 0,
+   "unmatched": 0
+  },
+  "lane_fail_21": {
+   "cells": 2205,
+   "cells_l1": 2205,
+   "failures": 43,
+   "failures_by_fog": {
+    "0": 0,
+    "15": 0,
+    "30": 4,
+    "45": 0,
+    "60": 0,
+    "75": 3,
+    "90": 36
+   },
+   "label_disagreements": 0,
+   "unmatched": 0
+  },
+  "lane_fail_23": {
+   "cells": 2065,
+   "cells_l1": 2065,
+   "failures": 43,
+   "failures_by_fog": {
+    "0": 0,
+    "15": 0,
+    "30": 4,
+    "45": 0,
+    "60": 0,
+    "75": 3,
+    "90": 36
+   },
+   "label_disagreements": 0,
+   "unmatched": 0
+  },
+  "lane_fail_25": {
+   "cells": 1925,
+   "cells_l1": 1925,
+   "failures": 191,
+   "failures_by_fog": {
+    "0": 0,
+    "15": 1,
+    "30": 42,
+    "45": 0,
+    "60": 1,
+    "75": 31,
+    "90": 116
+   },
+   "label_disagreements": 0,
+   "unmatched": 0
+  }
+ },
+ "stop": {
+  "fp_mismatch": 0,
+  "miss_total": {
+   "rfdetr": 2077,
+   "yolo": 1826
+  },
+  "n_frames_mismatch": 0,
+  "recordings_compared": 70,
+  "spur_frames_total": {
+   "rfdetr": 330,
+   "yolo": 315
+  },
+  "tp_mismatch": 0
+ },
+ "stop_thresholds": {
+  "rfdetr": 0.292,
+  "yolo": 0.034
+ }
+}

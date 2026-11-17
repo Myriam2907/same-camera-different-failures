@@ -1,0 +1,5 @@
+target,failures,silent (no accepted box),wrong_box (accepted box but none IoU>=0.5),missing_right_only,missing_both,geometry_or_error_failures
+stop_miss_yolo,859,855.0,4.0,,,
+stop_miss_rfdetr,1102,1102.0,0.0,,,
+lane_fail_25,191,,,139.0,52.0,0.0
+lane_fail_21,43,,,42.0,1.0,0.0

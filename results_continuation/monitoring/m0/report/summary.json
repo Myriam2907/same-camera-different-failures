@@ -1,0 +1,16 @@
+{
+ "decisive_table_rows": 50,
+ "finest_strata_beating_both_oracles": {
+  "lane_fail_21 fog:90": true,
+  "lane_fail_23 fog:90": true,
+  "lane_fail_25 fog:30": true,
+  "lane_fail_25 fog:75": true,
+  "lane_fail_25 fog:90": true,
+  "stop_miss_rfdetr fog_x_band:30|25-40": false,
+  "stop_miss_rfdetr fog_x_band:60|25-40": false,
+  "stop_miss_rfdetr fog_x_band:75|25-40": false,
+  "stop_miss_rfdetr fog_x_band:90|25-40": false,
+  "stop_miss_yolo fog_x_band:0|40-55": true,
+  "stop_miss_yolo fog_x_band:90|25-40": false
+ }
+}

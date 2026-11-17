@@ -113,3 +113,8 @@ New environment `scdf-ufld`; strict cross-environment S3 FAILED (preserved), rev
 new environment as reference. Code: `continuation/lane_eval/{grid_feasibility,run_ufld_l1,l1_revalidate,run_l1_full,
 l1_analyze}.py`. Summary and commands: `docs/lane_l1.md`. Committed: protocols, S3 failure records, revalidation
 summary, small summary tables; inference artifacts stay on disk.
+
+## Monitoring M0
+
+Frame-level monitors vs lane / STOP failures on the development route (no learned model). Negative result: no
+independent deployable monitor beats the fog and distance oracles in the finest strata. Summary: `docs/monitoring_m0.md`.
