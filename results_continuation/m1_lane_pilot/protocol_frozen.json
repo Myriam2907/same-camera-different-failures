@@ -1,0 +1,231 @@
+{
+ "frozen_utc": "2026-11-18T00:46:14.712815+00:00",
+ "P1": {
+  "exposure": "histogram (CARLA defaults: exposure_speed_up 3, exposure_speed_down 1, bloom 0.675, lens flare 0.1)",
+  "motion_blur_intensity": 0.0,
+  "sensor_tick": 0.0,
+  "image": [
+   1280,
+   720
+  ],
+  "fov": 90.0,
+  "camera_xyz_on_vehicle": [
+   1.5,
+   0.0,
+   1.7
+  ],
+  "vehicle": "vehicle.tesla.model3, physics off, z = waypoint z + 0.25",
+  "weather": "ClearNoon; fog_density = severity, fog_distance 0, fog_falloff 0.2 (collector make_weather); wind_intensity 0",
+  "settle_ticks": 60,
+  "warmup_ticks_first_pose": 60,
+  "fixed_delta_s": 0.05,
+  "synchronous": true,
+  "order": "far-to-near along the route = driving direction, pose index 0 -> 59, identical every batch",
+  "session": "fresh CARLA server per (route, fog, session) batch",
+  "repeat": "2 independent sessions for every batch",
+  "pose": "lane centre (waypoint transform), no lateral offset"
+ },
+ "criteria": {
+  "PG1_render_protocol": {
+   "label_flips_max_frac_cells": 0.01,
+   "label_flips_max_frac_failures": 0.05,
+   "label_flips_if_failures_lt_20": "<= 1 flip",
+   "ufld_success_flips_max_frac": 0.01,
+   "image_score_noise_to_fog_signal_p95_max": 0.05,
+   "image_scores": [
+    "contrast",
+    "darkchannel",
+    "spectrum"
+   ],
+   "definition": "session 1 vs session 2, all eligible cells; noise/signal per pose = |score_s1 - score_s2| / |score_fog0 - score_fog90| (session 1); 95th percentile over poses x routes x fogs"
+  },
+  "PG2_both_classes": {
+   "stratum": "Fog90 x 25 m band (24.5-25.5 m)",
+   "min_failures_pooled": 10,
+   "min_nonfailures_pooled": 10,
+   "min_routes_with_failures": 2,
+   "labels": "session 1 (primary); session 2 reported"
+  },
+  "PG3_sanity": {
+   "clear_availability_9m_min_per_route": 0.9,
+   "gt_identical_across_fogs": true,
+   "markings_recorded": true
+  },
+  "PG4_bridge": {
+   "definition": "20 development poses (trial 1, samples 51-127 step 4) at Clear and Fog30 rendered under P1; camera / GT must match the saved originals (camera <= 1e-3 m, GT <= 1e-2 px); image and UFLD shift vs saved originals reported, never pooled",
+   "pass": "comparison completed and geometry/GT match"
+  },
+  "mandatory": [
+   "PG1",
+   "PG2",
+   "PG3",
+   "PG4"
+  ],
+  "lane_label": "fail = NOT(available AND geometrically valid AND |centre error| <= 0.30 m) (L1 rule)"
+ },
+ "fogs": [
+  0,
+  30,
+  60,
+  90
+ ],
+ "n_poses": 60,
+ "pose_step_m": 0.5,
+ "distance_targets_m": [
+  9,
+  15,
+  21,
+  25
+ ],
+ "band_half_m": 0.5,
+ "route_selection_rule": "per town (Town03-06), tier straight10 of lane_routes_selected.csv sorted by (yaw_span, road_id, lane_id, x); first",
+ "eligibility": "crossing inside image, target segment non-junction, both markings present at target (map), |range - target| <= 0.5 m",
+ "routes": [
+  {
+   "route": "R1_Town03",
+   "town": "Town03",
+   "road_id": 3,
+   "lane_id": -2,
+   "start_xy": [
+    -88.70565795898438,
+    -124.90894317626952
+   ],
+   "yaw_span_deg": 0.0,
+   "lane_width_m": 3.5,
+   "rows": {
+    "9": 504,
+    "15": 446,
+    "21": 421,
+    "25": 411
+   },
+   "median_range_at_rows": {
+    "9": 8.99470309560818,
+    "15": 14.946702559908353,
+    "21": 20.99479051606143,
+    "25": 24.809351308527894
+   },
+   "route_csv_sha256": "0176e222ba9905484c27068bf56c2194dcf47b1ad8d2c9ceab9ee08ad9331630"
+  },
+  {
+   "route": "R2_Town04",
+   "town": "Town04",
+   "road_id": 38,
+   "lane_id": -4,
+   "start_xy": [
+    224.29335021972656,
+    8.63691234588623
+   ],
+   "yaw_span_deg": 0.0,
+   "lane_width_m": 3.5,
+   "rows": {
+    "9": 503,
+    "15": 446,
+    "21": 422,
+    "25": 413
+   },
+   "median_range_at_rows": {
+    "9": 9.026028971686811,
+    "15": 14.992408267846375,
+    "21": 21.1763947369587,
+    "25": 25.19858726210882
+   },
+   "route_csv_sha256": "6453809b1e5c88552d02e0565c246a728e18cc55ec0769e9b72ca586cb592744"
+  },
+  {
+   "route": "R3_Town05",
+   "town": "Town05",
+   "road_id": 37,
+   "lane_id": -3,
+   "start_xy": [
+    -139.6561737060547,
+    208.6295166015625
+   ],
+   "yaw_span_deg": 0.0,
+   "lane_width_m": 3.5,
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009183057016177,
+    "15": 14.987869597821824,
+    "21": 20.89385845924154,
+    "25": 25.036552686057814
+   },
+   "route_csv_sha256": "042a4373d48460e3876a83ce75013a8789562e8ecf6a18e4e2397e2bdf3b9799"
+  },
+  {
+   "route": "R4_Town06",
+   "town": "Town06",
+   "road_id": 13,
+   "lane_id": -6,
+   "start_xy": [
+    -129.2350616455078,
+    52.451507568359375
+   ],
+   "yaw_span_deg": 0.0,
+   "lane_width_m": 3.5,
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237760557344,
+    "15": 14.98797007854247,
+    "21": 20.89407831669934,
+    "25": 25.036790975735663
+   },
+   "route_csv_sha256": "39053e3e621a3bb7cbd82bc798c117546698599200d14217be0eff92bc4558ae"
+  }
+ ],
+ "gt_eligibility_sha256": "fcc8f5ed5daf958d65645af9e121436006bc4c0c7fbaac6b24efc30a2078c7ab",
+ "eligible_cells_per_route_target": {
+  "R1_Town03": {
+   "9": 60,
+   "15": 42,
+   "21": 10,
+   "25": 6
+  },
+  "R2_Town04": {
+   "9": 60,
+   "15": 60,
+   "21": 52,
+   "25": 45
+  },
+  "R3_Town05": {
+   "9": 60,
+   "15": 52,
+   "21": 39,
+   "25": 29
+  },
+  "R4_Town06": {
+   "9": 60,
+   "15": 60,
+   "21": 60,
+   "25": 60
+  }
+ },
+ "code_sha256": {
+  "continuation/m1/lane_pilot.py": "f33fea703346a8bd50a9adf2821930019ffec263dbd3e06b5b05d94ea42542de",
+  "continuation/m1/render.py": "b67126e94f66ac818074e093e7125d042126aee663fc6770317c2966a83e355f",
+  "carla/collect_data.py": "5291f25aa850efb4bd0e90478164dff3eea5e72ffd1a56fb0bc9b6c41ae3e5b4",
+  "continuation/lane_eval/geometry.py": "8591b85a8273e4c498f2a5a96c1dd6aac0c0a4ba7e2d136dc72d1f390b202f52",
+  "continuation/lane_eval/run_ufld_l1.py": "615386d20e3127199f2da2fb5cf90d3da3cefa6c62236ef5087094a49b21b362"
+ },
+ "env_pip_freeze_sha256": {
+  "scdf-carla": "dd0cd6145fb085d17ee8b6ad8c4ae0d898373db91edf173e2042c0e552ff7b7e",
+  "scdf-ufld": "d878ef693e99bccdc27288de6cf4054e85da71400a49412f84daa68d24da25f5"
+ },
+ "carla": {
+  "version": "0.9.16",
+  "archives_sha256": {
+   "CARLA_0.9.16.tar.gz.sha256": "09e3ebb28df17962f0c997e66f4b914ad5ea6f1d6a6dbbf13c9f87eb38346d57",
+   "AdditionalMaps_0.9.16.tar.gz.sha256": "70420896be66b454ebc97e4c80c3d90d80c9bfcfef78b6e23dd7b7cdf4f5649c"
+  }
+ },
+ "ufld_checkpoint_sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967"
+}

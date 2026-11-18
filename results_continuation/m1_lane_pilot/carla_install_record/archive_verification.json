@@ -1,0 +1,82 @@
+{
+ "CARLA_0.9.16.tar.gz": {
+  "files": 31437,
+  "ok": 28754,
+  "missing": 0,
+  "size_mismatch": 2683,
+  "examples": [
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/TrafficLight/BP_TLOpenDrive_LHT.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/TrafficLight/BP_CustomTriggerComponent.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/TrafficLight/ST_TrafficLightHead.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/TrafficLight/BP_TLOpenDrive_RHT.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/TrafficLight/ST_TrafficLightProps.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/Vehicles/NissanMicra/BP_NissanMicra_FRW.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/Vehicles/NissanMicra/BP_NissanMicra.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/Vehicles/NissanMicra/BP_NissanMicra_RLW.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/Vehicles/NissanMicra/BP_NissanMicra_RRW.uasset"
+   ],
+   [
+    "size",
+    "CarlaUE4/Content/Carla/Blueprints/Vehicles/NissanMicra/BP_NissanMicra_FLW.uasset"
+   ]
+  ],
+  "sha256": "09e3ebb28df17962f0c997e66f4b914ad5ea6f1d6a6dbbf13c9f87eb38346d57"
+ },
+ "AdditionalMaps_0.9.16.tar.gz": {
+  "files": 57591,
+  "ok": 57591,
+  "missing": 0,
+  "size_mismatch": 0,
+  "examples": [],
+  "sha256": "70420896be66b454ebc97e4c80c3d90d80c9bfcfef78b6e23dd7b7cdf4f5649c"
+ },
+ "base_overwrite_check": {
+  "base_size_mismatches": 2683,
+  "of_which_in_AdditionalMaps": 2683,
+  "current_size_equals_AdditionalMaps": 2683,
+  "not_explained": [],
+  "dirs": [
+   "CarlaUE4/Content/Carla/Blueprints",
+   "CarlaUE4/Content/Carla/Static",
+   "Engine/Content/ArtTools/RenderToTexture",
+   "Engine/Content/BasicShapes/BasicShapeMaterial.uasset",
+   "Engine/Content/BasicShapes/Cone.uasset",
+   "Engine/Content/BasicShapes/Cube.uasset",
+   "Engine/Content/BasicShapes/Cylinder.uasset",
+   "Engine/Content/BasicShapes/Plane.uasset",
+   "Engine/Content/BasicShapes/Sphere.uasset",
+   "Engine/Content/EditorBlueprintResources/StandardMacros.uasset",
+   "Engine/Content/EditorMaterials/Camera",
+   "Engine/Content/EditorMeshes/Camera",
+   "Engine/Content/EngineDamageTypes/DmgTypeBP_Environmental.uasset",
+   "Engine/Content/EngineDebugMaterials/DebugMeshMaterial.uasset",
+   "Engine/Content/EngineDebugMaterials/M_SimpleUnlitTranslucent.uasset"
+  ]
+ }
+}

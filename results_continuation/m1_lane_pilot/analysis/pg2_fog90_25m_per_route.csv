@@ -1,0 +1,9 @@
+route,session,eligible,failures,nonfailures
+R1_Town03,1,6,0,6
+R1_Town03,2,6,0,6
+R2_Town04,1,45,45,0
+R2_Town04,2,45,45,0
+R3_Town05,1,29,9,20
+R3_Town05,2,29,9,20
+R4_Town06,1,60,9,51
+R4_Town06,2,60,9,51
