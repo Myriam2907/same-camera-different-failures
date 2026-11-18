@@ -1,0 +1,17 @@
+town,tier,candidates,independent_routes,distinct_roads
+Town01,straight10,0,0,0
+Town01,curve20,0,0,0
+Town02,straight10,0,0,0
+Town02,curve20,0,0,0
+Town03,straight10,100,3,3
+Town03,curve20,130,3,3
+Town04,straight10,912,7,7
+Town04,curve20,1330,11,9
+Town05,straight10,531,4,2
+Town05,curve20,665,4,2
+Town06,straight10,963,14,11
+Town06,curve20,1027,16,13
+Town07,straight10,6,1,1
+Town07,curve20,18,2,2
+Town10HD_Opt,straight10,4,1,1
+Town10HD_Opt,curve20,12,1,1
