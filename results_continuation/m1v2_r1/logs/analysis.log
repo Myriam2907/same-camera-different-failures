@@ -1,0 +1,24 @@
+PG1r_freeze  True 
+PG2r_render_complete PENDING False 
+PG3r_lane_render_reproducibility  True 
+PG4r_lane_gt_consistency  True 
+PG5r_lane_label_stability  True 
+PG6r_lane_model_sanity PENDING False 
+PG7r_positivity  True 
+STOP_SG_pilot_and_D2 PENDING None 
+PG8r_stop_gt_quality  True 
+PG9r_inference PENDING False 
+FLOOR_CEILING_calibration  None 
+ROUTE_POLICY  None 
+PG1r_freeze  True 
+PG2r_render_complete DONE True 
+PG3r_lane_render_reproducibility  True 
+PG4r_lane_gt_consistency  True 
+PG5r_lane_label_stability  True 
+PG6r_lane_model_sanity DONE True 
+PG7r_positivity  True 
+STOP_SG_pilot_and_D2 DONE None 
+PG8r_stop_gt_quality  True 
+PG9r_inference DONE True 
+FLOOR_CEILING_calibration  None 
+ROUTE_POLICY  None 

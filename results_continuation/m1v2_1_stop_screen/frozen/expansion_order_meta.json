@@ -1,0 +1,53 @@
+{
+ "utc": "2026-11-19T22:53:54+00:00",
+ "sha256": "86c1ea2b4f27ecf3c13a49c1bf8db99604ef428226948e9241f093708fd8f118",
+ "rule": "Town12/Town13 independent junctions (>=150 m, plan_r2.py seeded greedy order, seed 20261121) after the r2 sample; interleaved Town12, Town13, ...; Town15 exhausted in r2. Fixed before any expansion render.",
+ "checks": {
+  "protocol_and_code_sha": {
+   "protocol_sha_ok": {
+    "M1V2_1_LANE_PROTOCOL.json": true,
+    "M1V2_1_STOP_PROTOCOL.json": true
+   },
+   "code_sha_ok": {
+    "M1V2_1_LANE_PROTOCOL.json:analyze_r2_lane.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:analyze_r2_stop.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:carla_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:design_r2_lane.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:freeze_protocols_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:plan_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:probe_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:r2_common.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:recover_routes_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:stop_inventory_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:analyze_r2_lane.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:analyze_r2_stop.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:carla_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:design_r2_lane.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:freeze_protocols_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:plan_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:probe_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:r2_common.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:recover_routes_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:stop_inventory_r2.py": true
+   },
+   "ok": true
+  },
+  "seeded_selection_reproduces_r2_lm": true,
+  "pool_sizes": {
+   "Town15": 3,
+   "Town12": 150,
+   "Town13": 248
+  },
+  "pool_matches_diag_plan": true,
+  "rescreen_units_match_protocol": true,
+  "r2_counting": 13,
+  "r2_counting_by_group": {
+   "LM": 9,
+   "P3": 3,
+   "ALT": 1
+  },
+  "expansion_order_len": 386,
+  "target": 16,
+  "cap": 40
+ }
+}

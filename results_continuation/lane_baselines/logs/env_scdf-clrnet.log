@@ -1,0 +1,1271 @@
+2 channel Terms of Service accepted
+Channels:
+ - conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): - \ | / - \ | / - \ | / - \ done
+Solving environment: / - done
+
+## Package Plan ##
+
+  environment location: /home/user1/miniconda3/envs/scdf-clrnet
+
+  added / updated specs:
+    - gcc_linux-64=12
+    - gxx_linux-64=12
+    - python=3.10
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    binutils_impl_linux-64-2.46.1|default_hfdba357_103         3.5 MB  conda-forge
+    binutils_linux-64-2.46.1   |default_h4852527_103          35 KB  conda-forge
+    gcc_impl_linux-64-12.4.0   |       h26ba24d_2        57.6 MB  conda-forge
+    gcc_linux-64-12.4.0        |      h6b7512a_10          32 KB  conda-forge
+    gxx_impl_linux-64-12.4.0   |       h3ff227c_2        12.1 MB  conda-forge
+    gxx_linux-64-12.4.0        |      h8489865_10          30 KB  conda-forge
+    kernel-headers_linux-64-6.12.0|       he073ed8_6         1.5 MB  conda-forge
+    libgcc-devel_linux-64-12.4.0|     h1762d19_102         2.4 MB  conda-forge
+    libsanitizer-12.4.0        |       ha732cd4_2         3.8 MB  conda-forge
+    libstdcxx-16.2.0           |       h934c35e_7         6.3 MB  conda-forge
+    libstdcxx-devel_linux-64-12.4.0|     h1762d19_102        11.3 MB  conda-forge
+    pip-26.2.1                 |     pyh8b19718_0         1.1 MB  conda-forge
+    python-3.10.22             |h267e890_0_cpython        24.2 MB  conda-forge
+    setuptools-84.0.0          |     pyh332efcf_0         512 KB  conda-forge
+    sysroot_linux-64-2.39      |       hc4b9eeb_6        40.1 MB  conda-forge
+    ------------------------------------------------------------
+                                           Total:       164.6 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  binutils_impl_lin~ conda-forge/linux-64::binutils_impl_linux-64-2.46.1-default_hfdba357_103 
+  binutils_linux-64  conda-forge/linux-64::binutils_linux-64-2.46.1-default_h4852527_103 
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_10 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.10.23-hbd8a1cb_0 
+  gcc_impl_linux-64  conda-forge/linux-64::gcc_impl_linux-64-12.4.0-h26ba24d_2 
+  gcc_linux-64       conda-forge/linux-64::gcc_linux-64-12.4.0-h6b7512a_10 
+  gxx_impl_linux-64  conda-forge/linux-64::gxx_impl_linux-64-12.4.0-h3ff227c_2 
+  gxx_linux-64       conda-forge/linux-64::gxx_linux-64-12.4.0-h8489865_10 
+  kernel-headers_li~ conda-forge/noarch::kernel-headers_linux-64-6.12.0-he073ed8_6 
+  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.46.1-default_hbd61a6d_103 
+  libexpat           conda-forge/linux-64::libexpat-2.9.0-hd2095e1_0 
+  libffi             conda-forge/linux-64::libffi-3.7.0-h81df57d_1 
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_7 
+  libgcc-devel_linu~ conda-forge/noarch::libgcc-devel_linux-64-12.4.0-h1762d19_102 
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_7 
+  liblzma            conda-forge/linux-64::liblzma-5.8.3-hb03c661_1 
+  libnsl             conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1 
+  libsanitizer       conda-forge/linux-64::libsanitizer-12.4.0-ha732cd4_2 
+  libsqlite          conda-forge/linux-64::libsqlite-3.54.1-h0737f62_101 
+  libstdcxx          conda-forge/linux-64::libstdcxx-16.2.0-h934c35e_7 
+  libstdcxx-devel_l~ conda-forge/noarch::libstdcxx-devel_linux-64-12.4.0-h1762d19_102 
+  libuuid            conda-forge/linux-64::libuuid-2.42.4-hcfc3c73_1 
+  libxcrypt          conda-forge/linux-64::libxcrypt-4.4.38-h280c20c_0 
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-h25fd6f3_3 
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1 
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0 
+  packaging          conda-forge/noarch::packaging-26.3-pyhc364b38_0 
+  pip                conda-forge/noarch::pip-26.2.1-pyh8b19718_0 
+  python             conda-forge/linux-64::python-3.10.22-h267e890_0_cpython 
+  readline           conda-forge/linux-64::readline-8.3-hd6e31c0_1 
+  setuptools         conda-forge/noarch::setuptools-84.0.0-pyh332efcf_0 
+  sysroot_linux-64   conda-forge/noarch::sysroot_linux-64-2.39-hc4b9eeb_6 
+  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h1df4ec4_4 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  wheel              conda-forge/noarch::wheel-0.48.0-pyhd8ed1ab_0 
+  zstd               conda-forge/linux-64::zstd-1.5.7-hb78ec9c_7 
+
+
+
+Downloading and Extracting Packages: ...working...gcc_impl_linux-64-12 | 57.6 MB   |            |   0% 
+sysroot_linux-64-2.3 | 40.1 MB   |            |   0% [A
+
+python-3.10.22       | 24.2 MB   |            |   0% [A[A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   |            |   0% [A[A[A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   |            |   0% [A[A[A[A
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    |            |   0% [A[A[A[A[A
+
+
+
+
+
+libsanitizer-12.4.0  | 3.8 MB    |            |   0% [A[A[A[A[A[A
+
+
+
+
+
+
+binutils_impl_linux- | 3.5 MB    |            |   0% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libgcc-devel_linux-6 | 2.4 MB    |            |   0% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+kernel-headers_linux | 1.5 MB    |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+pip-26.2.1           | 1.1 MB    |            |   0% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+setuptools-84.0.0    | 512 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+binutils_linux-64-2. | 35 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+gcc_linux-64-12.4.0  | 32 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+gxx_linux-64-12.4.0  | 30 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | 1          |   1% [Agcc_impl_linux-64-12 | 57.6 MB   | 3          |   4% 
+
+python-3.10.22       | 24.2 MB   | 7          |   8% [A[A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | 5          |   6% [A[A[A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | 2          |   3% [A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | 7          |   7% [Agcc_impl_linux-64-12 | 57.6 MB   | 8          |   9% 
+
+python-3.10.22       | 24.2 MB   | #6         |  16% [A[A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | #9         |  19% [A[A[A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | ##3        |  24% [A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | #2         |  13% [A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ###2       |  32% [A[A[A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | #####3     |  54% [A[A[A[A
+
+python-3.10.22       | 24.2 MB   | ##4        |  25% [A[Agcc_impl_linux-64-12 | 57.6 MB   | #2         |  13% 
+sysroot_linux-64-2.3 | 40.1 MB   | #8         |  19% [A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | ########5  |  85% [A[A[A[A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ####4      |  45% [A[A[A
+
+python-3.10.22       | 24.2 MB   | ###3       |  33% [A[Agcc_impl_linux-64-12 | 57.6 MB   | #6         |  17% 
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | ########## | 100% [A[A[A[A
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    |            |   0% [A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ##6        |  27% [A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ######     |  60% [A[A[A
+
+python-3.10.22       | 24.2 MB   | ####2      |  42% [A[Agcc_impl_linux-64-12 | 57.6 MB   | ##         |  21% 
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    | #####3     |  53% [A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ###3       |  34% [A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | #######4   |  74% [A[A[A
+
+python-3.10.22       | 24.2 MB   | #####      |  51% [A[A
+
+
+
+libstdcxx-devel_linu | 11.3 MB   | ########## | 100% [A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ##4        |  24% 
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    | ########## | 100% [A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ####1      |  41% [A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ########9  |  89% [A[A[A
+
+
+
+
+
+libsanitizer-12.4.0  | 3.8 MB    |            |   0% [A[A[A[A[A[A
+
+python-3.10.22       | 24.2 MB   | #####9     |  60% [A[A
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    | ########## | 100% [A[A[A[A[A
+
+
+
+
+libstdcxx-16.2.0     | 6.3 MB    | ########## | 100% [A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ##7        |  28% 
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ########## | 100% [A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ####8      |  49% [A
+
+
+
+
+
+libsanitizer-12.4.0  | 3.8 MB    | #########4 |  94% [A[A[A[A[A[A
+
+
+
+
+
+
+binutils_impl_linux- | 3.5 MB    |            |   0% [A[A[A[A[A[A[A
+
+
+
+
+
+libsanitizer-12.4.0  | 3.8 MB    | ########## | 100% [A[A[A[A[A[A
+
+python-3.10.22       | 24.2 MB   | ######9    |  69% [A[A
+
+
+
+
+
+
+
+libgcc-devel_linux-6 | 2.4 MB    |            |   1% [A[A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ###1       |  32% 
+
+
+
+
+
+libsanitizer-12.4.0  | 3.8 MB    | ########## | 100% [A[A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | #####5     |  56% [A
+
+
+gxx_impl_linux-64-12 | 12.1 MB   | ########## | 100% [A[A[A
+
+
+
+
+
+
+binutils_impl_linux- | 3.5 MB    | #######4   |  75% [A[A[A[A[A[A[A
+
+python-3.10.22       | 24.2 MB   | #######7   |  78% [A[A
+
+
+
+
+
+
+
+libgcc-devel_linux-6 | 2.4 MB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+kernel-headers_linux | 1.5 MB    | 1          |   1% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+binutils_impl_linux- | 3.5 MB    | ########## | 100% [A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ###5       |  35% 
+sysroot_linux-64-2.3 | 40.1 MB   | ######2    |  63% [A
+
+
+
+
+
+
+
+
+
+pip-26.2.1           | 1.1 MB    | 1          |   1% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+kernel-headers_linux | 1.5 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libgcc-devel_linux-6 | 2.4 MB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libgcc-devel_linux-6 | 2.4 MB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+python-3.10.22       | 24.2 MB   | ########9  |  89% [A[A
+
+
+
+
+
+
+
+
+
+
+setuptools-84.0.0    | 512 KB    | 3          |   3% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+pip-26.2.1           | 1.1 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+setuptools-84.0.0    | 512 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+binutils_linux-64-2. | 35 KB     | ####5      |  45% [A[A[A[A[A[A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ###9       |  40% 
+
+
+
+
+
+
+
+
+
+
+
+binutils_linux-64-2. | 35 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+gcc_linux-64-12.4.0  | 32 KB     | #####      |  50% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+gcc_linux-64-12.4.0  | 32 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | #######    |  71% [A
+
+
+
+
+
+
+
+
+
+
+
+
+
+gxx_linux-64-12.4.0  | 30 KB     | #####2     |  53% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+gxx_linux-64-12.4.0  | 30 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ####6      |  46% 
+sysroot_linux-64-2.3 | 40.1 MB   | ########   |  81% [Agcc_impl_linux-64-12 | 57.6 MB   | #####      |  51% 
+
+
+
+
+
+
+binutils_impl_linux- | 3.5 MB    | ########## | 100% [A[A[A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ########8  |  89% [A
+
+python-3.10.22       | 24.2 MB   | ########## | 100% [A[A
+
+python-3.10.22       | 24.2 MB   | ########## | 100% [A[Agcc_impl_linux-64-12 | 57.6 MB   | #####5     |  55% 
+sysroot_linux-64-2.3 | 40.1 MB   | #########9 |  99% [Agcc_impl_linux-64-12 | 57.6 MB   | ######6    |  67% gcc_impl_linux-64-12 | 57.6 MB   | ########3  |  83% 
+
+
+
+
+
+
+
+
+
+pip-26.2.1           | 1.1 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+pip-26.2.1           | 1.1 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+binutils_linux-64-2. | 35 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+binutils_linux-64-2. | 35 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | #########9 |  99% 
+
+
+
+
+
+
+
+
+
+
+
+
+gcc_linux-64-12.4.0  | 32 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+gcc_linux-64-12.4.0  | 32 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+setuptools-84.0.0    | 512 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+setuptools-84.0.0    | 512 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+gxx_linux-64-12.4.0  | 30 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+gxx_linux-64-12.4.0  | 30 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+sysroot_linux-64-2.3 | 40.1 MB   | ########## | 100% [A
+
+
+
+
+
+
+
+
+kernel-headers_linux | 1.5 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+kernel-headers_linux | 1.5 MB    | ########## | 100% [A[A[A[A[A[A[A[A[Agcc_impl_linux-64-12 | 57.6 MB   | ########## | 100% 
+
+python-3.10.22       | 24.2 MB   | ########## | 100% [A[Agcc_impl_linux-64-12 | 57.6 MB   | ########## | 100% 
+sysroot_linux-64-2.3 | 40.1 MB   | ########## | 100% [A                                                     
+                                                     [A
+
+                                                     [A[A
+
+
+                                                     [A[A[A
+
+
+
+                                                     [A[A[A[A
+
+
+
+
+                                                     [A[A[A[A[A
+
+
+
+
+
+                                                     [A[A[A[A[A[A
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A done
+Preparing transaction: | / done
+Verifying transaction: \ | / - \ done
+Executing transaction: / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | done
+WARNING conda.conda_pypi.main:notify_externally_managed_future(156): 
+  Did you know? You can install many PyPI packages with conda
+  using the conda-pypi beta. Get started:
+    https://docs.conda.io/projects/conda/en/stable/new-features.html
+
+#
+# To activate this environment, use
+#
+#     $ conda activate scdf-clrnet
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+Looking in indexes: https://download.pytorch.org/whl/cu121
+Collecting torch==2.1.2
+  Downloading torch-2.1.2%2Bcu121-cp310-cp310-linux_x86_64.whl (2200.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 GB 67.8 MB/s  0:00:24
+Collecting torchvision==0.16.2
+  Downloading torchvision-0.16.2%2Bcu121-cp310-cp310-linux_x86_64.whl (6.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 88.4 MB/s  0:00:00
+Collecting filelock (from torch==2.1.2)
+  Downloading filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions (from torch==2.1.2)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy (from torch==2.1.2)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.1.2)
+  Using cached networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch==2.1.2)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.1.2)
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting triton==2.1.0 (from torch==2.1.2)
+  Downloading triton-2.1.0-0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.2/89.2 MB 103.0 MB/s  0:00:00
+Collecting numpy (from torchvision==0.16.2)
+  Using cached numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting requests (from torchvision==0.16.2)
+  Downloading requests-2.28.1-py3-none-any.whl (62 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.16.2)
+  Using cached pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.1.2)
+  Using cached markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset-normalizer<3,>=2 (from requests->torchvision==0.16.2)
+  Downloading charset_normalizer-2.1.1-py3-none-any.whl (39 kB)
+Collecting idna<4,>=2.5 (from requests->torchvision==0.16.2)
+  Downloading idna-3.4-py3-none-any.whl (61 kB)
+Collecting urllib3<1.27,>=1.21.1 (from requests->torchvision==0.16.2)
+  Downloading urllib3-1.26.13-py2.py3-none-any.whl (140 kB)
+Collecting certifi>=2017.4.17 (from requests->torchvision==0.16.2)
+  Downloading certifi-2022.12.7-py3-none-any.whl (155 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.1.2)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Using cached pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Using cached numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: mpmath, urllib3, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, idna, fsspec, filelock, charset-normalizer, certifi, triton, requests, jinja2, torch, torchvision
+
+Successfully installed MarkupSafe-3.0.3 certifi-2022.12.7 charset-normalizer-2.1.1 filelock-4.1.0 fsspec-2026.9.0 idna-3.4 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 pillow-12.3.0 requests-2.28.1 sympy-1.14.0 torch-2.1.2+cu121 torchvision-0.16.2+cu121 triton-2.1.0 typing-extensions-4.16.0 urllib3-1.26.13
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting mmcv==1.7.2
+  Downloading mmcv-1.7.2.tar.gz (607 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 607.8/607.8 kB 54.2 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [17 lines of output]
+      Traceback (most recent call last):
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+          return hook(config_settings)
+        File "/tmp/pip-build-env-_920t85y/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+        File "/tmp/pip-build-env-_920t85y/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+        File "/tmp/pip-build-env-_920t85y/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/tmp/pip-build-env-_920t85y/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+        File "<string>", line 6, in <module>
+      ModuleNotFoundError: No module named 'pkg_resources'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'mmcv' when getting requirements to build wheel
+EXIT 1
+Collecting numpy<2
+  Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting addict
+  Using cached addict-2.4.0-py3-none-any.whl.metadata (1.0 kB)
+Collecting scikit-learn
+  Using cached scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting opencv-python-headless
+  Using cached opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting scikit-image
+  Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Collecting tqdm
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting p_tqdm
+  Downloading p_tqdm-1.4.2.tar.gz (6.0 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting imgaug
+  Downloading imgaug-0.4.0-py2.py3-none-any.whl.metadata (1.8 kB)
+Collecting Shapely<2
+  Downloading Shapely-1.8.5.post1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (43 kB)
+Collecting ujson
+  Downloading ujson-6.1.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (10.0 kB)
+Collecting yapf
+  Using cached yapf-0.43.0-py3-none-any.whl.metadata (46 kB)
+Collecting pathspec
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting timm
+  Using cached timm-1.0.31-py3-none-any.whl.metadata (42 kB)
+Collecting pandas
+  Using cached pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting scipy
+  Using cached scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Requirement already satisfied: packaging in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (26.3)
+Requirement already satisfied: setuptools in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (84.0.0)
+Requirement already satisfied: wheel in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (0.48.0)
+Collecting joblib>=1.2.0 (from scikit-learn)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python-headless
+  Using cached opencv_python_headless-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Requirement already satisfied: networkx>=3.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from scikit-image) (3.4.2)
+Requirement already satisfied: pillow>=10.1 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from scikit-image) (12.3.0)
+Collecting imageio!=2.35.0,>=2.33 (from scikit-image)
+  Downloading imageio-2.38.0-py3-none-any.whl.metadata (9.7 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image)
+  Downloading tifffile-2025.5.10-py3-none-any.whl.metadata (31 kB)
+Collecting lazy-loader>=0.4 (from scikit-image)
+  Using cached lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting pathos>=0.2.5 (from p_tqdm)
+  Downloading pathos-0.3.5-py3-none-any.whl.metadata (11 kB)
+Collecting six>=1.13.0 (from p_tqdm)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting matplotlib (from imgaug)
+  Using cached matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting opencv-python (from imgaug)
+  Using cached opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting platformdirs>=3.5.1 (from yapf)
+  Downloading platformdirs-4.12.4-py3-none-any.whl.metadata (5.5 kB)
+Collecting tomli>=2.0.1 (from yapf)
+  Downloading tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: torch in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from timm) (2.1.2+cu121)
+Requirement already satisfied: torchvision in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from timm) (0.16.2+cu121)
+Collecting pyyaml (from timm)
+  Using cached pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting huggingface_hub (from timm)
+  Downloading huggingface_hub-2.4.0-py3-none-any.whl.metadata (16 kB)
+Collecting safetensors (from timm)
+  Using cached safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytz>=2020.1 (from pandas)
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting ppft>=1.7.8 (from pathos>=0.2.5->p_tqdm)
+  Downloading ppft-1.7.8-py3-none-any.whl.metadata (12 kB)
+Collecting dill>=0.4.1 (from pathos>=0.2.5->p_tqdm)
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pox>=0.3.7 (from pathos>=0.2.5->p_tqdm)
+  Downloading pox-0.3.7-py3-none-any.whl.metadata (8.0 kB)
+Collecting multiprocess>=0.70.19 (from pathos>=0.2.5->p_tqdm)
+  Downloading multiprocess-0.70.19-py310-none-any.whl.metadata (7.5 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub->timm)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: filelock>=3.10.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from huggingface_hub->timm) (4.1.0)
+Requirement already satisfied: fsspec>=2023.5.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from huggingface_hub->timm) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface_hub->timm)
+  Using cached hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub->timm)
+  Downloading httpx2-2.14.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from huggingface_hub->timm) (4.16.0)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.14.0 (from httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Downloading httpcore2-2.14.0-py3-none-any.whl.metadata (27 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.14.0->httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting exceptiongroup>=1.0.2 (from anyio>=4.10->httpx2<3,>=2.0.0->huggingface_hub->timm)
+  Downloading exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->imgaug)
+  Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->imgaug)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib->imgaug)
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->imgaug)
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib->imgaug)
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+INFO: pip is looking at multiple versions of opencv-python to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python (from imgaug)
+  Using cached opencv_python-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Requirement already satisfied: sympy in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from torch->timm) (1.14.0)
+Requirement already satisfied: jinja2 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from torch->timm) (3.1.6)
+Requirement already satisfied: triton==2.1.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from torch->timm) (2.1.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from jinja2->torch->timm) (3.0.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from sympy->torch->timm) (1.3.0)
+Requirement already satisfied: requests in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from torchvision->timm) (2.28.1)
+Requirement already satisfied: charset-normalizer<3,>=2 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from requests->torchvision->timm) (2.1.1)
+Requirement already satisfied: urllib3<1.27,>=1.21.1 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from requests->torchvision->timm) (1.26.13)
+Requirement already satisfied: certifi>=2017.4.17 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from requests->torchvision->timm) (2022.12.7)
+Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 75.8 MB/s  0:00:00
+Downloading Shapely-1.8.5.post1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 56.4 MB/s  0:00:00
+Using cached addict-2.4.0-py3-none-any.whl (3.8 kB)
+Using cached scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+Using cached opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)
+Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.8/14.8 MB 79.0 MB/s  0:00:00
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading imgaug-0.4.0-py2.py3-none-any.whl (948 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 948.0/948.0 kB 63.9 MB/s  0:00:00
+Downloading ujson-6.1.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (56 kB)
+Using cached yapf-0.43.0-py3-none-any.whl (256 kB)
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Using cached timm-1.0.31-py3-none-any.whl (2.8 MB)
+Using cached pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+Using cached scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+Downloading imageio-2.38.0-py3-none-any.whl (328 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading pathos-0.3.5-py3-none-any.whl (82 kB)
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading multiprocess-0.70.19-py310-none-any.whl (134 kB)
+Downloading platformdirs-4.12.4-py3-none-any.whl (32 kB)
+Downloading pox-0.3.7-py3-none-any.whl (29 kB)
+Downloading ppft-1.7.8-py3-none-any.whl (56 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tifffile-2025.5.10-py3-none-any.whl (226 kB)
+Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading huggingface_hub-2.4.0-py3-none-any.whl (857 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 857.0/857.0 kB 35.9 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Using cached hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+Downloading httpx2-2.14.0-py3-none-any.whl (96 kB)
+Downloading httpcore2-2.14.0-py3-none-any.whl (84 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Using cached pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (770 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Using cached matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 71.1 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 90.5 MB/s  0:00:00
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (63.0 MB)
+Using cached safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Building wheels for collected packages: p_tqdm
+  Building wheel for p_tqdm (pyproject.toml): started
+  Building wheel for p_tqdm (pyproject.toml): finished with status 'done'
+  Created wheel for p_tqdm: filename=p_tqdm-1.4.2-py3-none-any.whl size=5495 sha256=044f9a396df5e21927143ca4e2e081325ae54c1049f6cb078be1477467cd4598
+  Stored in directory: /home/user1/.cache/pip/wheels/5c/eb/46/364fe18b96fa8438176535990d8c8ac9ac87becde4cd340d3d
+Successfully built p_tqdm
+Installing collected packages: pytz, addict, ujson, tzdata, truststore, tqdm, tomli, threadpoolctl, six, Shapely, safetensors, pyyaml, pyparsing, ppft, pox, platformdirs, pathspec, numpy, lazy-loader, kiwisolver, idna, hf-xet, h11, fonttools, exceptiongroup, dill, cycler, cloudpickle, click, yapf, tifffile, scipy, python-dateutil, opencv-python-headless, opencv-python, multiprocess, joblib, imageio, httpcore2, contourpy, anyio, scikit-learn, scikit-image, pathos, pandas, matplotlib, httpx2, p_tqdm, imgaug, huggingface_hub, timm
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.2.6
+    Uninstalling numpy-2.2.6:
+      Successfully uninstalled numpy-2.2.6
+  Attempting uninstall: idna
+    Found existing installation: idna 3.4
+    Uninstalling idna-3.4:
+      Successfully uninstalled idna-3.4
+
+Successfully installed Shapely-1.8.5.post1 addict-2.4.0 anyio-4.16.0 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 dill-0.4.1 exceptiongroup-1.3.1 fonttools-4.65.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.14.0 httpx2-2.14.0 huggingface_hub-2.4.0 idna-3.20 imageio-2.38.0 imgaug-0.4.0 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.10.9 multiprocess-0.70.19 numpy-1.26.4 opencv-python-4.11.0.86 opencv-python-headless-4.11.0.86 p_tqdm-1.4.2 pandas-2.3.3 pathos-0.3.5 pathspec-1.1.1 platformdirs-4.12.4 pox-0.3.7 ppft-1.7.8 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 pyyaml-6.0.3 safetensors-0.8.0 scikit-image-0.25.2 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 threadpoolctl-3.8.0 tifffile-2025.5.10 timm-1.0.31 tomli-2.5.0 tqdm-4.70.1 truststore-0.10.5 tzdata-2026.6 ujson-6.1.0 yapf-0.43.0
+Collecting mmcv==1.7.2
+  Using cached mmcv-1.7.2.tar.gz (607 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [15 lines of output]
+      Traceback (most recent call last):
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 175, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/setuptools/build_meta.py", line 380, in prepare_metadata_for_build_wheel
+          self.run_setup()
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+        File "<string>", line 6, in <module>
+      ModuleNotFoundError: No module named 'pkg_resources'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> mmcv
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+Collecting setuptools<70
+  Downloading setuptools-69.5.1-py3-none-any.whl.metadata (6.2 kB)
+Downloading setuptools-69.5.1-py3-none-any.whl (894 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 894.6/894.6 kB 8.0 MB/s  0:00:00
+Installing collected packages: setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.0.0
+    Uninstalling setuptools-84.0.0:
+      Successfully uninstalled setuptools-84.0.0
+Successfully installed setuptools-69.5.1
+Collecting mmcv==1.7.2
+  Using cached mmcv-1.7.2.tar.gz (607 kB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: addict in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (2.4.0)
+Requirement already satisfied: numpy in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (1.26.4)
+Requirement already satisfied: packaging in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (26.3)
+Requirement already satisfied: Pillow in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (12.3.0)
+Requirement already satisfied: pyyaml in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (6.0.3)
+Requirement already satisfied: yapf in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from mmcv==1.7.2) (0.43.0)
+Requirement already satisfied: platformdirs>=3.5.1 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from yapf->mmcv==1.7.2) (4.12.4)
+Requirement already satisfied: tomli>=2.0.1 in ./miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages (from yapf->mmcv==1.7.2) (2.5.0)
+Building wheels for collected packages: mmcv
+  Building wheel for mmcv (pyproject.toml): started
+  Building wheel for mmcv (pyproject.toml): finished with status 'done'
+  Created wheel for mmcv: filename=mmcv-1.7.2-py2.py3-none-any.whl size=929248 sha256=3d7d82e2353a2a9f6b7cd215fd271cac86d14f1c08455bbcfd814ba5a5895920
+  Stored in directory: /home/user1/.cache/pip/wheels/2e/b1/bd/1c6c8e396216c5d27666136cfe4336185acc5ec6eefb57e820
+Successfully built mmcv
+Installing collected packages: mmcv
+Successfully installed mmcv-1.7.2
+2 channel Terms of Service accepted
+Channels:
+ - nvidia/label/cuda-12.4.1
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): - \ | / - \ | / - \ | / - done
+Solving environment: | done
+
+
+==> WARNING: A newer version of conda exists. <==
+    current version: 26.5.3
+    latest version: 26.10.0
+
+Please update conda by running
+
+    $ conda self update
+
+
+
+## Package Plan ##
+
+  environment location: /home/user1/miniconda3/envs/scdf-clrnet
+
+  added / updated specs:
+    - cuda-cccl
+    - cuda-cudart-dev
+    - cuda-nvcc
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    ca-certificates-2026.11.5  |       h59cdc77_0         113 KB
+    cuda-cccl-12.4.127         |                0         1.4 MB  nvidia/label/cuda-12.4.1
+    cuda-cudart-12.4.127       |                0         198 KB  nvidia/label/cuda-12.4.1
+    cuda-cudart-dev-12.4.127   |                0         413 KB  nvidia/label/cuda-12.4.1
+    cuda-nvcc-12.4.131         |                0        62.6 MB  nvidia/label/cuda-12.4.1
+    ------------------------------------------------------------
+                                           Total:        64.7 MB
+
+The following NEW packages will be INSTALLED:
+
+  cuda-cccl          nvidia/label/cuda-12.4.1/linux-64::cuda-cccl-12.4.127-0 
+  cuda-cudart        nvidia/label/cuda-12.4.1/linux-64::cuda-cudart-12.4.127-0 
+  cuda-cudart-dev    nvidia/label/cuda-12.4.1/linux-64::cuda-cudart-dev-12.4.127-0 
+  cuda-nvcc          nvidia/label/cuda-12.4.1/linux-64::cuda-nvcc-12.4.131-0 
+
+The following packages will be UPDATED:
+
+  ca-certificates    conda-forge::ca-certificates-2026.10.~ --> pkgs/main::ca-certificates-2026.11.5-h59cdc77_0 
+
+
+
+Downloading and Extracting Packages: ...working...cuda-nvcc-12.4.131   | 62.6 MB   |            |   0% 
+cuda-cccl-12.4.127   | 1.4 MB    |            |   0% [A
+
+cuda-cudart-dev-12.4 | 413 KB    |            |   0% [A[A
+
+
+cuda-cudart-12.4.127 | 198 KB    |            |   0% [A[A[A
+
+
+
+ca-certificates-2026 | 113 KB    |            |   0% [A[A[A[A
+
+
+
+ca-certificates-2026 | 113 KB    | #4         |  14% [A[A[A[A
+
+
+
+ca-certificates-2026 | 113 KB    | ########## | 100% [A[A[A[A
+
+
+
+ca-certificates-2026 | 113 KB    | ########## | 100% [A[A[A[A
+
+
+cuda-cudart-12.4.127 | 198 KB    | ########## | 100% [A[A[A
+
+
+cuda-cudart-12.4.127 | 198 KB    | ########## | 100% [A[A[A
+
+
+cuda-cudart-12.4.127 | 198 KB    | ########## | 100% [A[A[A
+cuda-cccl-12.4.127   | 1.4 MB    | ########## | 100% [A
+cuda-cccl-12.4.127   | 1.4 MB    | ########## | 100% [A
+
+cuda-cudart-dev-12.4 | 413 KB    | ########## | 100% [A[A
+
+cuda-cudart-dev-12.4 | 413 KB    | ########## | 100% [A[A
+
+cuda-cudart-dev-12.4 | 413 KB    | ########## | 100% [A[A
+cuda-cccl-12.4.127   | 1.4 MB    | ########## | 100% [Acuda-nvcc-12.4.131   | 62.6 MB   | ########## | 100% cuda-nvcc-12.4.131   | 62.6 MB   | ########## | 100% cuda-nvcc-12.4.131   | 62.6 MB   | ########## | 100%                                                      
+                                                     [A
+
+                                                     [A[A
+
+
+                                                     [A[A[A
+
+
+
+                                                     [A[A[A[A done
+Preparing transaction: - done
+Verifying transaction: | done
+Executing transaction: - done
+WARNING conda.conda_pypi.main:notify_externally_managed_future(156): 
+  Did you know? You can install many PyPI packages with conda
+  using the conda-pypi beta. Get started:
+    https://docs.conda.io/projects/conda/en/stable/new-features.html
+

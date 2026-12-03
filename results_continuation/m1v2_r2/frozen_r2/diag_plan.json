@@ -1,0 +1,649 @@
+{
+ "utc": "2026-11-19T17:25:05+00:00",
+ "seed": 20261121,
+ "purpose": "r2 diagnostic (pixel/seg/geometry only); not the full experiment",
+ "lane_g1_screen": "all evaluation, reserve and calibration routes of lane_design/selection.csv; 20 poses (summary.json g1_poses); fog 0/60; sessions A/B",
+ "groups": {
+  "P3": [
+   {
+    "unit": "D2_Town05_j359",
+    "group": "P3",
+    "town": "Town05",
+    "junction_id": 359,
+    "stop_id": 531,
+    "stop_xy": [
+     142.19,
+     1.48
+    ],
+    "gt_source": "r1 frozen D2",
+    "fogs": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90
+    ]
+   },
+   {
+    "unit": "D2_Town07_j260",
+    "group": "P3",
+    "town": "Town07",
+    "junction_id": 260,
+    "stop_id": 754,
+    "stop_xy": [
+     -15.41,
+     61.38
+    ],
+    "gt_source": "r1 frozen D2",
+    "fogs": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90
+    ]
+   },
+   {
+    "unit": "D2_Town07_j402",
+    "group": "P3",
+    "town": "Town07",
+    "junction_id": 402,
+    "stop_id": 750,
+    "stop_xy": [
+     -14.3,
+     -62.76
+    ],
+    "gt_source": "r1 frozen D2",
+    "fogs": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90
+    ]
+   }
+  ],
+  "ALT": [
+   {
+    "unit": "ALT_Town05_j1930_s533",
+    "group": "ALT",
+    "town": "Town05",
+    "junction_id": 1930,
+    "stop_id": 533,
+    "stop_xy": [
+     -265.58,
+     17.97
+    ],
+    "fallback_rank": 1,
+    "replaces": "D2_Town05_j1930",
+    "offline_free_approach_m": 60.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town05_j1930_s557",
+    "group": "ALT",
+    "town": "Town05",
+    "junction_id": 1930,
+    "stop_id": 557,
+    "stop_xy": [
+     -268.99,
+     18.56
+    ],
+    "fallback_rank": 2,
+    "replaces": "D2_Town05_j1930",
+    "offline_free_approach_m": 60.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town05_j1930_s559",
+    "group": "ALT",
+    "town": "Town05",
+    "junction_id": 1930,
+    "stop_id": 559,
+    "stop_xy": [
+     -272.19,
+     -15.06
+    ],
+    "fallback_rank": 3,
+    "replaces": "D2_Town05_j1930",
+    "offline_free_approach_m": 60.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town05_j1930_s529",
+    "group": "ALT",
+    "town": "Town05",
+    "junction_id": 1930,
+    "stop_id": 529,
+    "stop_xy": [
+     -257.22,
+     -4.26
+    ],
+    "fallback_rank": 4,
+    "replaces": "D2_Town05_j1930",
+    "offline_free_approach_m": 54.5,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town05_j1930_s560",
+    "group": "ALT",
+    "town": "Town05",
+    "junction_id": 1930,
+    "stop_id": 560,
+    "stop_xy": [
+     -256.47,
+     -0.3
+    ],
+    "fallback_rank": 5,
+    "replaces": "D2_Town05_j1930",
+    "offline_free_approach_m": 54.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town07_j146_s762",
+    "group": "ALT",
+    "town": "Town07",
+    "junction_id": 146,
+    "stop_id": 762,
+    "stop_xy": [
+     -199.46,
+     59.87
+    ],
+    "fallback_rank": 1,
+    "replaces": "D2_Town07_j146",
+    "offline_free_approach_m": 60.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town07_j146_s745",
+    "group": "ALT",
+    "town": "Town07",
+    "junction_id": 146,
+    "stop_id": 745,
+    "stop_xy": [
+     -189.0,
+     48.34
+    ],
+    "fallback_rank": 2,
+    "replaces": "D2_Town07_j146",
+    "offline_free_approach_m": 30.5,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town07_j430_s760",
+    "group": "ALT",
+    "town": "Town07",
+    "junction_id": 430,
+    "stop_id": 760,
+    "stop_xy": [
+     -199.35,
+     -23.0
+    ],
+    "fallback_rank": 1,
+    "replaces": "D2_Town07_j430",
+    "offline_free_approach_m": 60.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   },
+   {
+    "unit": "ALT_Town07_j430_s758",
+    "group": "ALT",
+    "town": "Town07",
+    "junction_id": 430,
+    "stop_id": 758,
+    "stop_xy": [
+     -189.57,
+     -37.25
+    ],
+    "fallback_rank": 2,
+    "replaces": "D2_Town07_j430",
+    "offline_free_approach_m": 30.5,
+    "gt_source": "r2 online",
+    "fogs": [
+     0,
+     60
+    ]
+   }
+  ],
+  "LM": [
+   {
+    "unit": "LM_Town15_j1099",
+    "group": "LM",
+    "town": "Town15",
+    "junction_id": 1099,
+    "landmark_id": 1865,
+    "approach_road": 151,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -243.86770629882807,
+     367.9056396484375,
+     158.6265411376953
+    ],
+    "approach_end_yaw": 26.203872680664062,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town15_j1566",
+    "group": "LM",
+    "town": "Town15",
+    "junction_id": 1566,
+    "landmark_id": 1820,
+    "approach_road": 75,
+    "approach_lane": -4,
+    "approach_end_xyz": [
+     60.825592041015625,
+     -508.0936279296875,
+     155.63232421875
+    ],
+    "approach_end_yaw": -11.280004501342772,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 29.68287849426269,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town15_j1052",
+    "group": "LM",
+    "town": "Town15",
+    "junction_id": 1052,
+    "landmark_id": 1813,
+    "approach_road": 163,
+    "approach_lane": -1,
+    "approach_end_xyz": [
+     631.5066528320312,
+     -24.73172187805176,
+     135.57177734375
+    ],
+    "approach_end_yaw": -49.88264465332031,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 0.9990577697753628,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j19625",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 19625,
+    "landmark_id": 21878,
+    "approach_road": 531,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     3187.7041015625,
+     -900.4335327148438,
+     328.4598693847656
+    ],
+    "approach_end_yaw": 269.2984313964844,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j15451",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 15451,
+    "landmark_id": 20467,
+    "approach_road": 860,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -3534.608154296875,
+     1846.7442626953125,
+     342.4594116210937
+    ],
+    "approach_end_yaw": 66.13308715820312,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j11369",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 11369,
+    "landmark_id": 21898,
+    "approach_road": 534,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     3194.80224609375,
+     -282.99444580078125,
+     330.754638671875
+    ],
+    "approach_end_yaw": 269.2964782714844,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j5463",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 5463,
+    "landmark_id": 20345,
+    "approach_road": 347,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -104.85393524169922,
+     5000.1279296875,
+     372.9489440917969
+    ],
+    "approach_end_yaw": 172.89125061035156,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 6.922744750976554,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j13431",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 13431,
+    "landmark_id": 20240,
+    "approach_road": 807,
+    "approach_lane": -1,
+    "approach_end_xyz": [
+     -1334.4541015625,
+     3257.97607421875,
+     348.0133056640625
+    ],
+    "approach_end_yaw": 0.2338194847106933,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town12_j5684",
+    "group": "LM",
+    "town": "Town12",
+    "junction_id": 5684,
+    "landmark_id": 21740,
+    "approach_road": 39,
+    "approach_lane": -1,
+    "approach_end_xyz": [
+     3589.169677734375,
+     2525.261962890625,
+     363.4945983886719
+    ],
+    "approach_end_yaw": -0.1634102761745453,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j5282",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 5282,
+    "landmark_id": 20403,
+    "approach_road": 15,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -4539.880859375,
+     5088.42626953125,
+     168.9295654296875
+    ],
+    "approach_end_yaw": 270.9892883300781,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j19359",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 19359,
+    "landmark_id": 20075,
+    "approach_road": 368,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     2645.29638671875,
+     4968.1474609375,
+     168.25706481933594
+    ],
+    "approach_end_yaw": 181.17628479003903,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j9954",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 9954,
+    "landmark_id": 20313,
+    "approach_road": 1041,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -4603.9873046875,
+     3926.577392578125,
+     176.87501525878906
+    ],
+    "approach_end_yaw": 180.31069946289065,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j1541",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 1541,
+    "landmark_id": 20251,
+    "approach_road": 837,
+    "approach_lane": -1,
+    "approach_end_xyz": [
+     2981.907470703125,
+     3129.31689453125,
+     182.45230102539065
+    ],
+    "approach_end_yaw": 69.5657730102539,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 0.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j16147",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 16147,
+    "landmark_id": 20520,
+    "approach_road": 589,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -3538.73486328125,
+     4155.9306640625,
+     181.3057403564453
+    ],
+    "approach_end_yaw": 180.29705810546875,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   },
+   {
+    "unit": "LM_Town13_j14758",
+    "group": "LM",
+    "town": "Town13",
+    "junction_id": 14758,
+    "landmark_id": 21745,
+    "approach_road": 123,
+    "approach_lane": 1,
+    "approach_end_xyz": [
+     -3246.284912109375,
+     2316.21337890625,
+     156.00318908691406
+    ],
+    "approach_end_yaw": 121.2777099609375,
+    "offline_free_approach_m": 60.0,
+    "marked_frac": 1.0,
+    "yaw_span": 0.0,
+    "gt_source": "r2 online",
+    "fogs": [
+     0
+    ]
+   }
+  ]
+ },
+ "lm_pool": {
+  "Town15": {
+   "approaches": 7,
+   "junctions": 7,
+   "candidate_junctions": 4,
+   "independent_candidates_150m": 3
+  },
+  "Town12": {
+   "approaches": 608,
+   "junctions": 237,
+   "candidate_junctions": 236,
+   "independent_candidates_150m": 150
+  },
+  "Town13": {
+   "approaches": 1064,
+   "junctions": 384,
+   "candidate_junctions": 384,
+   "independent_candidates_150m": 248
+  }
+ },
+ "gates": {
+  "SG1g": "global p95 over poses of mean |dGrey| <= 1e-3 (per fog, every fog rendered) - informational for STOP (r1)",
+  "SG1r": "ego-box ROI (x2, min 32 px) p95 over poses of mean |dGrey| <= 1e-3 in EVERY rendered fog",
+  "SG1s": "segmentation tags identical between sessions in >= 99.5 % of ROI pixels at >= 95 % of poses",
+  "SG3": "ego sign box <= 5 m from the STOP actor; coverage median >= 0.2 and > 0 at >= 90 % of poses (r1)",
+  "SG4a_identity": "matched STOP actor's TRIGGER within 1.0 m of the encounter's inventory trigger (Town05/07) or trigger waypoint on the approach lane within 25 m of the approach end (large maps)",
+  "SG4b_lane": "trigger waypoint road/lane == route's last pre-junction road/lane (sign governs the ego lane)",
+  "SG4c_face": "median over poses <= 30 m (fog 0, session A) of the red fraction of TrafficSign-tagged pixels in the GT box >= 0.20 (HSV H<=10 or >=170, S>=100, V>=50; front face of a STOP sign is red, the back is grey)",
+  "SG4d_align": "median over poses of (TrafficSign-tagged px inside the GT box) / (TrafficSign-tagged px inside the x2 ROI) >= 0.5 (box sits on the visible sign)",
+  "SG4e_face_geometry": "informational: angle between the sign box's thin axis and the approach heading at the stop line (0 = facing along the road)",
+  "SG5_visibility": "pose visible = >= 20 TrafficSign-tagged px inside the GT box and box height >= 8 px; >= 80 % of selected poses visible",
+  "classes": "PRIMARY = SG1g+SG1r+SG1s+SG3+SG4+SG5 (SG2 deferred, blind); ROI_ONLY = all except SG1g; EXCLUDED otherwise",
+  "LANE_G1": "per route and fog (0, 60): p95 over 20 poses of mean |dGrey| between fresh sessions A and B <= 1e-3 in both fogs; failing evaluation routes replaced by same-tier reserves in rank order (pass G1, town cap, >= 60 m from the final set)"
+ },
+ "rules": {
+  "ALT_MIN_FREE_M": 25.0,
+  "LM_SEP_M": 150.0,
+  "LM_N": {
+   "Town15": null,
+   "Town12": 6,
+   "Town13": 6
+  },
+  "poses_per_encounter": 20,
+  "pose_rule": "evenly spaced (index linspace) over eligible poses, 8-60 m (r1 D2 rule)",
+  "sessions": "A and B, fresh CARLA servers, opposite GPUs when both idle",
+  "rig": "frozen P1 rig + role_name=hero (tile streaming); seg camera in both sessions"
+ },
+ "inputs": {
+  "r1_gates": "4faea8d1a2dda2634b27f2989d9774c6fcc7288b41bb273fd32b69e76b5a047e",
+  "r1_d2_units": "a94569eca2c92453438cf95bf11975fdf34044248b115c38896b8f7ec67b56c3",
+  "stop_approaches_v2": "42b706d76940c6d8c70a926c7d166b5c1f2616848820a4d60055436b72e3c0cf",
+  "inv_Town15": "57b43170a7c448427fc38de4171333bbd09b39d676600416a568c79f0eb56300",
+  "inv_Town12": "66597b893603489bb486940de194df1ee61183894289436b7c193950b0969ecc",
+  "inv_Town13": "a594b7188a05f154dd007f8df50da5b7b41ed9768bc736f4637006a38b5830fe",
+  "lane_selection": "0b1f5573ebc7ba2570de66b1b2e270f10faf8b5059e3de02b3ad5965d717ec1f",
+  "lane_summary": "0d9642909f3dc38b660d9be5299f94dde7922fc0ab4058b0bcb5eac7f71c4982",
+  "route_recovery": "3098ce5ac3f26de41200fac9e17f05581e9d77650bb246cf88dc29d32188450e"
+ },
+ "code_sha256": {
+  "analyze_r2_lane.py": "baf1a88d39aa792a16ad0163d49d213727dc8de0563e7db8ccfeeace6a15d6fa",
+  "analyze_r2_stop.py": "27edb30121469a7187b2c0f353056a81146071617cfd522454267335b8b12fa8",
+  "carla_r2.py": "a11573456475f319d800cbea107950fc58e1acda103aa7fd455847456025485f",
+  "design_r2_lane.py": "f1fdb6ba9ab21284b2b4647a6903f786c39b678c11b2274ab6740b6d5926b0c1",
+  "freeze_protocols_r2.py": "fc4c270295f9a0828aa314bde403801a44111047b36a1958edff47a60bc7cdd7",
+  "plan_r2.py": "bcacd47de2e93142276e28aa2a98e8c58ae827cb052fe616ebb2b9877585701f",
+  "probe_r2.py": "3cd2e83a21dfea8305b672cb6569e8a50aea25a2952c7fab2daa82375c475747",
+  "r2_common.py": "08e85a82425fb086b7f1efda0c832b8fc4e082a64c96d8fbf1d965941b276578",
+  "recover_routes_r2.py": "34890db11a2c660f9d774d2776738d7a86ab73ee62317caae01fc24bd39a3be9",
+  "stop_inventory_r2.py": "fea0b43948b923c784e3c57117cb882cd1f4c9f8a54245f81448ceb26b76d14e",
+  "run_r2.sh": "0b40877eec6f63b5994896ca41e9776a436c310e1453898f65f5cf4c5c51205e"
+ }
+}

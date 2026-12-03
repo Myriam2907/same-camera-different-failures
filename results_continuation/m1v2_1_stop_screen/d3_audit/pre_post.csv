@@ -1,0 +1,28 @@
+unit,group,class_preD3,SG4b_lane_preD3,failed_preD3,counts_as_encounter_preD3,class_postD3,SG4b_lane_postD3,failed_postD3,counts_as_encounter_postD3,changed
+D2_Town05_j359,P3,EXCLUDED,False,['SG4b_lane'],False,PRIMARY_CANDIDATE,True,[],True,True
+D2_Town07_j260,P3,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+D2_Town07_j402,P3,EXCLUDED,False,['SG4b_lane'],False,PRIMARY_CANDIDATE,True,[],True,True
+ALT_Town05_j1930_s533,ALT,EXCLUDED,False,['SG4b_lane'],False,PRIMARY_CANDIDATE,True,[],True,True
+ALT_Town05_j1930_s557,ALT,EXCLUDED,False,"['SG3', 'SG4b_lane']",False,EXCLUDED,True,['SG3'],False,True
+ALT_Town05_j1930_s559,ALT,EXCLUDED,False,"['SG3', 'SG4b_lane']",False,EXCLUDED,True,['SG3'],False,True
+ALT_Town05_j1930_s529,ALT,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],False,False
+ALT_Town05_j1930_s560,ALT,EXCLUDED,True,['SG3'],False,EXCLUDED,True,['SG3'],False,False
+ALT_Town07_j146_s762,ALT,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+ALT_Town07_j146_s745,ALT,EXCLUDED,False,"['SG1g', 'SG1r', 'SG4b_lane']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,True
+ALT_Town07_j430_s760,ALT,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+ALT_Town07_j430_s758,ALT,EXCLUDED,False,"['SG1g', 'SG1r', 'SG4b_lane']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,True
+LM_Town15_j1099,LM,EXCLUDED,True,['SG1r'],False,EXCLUDED,True,['SG1r'],False,False
+LM_Town15_j1566,LM,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+LM_Town15_j1052,LM,ROI_ONLY_CANDIDATE,True,['SG1g'],True,ROI_ONLY_CANDIDATE,True,['SG1g'],True,False
+LM_Town12_j19625,LM,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+LM_Town12_j15451,LM,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+LM_Town12_j11369,LM,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+LM_Town12_j5463,LM,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+LM_Town12_j13431,LM,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+LM_Town12_j5684,LM,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+LM_Town13_j5282,LM,EXCLUDED_ONLINE_ERROR,,,False,EXCLUDED_ONLINE_ERROR,,,False,False
+LM_Town13_j19359,LM,ROI_ONLY_CANDIDATE,True,['SG1g'],True,ROI_ONLY_CANDIDATE,True,['SG1g'],True,False
+LM_Town13_j9954,LM,EXCLUDED,True,"['SG1g', 'SG1r']",False,EXCLUDED,True,"['SG1g', 'SG1r']",False,False
+LM_Town13_j1541,LM,ROI_ONLY_CANDIDATE,True,['SG1g'],True,ROI_ONLY_CANDIDATE,True,['SG1g'],True,False
+LM_Town13_j16147,LM,PRIMARY_CANDIDATE,True,[],True,PRIMARY_CANDIDATE,True,[],True,False
+LM_Town13_j14758,LM,ROI_ONLY_CANDIDATE,True,['SG1g'],True,ROI_ONLY_CANDIDATE,True,['SG1g'],True,False

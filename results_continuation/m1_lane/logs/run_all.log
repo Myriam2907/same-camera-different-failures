@@ -1,0 +1,11 @@
+[2026-11-18T02:25:00+00:00] stage freeze: start
+[2026-11-18T02:25:34+00:00] stage freeze: rc 0 (33 s)
+[2026-11-18T02:25:34+00:00] stage acquire: start
+[2026-11-18T08:45:36+00:00] acquire finished: {'batches_done': 135, 'batches_total': 135, 'renders_done': 13500, 'renders_total': 13500, 'acquisition_eta_hours': np.float64(0.0)}; worker rc [0, 0]
+[2026-11-18T08:45:36+00:00] stage acquire: rc 0 (22803 s)
+[2026-11-18T08:45:36+00:00] stage validate_a: start
+[2026-11-18T08:46:04+00:00] stage validate_a: rc 0 (28 s)
+[2026-11-18T08:46:04+00:00] stage infer: start
+[2026-11-18T08:52:43+00:00] stage infer: rc 0 (399 s)
+[2026-11-18T08:52:43+00:00] stage validate_b: start
+[2026-11-18T08:52:44+00:00] stage validate_b: rc 3 (1 s)

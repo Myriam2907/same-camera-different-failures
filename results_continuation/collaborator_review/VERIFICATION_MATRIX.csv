@@ -1,0 +1,43 @@
+artifact,location,claim_or_value,source_file,check,status,note
+Abstract,M59-77,UFLD-v2 route-level mean +0.35 Holm p=0.003; H-L2 p<=6.4e-4,m1v2_1a_lane_eval/analysis/lane_results.json (ad1a82f4),re-derived,VERIFIED,
+Abstract,M72-75,YOLO misses fewer 25-40 m signs Holm p=0.047; 3.4x spurious rate,stop_results.json (83b328c1); a1_stop_fp_definitions,re-derived,VERIFIED,3.38 (SPUR) 3.36 (CONV)
+Abstract,M67-68,confidence and energy separate failures only because they re-read the decision,A2/A3 data,re-derived,CORRECTION REQUIRED,only demonstrated for misses; box-level AUROC 0.90 for spurious (C2)
+Table 1 design,M178-198 lane,12600 renders,renders dir count,counted,VERIFIED,28 routes x 50 x 9
+Table 1 design,M194 STOP,5568 renders,renders dir count,counted,CORRECTION REQUIRED,4320 RGB; 5568 = files (4320+960 seg+144 csv+144 DONE)
+Table 2 lanegate,M284-298,clear-weather lane gate values,lane_eval v1 outputs,not re-derived,CARRIED,V4.1 report / FINAL_CONSOLIDATION
+Table 3 conf,M624-648 H-L1 UFLD,+.346 [.164 .523] 16/2/3 Holm .003,lane_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-L1 CLRNet,-.124 [-.212 -.047] 5/5/11 Holm .998,lane_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-L1 LaneATT,+.008 [-.106 .116] 9/3/9 Holm .887,lane_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-L2 vs CLRNet,+.470 [.287 .651] 17/0/4 Holm 1.4e-4,lane_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-L2 vs LaneATT,+.338 [.165 .511] 16/1/4 Holm 6.4e-4,lane_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-S1 fpb,+.192 [.096 .297] 10/3/1 Holm .047,stop_results.json,re-derived + exact sign test recomputed,VERIFIED,p=0.01172 x4
+Table 3 conf,M624-648 H-S1 original,+.008 [-.014 .027] 6/6/2 Holm 1.0,stop_results.json,re-derived,VERIFIED,Holm within secondary 4 tests
+Table 3 conf,M624-648 H-S2 YOLO RF-DETR,+.047 and +.068 with CIs and counts,stop_results.json,re-derived,VERIFIED,
+Table 3 conf,M624-648 H-S3,median .963 8/0/1 Holm .117,stop_results.json,re-derived,VERIFIED,
+Table 3 footnote,M645-647,Holm-adjusted as if in the family,analyze_stop_v21a.py hypotheses(),code read,CORRECTION REQUIRED,within own 4 secondary tests; same decision (C17)
+Table fptransfer,M727-743 12 values,SPUR FPB SFR non-sig per detector/op,stop_*_pass1.csv + acq_frames/other_signs,recomputed from raw boxes; n_spur equals frozen labels (11760 rows 0 mismatch),VERIFIED,CONV differs <1% at fpb and 13% at RF-DETR original
+Table 4 monitor,M528-551 AUROC (18 values),25-40 m band AUROC,stop_monitoring/eval_run_4/metrics.csv,re-derived,VERIFIED,Fourier = four_O_pooled
+Table 4 monitor,M528-551 false alarms,83-87% (contrast Fourier Mahalanobis); NIQE 56-59%,stop_monitoring/eval_run_4/alerts.csv,re-derived,CORRECTION REQUIRED,per-row ranges over miss+spur: 85-86 / 83-84 / 85-86 / NIQE 56-58 (C14)
+Table 4 caption,M533-534,max confidence and energy miss 63-98% of failures,eval_run_4/alerts.csv,recall 0.375 and 0.019,VERIFIED,
+Table stop coverage,M449-476 coverage 28 values,coverage by fog,stop_reeval/server_v2/summary_by_operating_point.csv,re-derived,VERIFIED,
+Table stop sustained,M449-476 14 values,sustained range (cont column),summary_by_operating_point.csv D_sus_cont_w2_q0.8,re-derived,VERIFIED,
+Table stop R_sign block,M459-463,retained range per fog,results/final,not re-derived,CARRIED,V4.1 report
+Fig 3,M576-585 / m0 finest_strata_auprc.csv,11 strata values; 0.953 vs 0.976; 0.10-0.14 vs 0.153; +0.08..+0.20,m0/report/figures/finest_strata_auprc.csv + m0 run_1 metrics,re-derived CSV (PDF not re-rendered),VERIFIED,
+Fig 3 caption,M579-583,lane reach is best decision-coupled score,P0-4 analysis,re-derived,CORRECTION REQUIRED,equals availability indicator (C1)
+Text,M524-526,191 at 25 m 43 at 21 m; 855 of 859 YOLO misses; 1102 RF-DETR,A2/A3 data,re-derived,VERIFIED,
+Text,M596-597,AURC 0.115 / perfect 0.106 / random 0.41 / image 0.26-0.28,m0 run_1 riskcov.csv,re-derived,CORRECTION REQUIRED,image primary monitors 0.262 0.284 0.399 0.399 (C13)
+Text,M570-572,contrast darkchannel spectrum alarm on 100% of non-failure frames at every fog level,m0 run_1 alerts.csv,re-derived,CORRECTION REQUIRED,100% at fog 15-90; 5-7% at fog 0 (C11)
+Text,M714,Holm p would be 0.084,exact binomial,recomputed,CORRECTION REQUIRED,0.0859 (C5)
+Text,M368-372,alert threshold is the clear (1-alpha) quantile,m0.py normalise/evaluate_target,code read + 27 pairs recomputed equal to frozen alerts.csv,CORRECTION REQUIRED,undisclosed rules (C10)
+Text,M381,frozen before outputs existed,file mtimes,compared,CORRECTION REQUIRED,lane plan 17:32:41 after CLRNet/LaneATT pass 1 at 17:25 (C4)
+Text,M346,All monitors are untrained,m0.py m0_ext_eval.py stop_eval_ext.py,code read,CORRECTION REQUIRED,Mahalanobis/spectral reference/z-norm fitted on clear frames; NIQE/BRISQUE pretrained (C6)
+Text,M822-824,blind to confident wrong outputs,A3 box-level AUROC,re-derived,CORRECTION REQUIRED,box-level confidence AUROC 0.90 (C2)
+Text,M754-755,alternative FP definitions give the same budget-dependent pattern,section8_followup stop_fp_matched_table.csv,read,CORRECTION REQUIRED,non-signage crossover moves to 0.02-0.05 (C18)
+Text,M745-756,fpb thresholds do not equalise FP on new scenes; matched analysis exploratory,stop_fp_matched_table.csv; a1,re-derived,VERIFIED,
+Text,M611-620,gates: 252/252; 56/56; I116 excluded; 21 routes 6 towns; SG2 2 of 16,lane_results.json stop_results.json,re-derived,VERIFIED,
+Supp Table S1,S53-80,gate outcomes,lane_results.json stop_results.json acquisition_checks.json,spot-checked (L-G3 167/168; L-G6 21/6; SG2 14/16),VERIFIED,
+Supp Table S2,S82-104,Blind column,file mtimes,compared,CORRECTION REQUIRED,A-D not blind (C15)
+Supp text,S114-121,22 confirmatory = 8 curve 4 strong 6 junction 2 mild 2 straight; 21 retained by town 3/7/4/5/1/1,route_manifest.csv + lane_results.json,re-derived,VERIFIED,
+Supp Table S12,S342,matched FP table and recalibrated CIs,stop_fp_matched_results.json,spot-checked 0.02 and 0.3,CARRIED,V4.1 report; non-signage rows to add (C18)
+Fig P1 P2 P4 / Figs 1-2 / Tables S3-S11 S13-S19,various,figure data and tables,section8_followup and earlier reports,not re-derived here,CARRIED,only numbers quoted in the text were checked
+V4.1 package,manuscript_v4.1,all files,SHA256SUMS.txt,sha256 of every listed file,VERIFIED,0 mismatches; none modified

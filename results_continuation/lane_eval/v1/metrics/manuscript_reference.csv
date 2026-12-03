@@ -1,0 +1,24 @@
+item,manuscript,recomputed_original_definition,v1_primary,v1_note
+"Table 2 R_lane 8.9 m, Fog0",1.0,1.0,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog15",1.0,1.0,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog30",1.0,1.0,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog45",1.0,0.9998233905047365,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog60",0.99,0.9946698322744257,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog75",0.97,0.9738013479863465,,R_lane retired; see availability + conditional error
+"Table 2 R_lane 8.9 m, Fog90",0.95,0.9545191988563231,,R_lane retired; see availability + conditional error
+near MAE clear (px),4.63,4.632561123477731,4.632561123477731,
+near MAE Fog90 (px),4.9,4.900900841390381,4.900900841390381,
+"near availability, all severities (%)",100.0,100.0,100.0,
+near range (m),8.913,8.913396461185425,8.913396461185425,
+25 m row range (m),25.085,25.057445435759853,25.057445435759853,25.085 = 3-frame (samples 103-105) mean
+25 m availability Fog30 (%),85.5,85.45454545454545,85.45454545454545,
+25 m availability Fog75 (%),88.7,88.72727272727273,88.72727272727273,
+25 m availability Fog90 (%),56.7,56.72727272727271,56.72727272727271,
+25 m availability drop clear->Fog90 (pp),43.3,43.27272727272729,43.27272727272729,
+25 m conditional error clear (cm),3.1,3.0842237388370988,3.0842237388370988,
+25 m conditional error Fog90 (cm),4.9,4.902463586574061,4.902463586574061,
+trivial x=640 MAE (px),40.92,40.922255513667025,43.090109112409394,"original: pilot, 109 unmasked frames; v1: pilot, 88 eligible"
+Hough corridor width (px),386.17,386.16525419767163,381.29170879534774,
+GT lane width (px),258.62,258.62257328113543,258.6424948158594,
+polynomial (saved) x trivial,14.82,14.815199758992557,,v1 reports availability + conditional error instead
+polynomial (other variant) x trivial,13.89,,,no saved output; see poly_13p89_check.csv

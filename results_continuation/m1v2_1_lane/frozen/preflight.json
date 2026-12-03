@@ -1,0 +1,54 @@
+{
+ "utc": "2026-11-19T22:53:41+00:00",
+ "ok": true,
+ "checks": {
+  "protocol_and_code_sha": {
+   "protocol_sha_ok": {
+    "M1V2_1_LANE_PROTOCOL.json": true,
+    "M1V2_1_STOP_PROTOCOL.json": true
+   },
+   "code_sha_ok": {
+    "M1V2_1_LANE_PROTOCOL.json:analyze_r2_lane.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:analyze_r2_stop.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:carla_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:design_r2_lane.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:freeze_protocols_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:plan_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:probe_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:r2_common.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:recover_routes_r2.py": true,
+    "M1V2_1_LANE_PROTOCOL.json:stop_inventory_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:analyze_r2_lane.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:analyze_r2_stop.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:carla_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:design_r2_lane.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:freeze_protocols_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:plan_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:probe_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:r2_common.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:recover_routes_r2.py": true,
+    "M1V2_1_STOP_PROTOCOL.json:stop_inventory_r2.py": true
+   },
+   "ok": true
+  },
+  "selection_sha_matches_diag_plan": true,
+  "lane_summary_sha_matches_diag_plan": true,
+  "g1_all_37_pass": true,
+  "g1_p95_max": 0.0007036658300994,
+  "n_confirmatory": 22,
+  "n_descriptive": 4,
+  "n_calibration": 2,
+  "descriptive_routes": [
+   "I007_Town03_curve",
+   "I057_Town04_strong_curve",
+   "I089_Town05_curve",
+   "I098_Town05_strong_curve"
+  ],
+  "confirmatory_inband_ge10": true,
+  "descriptive_inband_lt10": true,
+  "route_rows_cover_poses": true,
+  "renders_planned": 12600
+ },
+ "manifest_sha256": "b2890a816caa0095444f4b08e6eee4829c0338800b514d5ca37ed2569556aa3c",
+ "protocol_sha256": "491ba2140162930d4676de0b31155b8ab71f583b9ad00d91085430358710169f"
+}

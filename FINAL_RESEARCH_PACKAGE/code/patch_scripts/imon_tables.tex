@@ -1,0 +1,110 @@
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{(\conf/\expl) IMON-1 box-level confidence (M-H2) and decision coupling (M-H1). M-H2: per-encounter AUROC of box
+confidence for spurious vs.\ correct accepted boxes, mean over eligible encounters with unit-bootstrap 95\% CI, encounters
+with AUROC $>0.5$ / eligible, one-sided exact sign-flip $p$ (Holm over the two \fpb{} tests); original rows descriptive.
+M-H1: mean per-encounter AUROC(max.\ confidence) $-$ AUROC(no-box indicator), unit-bootstrap CI; criterion: upper bound
+$<0.02$.}
+\label{tab:imonh12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & mean [95\% CI] & $>0.5$ / n & $p$ (Holm)\\
+\midrule
+M-H2 RF-DETR \fpb & 0.852 [0.802, 0.897] & 11/11 & 4.9e-04 (0.0005)\\
+M-H2 RF-DETR orig. & 0.859 [0.823, 0.897] & 14/14 & 6.1e-05 (--)\\
+M-H2 YOLO \fpb & 0.841 [0.798, 0.881] & 12/12 & 2.4e-04 (0.0005)\\
+M-H2 YOLO orig. & 0.840 [0.799, 0.878] & 12/12 & 2.4e-04 (--)\\
+\midrule
+Test & $\Delta$ [95\% CI] & n enc. & criterion met\\
+\midrule
+M-H1 RF-DETR \fpb & +0.001 [0.000, 0.002] & 14 & yes\\
+M-H1 RF-DETR orig. & +0.122 [0.041, 0.233] & 8 & no\\
+M-H1 YOLO \fpb & +0.027 [0.005, 0.060] & 14 & no\\
+M-H1 YOLO orig. & +0.023 [0.005, 0.050] & 14 & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 pooled AUROC over fogs 0--90 (all units pooled; oracle AUROC is the frozen orientation, the reverse
+orientation is $1-$AUROC; the comparison oracle in Table~\mainref{tab:imon} uses the better orientation per unit). Image monitors:
+RMS contrast, dark channel, pooled spectral distance (leave-one-town-out calibration). dist.: true-distance oracle; fog: fog-level
+oracle; no-box: missing-output baseline; conf.: maximum confidence (STOP only). Lane scores are per cell; ``wrong'' is among
+cells with an output.}
+\label{tab:imonpooled}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Target & contr. & dark & spec. & dist. & fog & no-box & conf.\\
+\midrule
+Lane missing, UFLD-v2 & 0.63 & 0.62 & 0.56 & 0.69 & 0.61 & -- & --\\
+Lane missing, CLRNet & 0.45 & 0.46 & 0.27 & 0.73 & 0.26 & -- & --\\
+Lane missing, LaneATT & 0.53 & 0.65 & 0.50 & 0.68 & 0.53 & -- & --\\
+Lane wrong, UFLD-v2 (86 events) & 0.24 & 0.52 & 0.23 & 0.59 & 0.19 & -- & --\\
+Lane wrong, CLRNet & 0.43 & 0.59 & 0.46 & 0.66 & 0.47 & -- & --\\
+Lane wrong, LaneATT & 0.49 & 0.72 & 0.52 & 0.57 & 0.61 & -- & --\\
+STOP miss, YOLO \fpb & 0.48 & 0.49 & 0.49 & 0.94 & 0.54 & 0.98 & 0.99\\
+STOP miss, RF-DETR \fpb & 0.51 & 0.54 & 0.52 & 0.93 & 0.52 & 1.00 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 within-fog comparison (M-H3): mean over eligible units of (image-monitor AUROC within fog 15--90
+$-$ better orientation of the distance oracle), with unit-bootstrap 95\% CI. n: units with at least 10 failures and 10
+non-failures in some fog stratum. A CI entirely below 0 means the oracle is better. UFLD-v2 wrong outputs have one eligible
+route and no CI.}
+\label{tab:imonwithin}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target & n & contrast & dark channel & spectral\\
+\midrule
+Lane missing, clrnet & 4 & -0.321 [-0.45, -0.22] & -0.317 [-0.42, -0.22] & -0.359 [-0.46, -0.26]\\
+Lane missing, laneatt & 14 & -0.327 [-0.40, -0.23] & -0.347 [-0.46, -0.22] & -0.352 [-0.42, -0.28]\\
+Lane missing, ufld & 16 & -0.280 [-0.38, -0.16] & -0.313 [-0.40, -0.19] & -0.325 [-0.41, -0.20]\\
+Lane wrong, clrnet & 9 & -0.264 [-0.37, -0.16] & -0.287 [-0.42, -0.15] & -0.308 [-0.42, -0.17]\\
+Lane wrong, laneatt & 3 & -0.354 [-0.46, -0.18] & -0.295 [-0.44, -0.03] & -0.352 [-0.42, -0.31]\\
+Lane wrong, ufld & 1 & -0.426 & -0.594 & +0.177\\
+STOP miss, rfdetr \fpb & 12 & -0.435 [-0.58, -0.31] & -0.435 [-0.60, -0.27] & -0.462 [-0.59, -0.33]\\
+STOP miss, yolo \fpb & 9 & -0.465 [-0.61, -0.32] & -0.309 [-0.47, -0.17] & -0.636 [-0.77, -0.49]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 false-alert rate among non-failure cells (lane) or frames (STOP) at nominal $\alpha=0.05$, per fog level;
+thresholds from fog-0 frames of the other towns (leave-one-town-out). The fog-0 column is the clear-weather false-alert
+rate, the realised budget; recall is in \path{analysis/alerts_*.csv}.}
+\label{tab:imonalert}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Target & Monitor & 0 & 15 & 30 & 45 & 60 & 75 & 90\\
+\midrule
+Lane missing, UFLD-v2 & contrast & 0.07 & 0.61 & 0.80 & 1.00 & 1.00 & 1.00 & 1.00\\
+ & dark channel & 0.18 & 0.78 & 0.91 & 0.42 & 0.72 & 0.82 & 0.91\\
+ & spectral & 0.04 & 0.90 & 0.93 & 1.00 & 1.00 & 1.00 & 1.00\\
+\midrule
+Lane missing, CLRNet & contrast & 0.09 & 0.69 & 0.86 & 0.96 & 0.98 & 1.00 & 1.00\\
+ & dark channel & 0.14 & 0.79 & 0.91 & 0.56 & 0.76 & 0.81 & 0.85\\
+ & spectral & 0.05 & 0.86 & 0.94 & 0.99 & 1.00 & 1.00 & 1.00\\
+\midrule
+Lane missing, LaneATT & contrast & 0.01 & 0.69 & 0.86 & 0.97 & 0.98 & 1.00 & 1.00\\
+ & dark channel & 0.12 & 0.76 & 0.89 & 0.43 & 0.73 & 0.74 & 0.74\\
+ & spectral & 0.02 & 0.84 & 0.96 & 1.00 & 1.00 & 1.00 & 1.00\\
+\midrule
+STOP miss, YOLO \fpb & contrast & 0.08 & 0.32 & 0.51 & 0.78 & 0.78 & 0.78 & 0.77\\
+ & dark channel & 0.11 & 0.50 & 0.54 & 0.29 & 0.28 & 0.26 & 0.22\\
+ & spectral & 0.19 & 0.50 & 0.53 & 0.56 & 0.58 & 0.58 & 0.58\\
+\midrule
+STOP miss, RF-DETR \fpb & contrast & 0.05 & 0.34 & 0.51 & 0.73 & 0.72 & 0.72 & 0.70\\
+ & dark channel & 0.10 & 0.50 & 0.53 & 0.28 & 0.27 & 0.25 & 0.22\\
+ & spectral & 0.21 & 0.56 & 0.57 & 0.51 & 0.51 & 0.52 & 0.50\\
+\bottomrule
+\end{tabular}
+\end{table*}

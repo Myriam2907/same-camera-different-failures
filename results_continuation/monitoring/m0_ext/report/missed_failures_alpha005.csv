@@ -1,0 +1,32 @@
+target,monitor,family,n_fail,missed,missed_share,unnecessary_alerts_on_ok,n_ok
+lane_fail_25,img_contrast_full,image_only,191,0,0.0,1478.0,1734.0
+lane_fail_25,img_specdist_pooled_full,image_only,191,0,0.0,1472.0,1734.0
+lane_fail_25,four_O_pooled,image_only,191,0,0.0,1473.0,1734.0
+lane_fail_25,iqa_niqe,image_only,191,42,0.2198952879581152,975.0,1734.0
+lane_fail_25,iqa_brisque,image_only,191,191,1.0,14.0,1734.0
+lane_fail_25,lane_pexist_far,model_dependent,191,0,0.0,482.0,1734.0
+lane_fail_25,lane_msp_far,model_dependent,191,138,0.7225130890052356,256.0,1734.0
+lane_fail_25,lane_energy_far,model_dependent,191,32,0.1675392670157068,474.0,1734.0
+lane_fail_25,lane_maha_feat,model_dependent,191,0,0.0,1479.0,1734.0
+lane_fail_25,lane_width_instability,task_specific,191,168,0.8795811518324608,129.0,1734.0
+lane_fail_25,[missed by all monitors],-,191,0,0.0,,
+lane_fail_25,[caught only by model/task signals],-,191,0,0.0,,
+lane_fail_25,[caught only by image-only signals],-,191,0,0.0,,
+stop_miss_rfdetr,img_contrast_full,image_only,1102,134,0.12159709618874774,1669.0,1943.0
+stop_miss_rfdetr,img_specdist_pooled_full,image_only,1102,134,0.12159709618874774,1647.0,1943.0
+stop_miss_rfdetr,iqa_niqe,image_only,1102,434,0.3938294010889292,1101.0,1943.0
+stop_miss_rfdetr,iqa_brisque,image_only,1102,1089,0.9882032667876588,100.0,1943.0
+stop_miss_rfdetr,stop_maxconf_neg,model_dependent,1102,1000,0.9074410163339383,82.0,1943.0
+stop_miss_rfdetr,stop_track_loss,task_specific,1102,1047,0.9500907441016334,0.0,1943.0
+stop_miss_rfdetr,[missed by all monitors],-,1102,99,0.08983666061705989,,
+stop_miss_rfdetr,[caught only by model/task signals],-,1102,8,0.007259528130671506,,
+stop_miss_rfdetr,[caught only by image-only signals],-,1102,848,0.7695099818511797,,
+stop_spur_rfdetr,img_contrast_full,image_only,266,10,0.03759398496240601,2381.0,2779.0
+stop_spur_rfdetr,img_specdist_pooled_full,image_only,266,13,0.04887218045112782,2362.0,2779.0
+stop_spur_rfdetr,iqa_niqe,image_only,266,111,0.41729323308270677,1614.0,2779.0
+stop_spur_rfdetr,iqa_brisque,image_only,266,245,0.9210526315789473,92.0,2779.0
+stop_spur_rfdetr,stop_maxconf_neg,model_dependent,266,250,0.9398496240601504,168.0,2779.0
+stop_spur_rfdetr,stop_unsupported,task_specific,266,185,0.6954887218045113,25.0,2779.0
+stop_spur_rfdetr,[missed by all monitors],-,266,6,0.022556390977443608,,
+stop_spur_rfdetr,[caught only by model/task signals],-,266,4,0.015037593984962405,,
+stop_spur_rfdetr,[caught only by image-only signals],-,266,165,0.6203007518796992,,

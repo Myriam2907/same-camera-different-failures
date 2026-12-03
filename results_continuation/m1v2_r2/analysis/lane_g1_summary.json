@@ -1,0 +1,68 @@
+{
+ "utc": "2026-11-19T21:20:12+00:00",
+ "g1_by_role": [
+  {
+   "role": "calibration",
+   "G1": "PASS",
+   "n": 2
+  },
+  {
+   "role": "evaluation",
+   "G1": "PASS",
+   "n": 26
+  },
+  {
+   "role": "reserve",
+   "G1": "PASS",
+   "n": 9
+  }
+ ],
+ "g1_fail_routes": [],
+ "replacements": [],
+ "final_by_tier": {
+  "curve": 10,
+  "junction_approach": 6,
+  "mild_curve": 2,
+  "straight": 2,
+  "strong_curve": 6
+ },
+ "final_towns_by_tier": {
+  "curve": {
+   "Town04": 4,
+   "Town05": 4,
+   "Town03": 1,
+   "Town06": 1
+  },
+  "junction_approach": {
+   "Town06": 2,
+   "Town05": 1,
+   "Town03": 1,
+   "Town04": 1,
+   "Town07": 1
+  },
+  "mild_curve": {
+   "Town03": 1,
+   "Town04": 1
+  },
+  "straight": {
+   "Town06": 2
+  },
+  "strong_curve": {
+   "Town04": 2,
+   "Town03": 1,
+   "Town05": 1,
+   "Town06": 1,
+   "Town10HD": 1
+  }
+ },
+ "final_n_towns": 6,
+ "final_calibration": [
+  "I032_Town04_mild_curve",
+  "I126_Town06_mild_curve"
+ ],
+ "final_routes_ge10_inband_far": 22,
+ "final_inband_far_cells": 1991,
+ "final_outband_far_cells": 1820,
+ "final_routes_ge10_disc25": 4,
+ "pending": 0
+}

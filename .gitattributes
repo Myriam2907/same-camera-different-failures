@@ -8,3 +8,9 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.npy filter=lfs diff=lfs merge=lfs -text
 *.npz filter=lfs diff=lfs merge=lfs -text
+
+# Frozen evidence is hash-verified: store and check out these bytes exactly (no CRLF/LF conversion)
+results_continuation/** -text
+continuation/** -text
+FINAL_RESEARCH_PACKAGE/** -text
+docs/** -text

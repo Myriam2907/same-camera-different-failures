@@ -1,0 +1,13 @@
+target,category,severity,trial,sample_id,distance_m,alerted_by
+stop_miss_rfdetr,missed by all monitors,0,1,52,51.207287,none
+stop_miss_rfdetr,missed by all monitors,0,5,77,38.84779,none
+stop_miss_rfdetr,caught only by model/task signals,0,1,79,37.836685,stop_maxconf_neg
+stop_miss_rfdetr,caught only by model/task signals,0,5,75,39.832367,stop_maxconf_neg
+stop_miss_rfdetr,caught only by image-only signals,0,1,51,51.704872,img_contrast_full
+stop_miss_rfdetr,caught only by image-only signals,90,5,84,35.40976,"img_contrast_full,img_specdist_pooled_full,iqa_niqe"
+stop_spur_rfdetr,missed by all monitors,0,1,130,13.463384,none
+stop_spur_rfdetr,missed by all monitors,0,5,98,28.579386,none
+stop_spur_rfdetr,caught only by model/task signals,0,3,97,29.046013,stop_unsupported
+stop_spur_rfdetr,caught only by model/task signals,0,5,132,12.589207,"stop_maxconf_neg,stop_unsupported"
+stop_spur_rfdetr,caught only by image-only signals,0,1,129,13.907831,img_contrast_full
+stop_spur_rfdetr,caught only by image-only signals,90,5,130,13.473173,"img_contrast_full,img_specdist_pooled_full,iqa_niqe"

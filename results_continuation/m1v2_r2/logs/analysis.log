@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_r2/analyze_r2_stop.py", line 209, in <module>
+    main()
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_r2/analyze_r2_stop.py", line 173, in main
+    rec["align_median"] = float(sg.align.median()); rec["SG4d_align"] = bool(rec["align_median"] >= 0.5)
+                                ^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'median'
+[2026-11-19T21:20:12+00:00] {'utc': '2026-11-19T21:20:12+00:00', 'g1_by_role': [{'role': 'calibration', 'G1': 'PASS', 'n': 2}, {'role': 'evaluation', 'G1': 'PASS', 'n': 26}, {'role': 'reserve', 'G1': 'PASS', 'n': 9}], 'g1_fail_routes': [], 'replacements': [], 'final_by_tier': {'curve': 10, 'junction_approach': 6, 'mild_curve': 2, 'straight': 2, 'strong_curve': 6}, 'final_towns_by_tier': {'curve': {'Town04': 4, 'Town05': 4, 'Town03': 1, 'Town06': 1}, 'junction_approach': {'Town06': 2, 'Town05': 1, 'Town03': 1, 'Town04': 1, 'Town07': 1}, 'mild_curve': {'Town03': 1, 'Town04': 1}, 'straight': {'Town06': 2}, 'strong_curve': {'Town04': 2, 'Town03': 1, 'Town05': 1, 'Town06': 1, 'Town10HD': 1}}, 'final_n_towns': 6, 'final_calibration': ['I032_Town04_mild_curve', 'I126_Town06_mild_curve'], 'final_routes_ge10_inband_far': 22, 'final_inband_far_cells': 1991, 'final_outband_far_cells': 1820, 'final_routes_ge10_disc25': 4, 'pending': 0}
+[2026-11-19T22:36:58+00:00] 
+group   town                 class  n
+  ALT Town05              EXCLUDED  4
+  ALT Town05     PRIMARY_CANDIDATE  1
+  ALT Town07              EXCLUDED  4
+   LM Town12              EXCLUDED  2
+   LM Town12     PRIMARY_CANDIDATE  4
+   LM Town13              EXCLUDED  1
+   LM Town13 EXCLUDED_ONLINE_ERROR  1
+   LM Town13     PRIMARY_CANDIDATE  1
+   LM Town13    ROI_ONLY_CANDIDATE  3
+   LM Town15              EXCLUDED  2
+   LM Town15    ROI_ONLY_CANDIDATE  1
+   P3 Town05              EXCLUDED  1
+   P3 Town07              EXCLUDED  1
+   P3 Town07     PRIMARY_CANDIDATE  1
+[2026-11-19T22:36:58+00:00] encounters counting: 11
+[2026-11-19T22:41:00+00:00] 
+group   town                 class  n
+  ALT Town05              EXCLUDED  3
+  ALT Town05     PRIMARY_CANDIDATE  2
+  ALT Town07              EXCLUDED  4
+   LM Town12              EXCLUDED  2
+   LM Town12     PRIMARY_CANDIDATE  4
+   LM Town13              EXCLUDED  1
+   LM Town13 EXCLUDED_ONLINE_ERROR  1
+   LM Town13     PRIMARY_CANDIDATE  1
+   LM Town13    ROI_ONLY_CANDIDATE  3
+   LM Town15              EXCLUDED  2
+   LM Town15    ROI_ONLY_CANDIDATE  1
+   P3 Town05     PRIMARY_CANDIDATE  1
+   P3 Town07     PRIMARY_CANDIDATE  2
+[2026-11-19T22:41:00+00:00] encounters counting: 13

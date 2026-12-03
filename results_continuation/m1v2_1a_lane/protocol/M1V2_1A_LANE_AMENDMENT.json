@@ -1,0 +1,52 @@
+{
+ "name": "M1 v2.1a-Lane amendment (re-acquisition with per-batch world re-initialisation)",
+ "status": "FROZEN",
+ "utc": "2026-11-20T20:16:35+00:00",
+ "amends": "results_continuation/m1v2_r2/protocols/M1V2_1_LANE_PROTOCOL.json (sha 491ba214...; unchanged except as stated here)",
+ "approved_by_user": "2026-11-20 (full v2.1a re-render; launch only after the STOP screen has finished and released the GPUs)",
+ "preregistration_note": "frozen BEFORE any v2.1a render; no model inference has been run on v2.1 or v2.1a lane renders, so no correctness outcome informed this amendment",
+ "reason": {
+  "v21_result": "L-G3 pixel repeat-stability failed for 15/28 routes (all at fog 0; fog 60 all pass) -> stopping rule  % fail triggered (lane descriptive only).",
+  "root_cause": "CARLA sky/clouds depend on simulation time elapsed since load_world; v2.1 reloaded the world only on town change, so session A (worker A1 interleaved extra fogs) and session B rendered fog-0 batches at different elapsed sim times. Pair fails iff elapsed differs (0/11 fails when matched). Evidence: evidence/v21_lg3_failure/.",
+  "diagnostic": "results_continuation/m1v2_1a_lane_reload_diag: load_world before every batch -> 8/8 A-vs-B pairs pass L-G3 pixel (fog-0 p95 2.4e-4..4.1e-4, previously 1.1e-2..1.2e-2 on the 3 failing routes); 4 routes, Town04/05 only; elapsed after (async) reload 2.00-2.64 s. Reload renders differ from v2.1 renders by ~1e-3 on the road -> not mixable."
+ },
+ "changes": {
+  "A1_world_reinit_every_batch": "before every batch (route x fog x session): set current world synchronous_mode=True, fixed_delta_seconds=0.05; client.load_world(town, reset_settings=False); verify synchronous and dt 0.05 and map; then the frozen carla_r2.run_batch2 unchanged (its sync() finds the town loaded and does not reload).",
+  "A2_consistent_sim_time_init": "the reload happens in synchronous mode so no wall-clock (asynchronous) sim time accrues between load and the first rendering tick; the tick sequence after re-init (sync tick + warm-up 60 + per-pose settle 60 + capture) is identical for every batch, session, worker and fog.",
+  "A3_SINIT_gate": "elapsed_seconds of the snapshot right after re-init must be within 0.10 s of the run reference E_ref (the first probe re-init of the run). Each worker server performs 2 probe re-inits before rendering; each batch is checked before it renders. Violation: worker stops before rendering the batch; never retried, never silently excluded; reported. Tolerance 0.10 s (2 ticks) is ~6x tighter than the 0.64 s spread that passed L-G3 in the diagnostic.",
+  "A4_scope": "all 28 routes (22 confirmatory, 4 descriptive, 2 calibration; v2.1 route_manifest.csv byte-identical), all 7 fogs in session A, session B at fog 0 and 60: 252 batches, 12,600 renders. Same worker layout as v2.1 (A1 gpu 0: A fog 0/60 all routes + other fogs half 1; B gpu 1: B fog 0/60, then fresh server A2: other fogs half 2), so A/B pairs remain different servers on different GPUs.",
+  "A5_v21_exclusion": "v2.1 renders (results_continuation/m1v2_1_lane) preserved read-only with a sha256 preservation manifest (evidence/v21_preservation_manifest.json) and EXCLUDED from every v2.1a analysis; never mixed with v2.1a renders.",
+  "A6_client_timeout": "CARLA client timeout 600 s (was 1200 s) so a hung server fails faster; operational only."
+ },
+ "unchanged": {
+  "routes_roles_tiers": "as frozen (primary_analysis_routes list unchanged)",
+  "render_rig": "P1 (settle 60, warm-up 60, wind 0, ClearNoon + fog) + role_name=hero; 50 poses at 1 m",
+  "gates": "L-G2 (every batch, 50 frames, camera pose < 1 cm); L-G3 (session B at fog 0/60: pixel p95 mean |dGrey| <= 1e-3 AND per model label flips <= 1 % of eligible cells and <= 5 % of failure cells; failing route excluded by rule); L-G4, L-G5, L-G6 (>= 12 primary routes from >= 4 towns), L-G7 - thresholds unchanged",
+  "stopping_rules": "unchanged, incl.  % of routes fail L-G3 - lane results descriptive and no interim looks at correctness before all renders and both inference passes complete",
+  "hypotheses_and_analysis": "H-L1, H-L2, tests, effect sizes, secondary analyses unchanged",
+  "gpu_policy": "only GPUs idle for 3 checks (util < 10 %, > 20 GB free); exclusive project GPU locks; never preempt other users"
+ },
+ "execution_order": [
+  "preflight (CPU): amendment + code sha, r2 protocol/code sha, v2.1 manifest identity, preservation manifest",
+  "wait until the STOP screen orchestrator has exited with STATUS COMPLETED (otherwise BLOCKED, no rendering)",
+  "acquisition (GPU) with S-INIT probes and per-batch S-INIT",
+  "acquisition checks (CPU): L-G2, L-G3 pixel, S-INIT summary, duplicate/missing batches, provisional L-G6 / stopping rule",
+  "L-G3 label-flip part, L-G4, L-G5 require model inference: run ONLY after the user has reviewed the acquisition gates and approved inference; label-flip results are reported as flip counts only before any correctness analysis"
+ ],
+ "inputs": {
+  "lane_protocol_sha256": "491ba2140162930d4676de0b31155b8ab71f583b9ad00d91085430358710169f",
+  "v21_route_manifest_sha256": "b2890a816caa0095444f4b08e6eee4829c0338800b514d5ca37ed2569556aa3c",
+  "v21_preservation_manifest_sha256": "7a992072f78cccdcfefd4eb04264d761dda4052e8a448716013b2fbc340ecea5",
+  "reload_diag_summary_sha256": "4bb073b885c2519514094b043402fd78444a414631886ad7e64628b3307ec7de"
+ },
+ "code_sha256": {
+  "lane_v21a.py": "0d054e87b1f76a138f8e732d582c8b475925bbdaff40b9d3227dc04dcefaff0e",
+  "run_lane_v21a.sh": "b70434349f439c411bd63f88a7da3bb08f74daaca398fc43d9b32fdbb6de9f7f"
+ },
+ "budget": {
+  "batches": 252,
+  "renders": 12600,
+  "storage_gb": 11.0,
+  "wall_hours_2_gpus": "~5.5-6.5 (v2.1 took ~5.5 h; reload adds ~10-30 s per batch)"
+ }
+}

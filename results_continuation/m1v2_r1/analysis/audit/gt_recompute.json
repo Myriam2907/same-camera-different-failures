@@ -1,0 +1,37 @@
+{
+ "per_unit": {
+  "P_straight_Town06": {
+   "cells": 300,
+   "cells_frozen": 300,
+   "max_abs_diff": 5.684341886080801e-13,
+   "eligibility_mismatch": 0
+  },
+  "P_curve_Town04": {
+   "cells": 300,
+   "cells_frozen": 300,
+   "max_abs_diff": 7.958078640513122e-12,
+   "eligibility_mismatch": 0
+  },
+  "P_strong_curve_Town05": {
+   "cells": 300,
+   "cells_frozen": 300,
+   "max_abs_diff": 3.637978807091713e-12,
+   "eligibility_mismatch": 0
+  },
+  "P_junction_approach_Town03": {
+   "cells": 300,
+   "cells_frozen": 300,
+   "max_abs_diff": 2.3874235921539366e-12,
+   "eligibility_mismatch": 0
+  },
+  "P_curve_Town07": {
+   "cells": 300,
+   "cells_frozen": 300,
+   "max_abs_diff": 3.637978807091713e-12,
+   "eligibility_mismatch": 0
+  }
+ },
+ "max_abs_diff_px_or_m": 7.958078640513122e-12,
+ "eligibility_mismatch": 0,
+ "PASS": true
+}

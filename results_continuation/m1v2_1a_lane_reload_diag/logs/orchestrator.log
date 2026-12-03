@@ -1,0 +1,5 @@
+[2026-11-20T17:36:00Z] START orchestrator pid 2158538; code sha256: 1414193d2f2dae72
+[2026-11-20T17:36:00Z] STATUS running workers A (gpu 0) and B (gpu 1) waiting for project GPU lock + idle GPU, then rendering
+[2026-11-20T17:36:00Z] workers started: A pid 2158553, B pid 2158554
+[2026-11-20T18:08:31Z] workers finished rc A=0 B=0
+[2026-11-20T18:09:36Z] STATUS COMPLETED diagnostic rendered + checked; see analysis/diag_summary.json (no inference)

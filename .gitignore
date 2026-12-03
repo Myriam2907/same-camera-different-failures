@@ -7,3 +7,27 @@ data/lane_gt_test/
 
 # Continuation: regenerated sandboxes are not versioned
 results_continuation/**/sandbox/
+
+# --- release hygiene (continuation/phase2) ---
+.gpu_locks/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.mp4
+**/renders/
+**/state/
+.venv/
+venv/
+env/
+.env
+*.env
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+nohup.out
+*.tmp
+*.swp

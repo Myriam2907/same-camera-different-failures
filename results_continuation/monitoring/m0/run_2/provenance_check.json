@@ -1,0 +1,8 @@
+{
+ "G2_pass": true,
+ "score_tables_columns_forbidden": {
+  "image": [],
+  "lane": [],
+  "stop": []
+ }
+}

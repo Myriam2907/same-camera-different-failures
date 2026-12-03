@@ -1,0 +1,10 @@
+{
+ "utc": "2026-11-26T16:45:13+00:00",
+ "sha256": {
+  "alignment.json": "efe071420fee3e44c82a8723c70cbd02f6a07df415112d30acb5e310f7acda32",
+  "image_features.csv": "44d15c10edbd44464a9f2eaa0c198e2980b2363db6affbb7c9f804a4c6a3fcff",
+  "image_profiles.npy": "b6265c7a72a3e38a34805eb13dd9777e8402d8c95f8b5bee0b27455108319446",
+  "run_log.json": "f527a71fcd19008dc33b21bb229c1a8627c43cbdf90734ce995c277e42a504f4",
+  "stop_output_scores.csv": "7655134057c528abefbacf89d1508e28cf8dc96017462a9bd6c575df7334e747"
+ }
+}

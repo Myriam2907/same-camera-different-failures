@@ -1,0 +1,48 @@
+{
+ "utc": "2026-11-21T17:12:13+00:00",
+ "purpose": "M1 v2.1a-Lane evaluation inputs frozen before inference (GT only; no model output exists yet)",
+ "cells_file_sha256": "910fb831aade446d1fcdea16b84a203c7f806e0858cec1fdfa8a556fe5ba2d08",
+ "cells": 8400,
+ "routes": 28,
+ "eligible_cells": 8217,
+ "gt_recompute_from_frozen_route_csvs": {
+  "PASS": false,
+  "row_y": {
+   "max_abs_diff": 1.0,
+   "nan_mismatch": 0
+  },
+  "gt_x": {
+   "max_abs_diff": 218.94387166980727,
+   "nan_mismatch": 0
+  },
+  "gt_left_x": {
+   "max_abs_diff": 201.67416122631857,
+   "nan_mismatch": 0
+  },
+  "gt_right_x": {
+   "max_abs_diff": 31.95049643281223,
+   "nan_mismatch": 0
+  },
+  "heading_rel_deg": {
+   "max_abs_diff": 0.9081636945293248,
+   "nan_mismatch": 0
+  },
+  "eligible_mismatch": 1
+ },
+ "route_csv_sha_ok": true,
+ "route_csv_sha_failures": [],
+ "acquisition_checks": {
+  "LG2_pass": true,
+  "LG3_pixel_pairs": 56,
+  "LG3_pixel_pairs_pass": 56,
+  "LG3_pixel_routes_failing": [],
+  "SINIT_pass": true
+ },
+ "amendment_sha256": "91a33c238b2590d5e31a1fe95568404c4e9064fcef2621a46e8e03628a286366",
+ "lane_protocol_sha256": "491ba2140162930d4676de0b31155b8ab71f583b9ad00d91085430358710169f",
+ "code_sha256": {
+  "infer_lane_v21a.py": "6ff5903dd904bc46ef1189ae264b7564c797c2a46a496af0929b963e823ba6c3",
+  "freeze_eval.py": "5c6cb967ab61a59d25b7212e5b0ddbb6d10fbbf84aa853cd5ced0a9786d308b6",
+  "run_lane_eval.sh": "fd0ac280e227eb1d6c016361ea5aff369e79c692ff99e3d34a0de59431507567"
+ }
+}

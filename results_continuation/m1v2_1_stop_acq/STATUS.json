@@ -1,0 +1,1 @@
+{"utc": "2026-11-22T21:09:51Z", "stage": "COMPLETED", "detail": "workers rc=0 (01:50 UTC); acquisition check re-run under deviation D-5 (coordinate-frame correction of the pose comparison only; tolerance unchanged) rc=0; original failed check in evidence/d5_original_failed_check", "orchestrator_pid": 936395}

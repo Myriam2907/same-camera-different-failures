@@ -1,0 +1,41 @@
+id,claim,source,recomputed,text,text_present,status,cls
+S1a,"H-S1 fpb: mean diff, +/0/-",stop_results.json per_encounter,"mean=0.1922, 10/3/1","$+.192$ [.096, .297] & 10/3/1",True,OK,RE-DERIVED
+S1b,H-S1 raw p and Holm (4 tests),recomputed exact two-sided sign tests,"raw=0.01172, Holm=0.04688",.047,True,OK,RE-DERIVED
+S1c,H-S2 YOLO / RF-DETR Holm,recomputed,raw 0.6875/0.7539; Holm 1.000/1.000,4/8/2 & 1.0,True,OK,RE-DERIVED
+S1d,"H-S3 raw p, Holm, median share",recomputed,"raw=0.0391, Holm=0.1172, median=0.9626",median .963 & 8/0/1 & .117,True,OK,RE-DERIVED
+S1e,C5 Holm if one YOLO-favouring encounter were a tie,recomputed,"raw=0.02148, Holm=0.0859",0.086,True,OK,RE-DERIVED
+S1f,H-S1 original-threshold mean and +/0/-,stop_results.json per_encounter,"mean=0.0082, 6/6/2","$+.008$ [$-.014$, .027] & 6/6/2",True,OK,RE-DERIVED
+S1g,"SG2: 2 of 16 fail; 14 retained (11 primary, 3 ROI-only), 5 towns",stop_results.json SG2/after_SG2,"0.125, 14/11/3/5","14 encounters (11 primary, 3 ROI-only) in 5 towns",True,OK,READ
+L1a,H-L1 Holm (3 tests),recomputed from raw p in lane_results.json,0.00296/0.9980/0.8870,.003 & rej.,True,OK,RE-DERIVED
+L1b,H-L2 Holm (2 tests),recomputed,0.000140/0.000637,$1.4\!\times\!10^{-4}$,True,OK,RE-DERIVED
+L1-ufld,"H-L1 ufld effect, CI, counts",lane_results.json,"0.346 [0.164,0.523] 16/2/3","$+.346$ [.164, .523] & 16/2/3",True,OK,READ
+L1-clrnet,"H-L1 clrnet effect, CI, counts",lane_results.json,"-0.124 [-0.212,-0.047] 5/5/11","$-.124$ [$-.212$, $-.047$] & 5/5/11",True,OK,READ
+L1-laneatt,"H-L1 laneatt effect, CI, counts",lane_results.json,"0.008 [-0.106,0.116] 9/3/9","$+.008$ [$-.106$, .116] & 9/3/9",True,OK,READ
+L1x,L-G3: 167/168 pairs; one route excluded; L-G6 21 routes/6 towns,lane_results.json,167/168; 21/6,167/168,True,OK,READ
+L1y,UFLD leave-one-town-out range 0.30--0.39,lane_results.json,0.299-0.392,0.30--0.39,True,OK,READ
+I-H2a,"M-H2 RF-DETR: n, mean, >0.5, p, Holm",T_S2_box_level_per_encounter.csv,"11, 0.8517, 11, p=0.000488, Holm=0.000488",0.852 (11/11,True,OK,RE-DERIVED
+I-H2b,"M-H2 YOLO: n, mean, >0.5, p, Holm  (SUMMARY.md prints 0.842; the CSV value is 0.8415)",T_S2_box_level_per_encounter.csv,"12, 0.8415, 12, p=0.000244, Holm=0.000488",YOLO 0.841 (12/12),True,OK,RE-DERIVED
+I-H2c,M-H2 Holm both 0.0005,recomputed,"0.000488, 0.000488",Holm $p=0.0005$ for both,True,OK,RE-DERIVED
+I-H1-rfdetr,M-H1 rfdetr fpb_0.05: mean delta over encounters,M_H1_per_encounter.csv,"n=14, mean=0.0007","$\Delta=+0.001$ [0.000, 0.002] RF-DETR",True,OK,RE-DERIVED
+I-H1-yolo,M-H1 yolo fpb_0.05: mean delta over encounters,M_H1_per_encounter.csv,"n=14, mean=0.0266","$+0.027$ [0.005, 0.060] YOLO",True,OK,RE-DERIVED
+I-H4,"M-H4 clear alert rates (alerts/frames, recomputed)",M_H4_clear_alert_rates.csv counts,lane-contrast 0.059; lane-dark 0.095; lane-spec 0.092; stop-contrast 0.076; stop-dark 0.114; stop-spec 0.186,lane 5.9--9.5\% (met),True,OK,RE-DERIVED
+I-C1,lane missing counts UFLD/LaneATT/CLRNet,target_counts.json,7501/5799/382,"7{,}501 (UFLD-v2), 5{,}799 (LaneATT) and 382",True,OK,READ
+I-C2,lane wrong counts CLRNet/LaneATT/UFLD,target_counts.json,1265/12526; 535/7109; 86/5407,"1{,}265 of its 12{,}526",True,OK,READ
+I-E2,"frame-level confidence AUROC for spurious frame given box (YOLO, RF-DETR)",pooled_stop.csv,"[0.239, 0.211]",0.21--0.24,True,OK,READ
+I-H3,within-fog image minus oracle: range over targets with >=3 units; all CI upper < 0,M_H3_within_fog_vs_oracle.csv,-0.637 to -0.264; max upper -0.028,$-0.26$ to $-0.64$,True,OK,READ
+A1a,"SPUR vs one-to-one at fpb (YOLO 1,261 vs 1,265; RF-DETR 373 vs 376)",A1_independent_fp_definitions_summary.csv,1261/1265; 373/376,"1{,}265 vs.\ SPUR 1{,}261 and 376 vs.\ 373",True,OK,READ
+A1b,YOLO/RF-DETR spurious ratio 3.4 (SPUR) and ~16 (non-signage),A1 summary,3.38; 15.6,3.4 times,True,OK,RE-DERIVED
+A1c,"RF-DETR original: 8,981 vs 7,929 (13%)",A1 summary,8981/7929; 0.133,"8{,}981 vs.\ 7{,}929",True,OK,RE-DERIVED
+A1d,duplicates/partial at fpb: YOLO 3 and 1; RF-DETR 0 and 3,A1 summary,3/1; 0/3,"YOLO: 3 duplicates, 1 box with IoU 0.1--0.5; RF-DETR: 0 and 3",True,OK,READ
+A2a,lane reach > 18 <=> no lane at 25 m: TP/FP/FN/TN 191/0/0/1734,A3_meta.json,191/0/0/1734,"191/191 failures, 0 false positives",True,OK,READ
+A2b,no-box baseline file present,A2_stop_no_box_baseline.csv,14 rows,0.998 (YOLO) and 1.000 (RF-DETR),True,OK,READ
+C3,"4,320 RGB = 16x30x9; 14x30x7 = 2,940; 5,568 = 4320+960+144+144",arithmetic,4320; 2940; 5568,"4{,}320 RGB",True,OK,RE-DERIVED
+C3b,"lane 12,600 = 28x450; 21x450 = 9,450 = 7,350 + 2,100",arithmetic,12600; 9450; 7350+2100,"12{,}600",True,OK,RE-DERIVED
+X-pre-registered,stale phrase absent: 'pre-registered',main.tex/supp.tex,False,,,OK,TEXT
+X-untrained,stale phrase absent: 'untrained',main.tex/supp.tex,False,,,OK,TEXT
+"X-5{,}568 renders","stale phrase absent: '5{,}568 renders'",main.tex/supp.tex,False,,,OK,TEXT
+X-0.084,stale phrase absent: '0.084',main.tex/supp.tex,False,,,OK,TEXT
+X-blind to confident,stale phrase absent: 'blind to confident',main.tex/supp.tex,False,,,OK,TEXT
+X-No monitor was evalu,stale phrase absent: 'No monitor was evaluated on the independent',main.tex/supp.tex,False,,,OK,TEXT
+"X-monitors were
+not re",stale phrase absent: 'monitors were\nnot re-evaluated',main.tex/supp.tex,False,,,OK,TEXT

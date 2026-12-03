@@ -1,0 +1,33 @@
+[2026-11-18T23:37:20Z] STATUS stop_gt gpu 0
+[2026-11-18T23:37:20Z] START stop_gt
+[2026-11-18T23:37:39Z] END stop_gt rc=0
+[2026-11-18T23:38:20Z] STATUS rendering A on gpu 0, B on gpu 1 (parallel)
+[2026-11-18T23:38:20Z] START render_B
+[2026-11-18T23:38:20Z] START render_A
+[2026-11-19T00:24:18Z] END render_B rc=0
+[2026-11-19T00:45:55Z] END render_A rc=0
+[2026-11-19T00:45:55Z] STATUS inference lane: ufld, clrnet, laneatt; stop: yolo, rfdetr (2 passes each)
+[2026-11-19T00:45:55Z] START lane_clrnet_1
+[2026-11-19T00:45:55Z] START lane_ufld_1
+[2026-11-19T00:45:55Z] START lane_laneatt_1
+[2026-11-19T00:47:01Z] END lane_clrnet_1 rc=0
+[2026-11-19T00:47:09Z] END lane_laneatt_1 rc=0
+[2026-11-19T00:47:53Z] END lane_ufld_1 rc=0
+[2026-11-19T00:47:53Z] START stop_yolo_1
+[2026-11-19T00:47:53Z] START stop_rfdetr_1
+[2026-11-19T00:49:18Z] END stop_yolo_1 rc=0
+[2026-11-19T00:50:43Z] END stop_rfdetr_1 rc=0
+[2026-11-19T00:50:43Z] START lane_ufld_2
+[2026-11-19T00:50:43Z] START lane_clrnet_2
+[2026-11-19T00:50:43Z] START lane_laneatt_2
+[2026-11-19T00:51:51Z] END lane_clrnet_2 rc=0
+[2026-11-19T00:51:52Z] END lane_laneatt_2 rc=0
+[2026-11-19T00:52:40Z] END lane_ufld_2 rc=0
+[2026-11-19T00:52:40Z] START stop_yolo_2
+[2026-11-19T00:52:40Z] START stop_rfdetr_2
+[2026-11-19T00:53:57Z] END stop_yolo_2 rc=0
+[2026-11-19T00:55:33Z] END stop_rfdetr_2 rc=0
+[2026-11-19T00:55:33Z] STATUS analysis computing pilot gates
+[2026-11-19T00:55:33Z] START analysis
+[2026-11-19T00:56:13Z] END analysis rc=0
+[2026-11-19T00:56:13Z] STATUS COMPLETED see results_continuation/m1v2/PILOT_REPORT.md

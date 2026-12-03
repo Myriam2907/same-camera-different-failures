@@ -1,0 +1,894 @@
+{
+ "utc": "2026-11-19T17:49:57+00:00",
+ "units": [
+  {
+   "unit": "ALT_Town05_j1930_s529",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.005004094590425373,
+   "actor_to_inventory_trigger_m_r1_metric": 4.571033027951342,
+   "r1_nearest_actor_is_same_actor": false,
+   "actor": 25,
+   "actor_to_trigger_m": 4.57236663331923,
+   "trigger_wp": [
+    3,
+    -2,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    3,
+    -2
+   ],
+   "ego_bbox_to_actor_m": 2.1608328819274902,
+   "ego_bbox_to_trigger_m": 5.9431071281433105,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 1.4719924926757812,
+   "poses": 107,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 55.0,
+   "seconds": 4.5
+  },
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.0027019296419327223,
+   "actor_to_inventory_trigger_m_r1_metric": 4.573683467293433,
+   "r1_nearest_actor_is_same_actor": false,
+   "actor": 29,
+   "actor_to_trigger_m": 4.572357177734375,
+   "trigger_wp": [
+    11,
+    2,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    11,
+    2
+   ],
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "ego_bbox_to_trigger_m": 5.943100452423096,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 62.11976623535156,
+   "poses": 118,
+   "eligible_poses": 112,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 1.5
+  },
+  {
+   "unit": "ALT_Town05_j1930_s557",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.004001153773955763,
+   "actor_to_inventory_trigger_m_r1_metric": 0.004001153773955763,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 53,
+   "actor_to_trigger_m": 0.0,
+   "trigger_wp": [
+    11,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    11,
+    1
+   ],
+   "ego_bbox_to_actor_m": 8.332695960998535,
+   "ego_bbox_to_trigger_m": 8.332695960998535,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 63.99725341796875,
+   "poses": 125,
+   "eligible_poses": 106,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 1.6
+  },
+  {
+   "unit": "ALT_Town05_j1930_s559",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.002003898713558853,
+   "actor_to_inventory_trigger_m_r1_metric": 0.002003898713558853,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 55,
+   "actor_to_trigger_m": 0.0,
+   "trigger_wp": [
+    10,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    10,
+    -1
+   ],
+   "ego_bbox_to_actor_m": 7.798210144042969,
+   "ego_bbox_to_trigger_m": 7.798210144042969,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 48.74702453613281,
+   "poses": 112,
+   "eligible_poses": 102,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 1.4
+  },
+  {
+   "unit": "ALT_Town05_j1930_s560",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.0036549355243224698,
+   "actor_to_inventory_trigger_m_r1_metric": 0.0036549645031253297,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 56,
+   "actor_to_trigger_m": 2.9802322387695312e-08,
+   "trigger_wp": [
+    3,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    3,
+    -1
+   ],
+   "ego_bbox_to_actor_m": 8.851802825927734,
+   "ego_bbox_to_trigger_m": 8.851802825927734,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 1.4719924926757812,
+   "poses": 121,
+   "eligible_poses": 101,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 54.5,
+   "seconds": 1.4
+  },
+  {
+   "unit": "D2_Town05_j359",
+   "group": "P3",
+   "town": "Town05",
+   "junction_id": 359,
+   "stop_actors_in_world": 33,
+   "trigger_to_inventory_trigger_m": 0.004800358388168453,
+   "actor_to_inventory_trigger_m_r1_metric": 4.5687442746100855,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 27,
+   "actor_to_trigger_m": 4.572366640542663,
+   "trigger_wp": [
+    48,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    48,
+    -1
+   ],
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "ego_bbox_to_trigger_m": 5.943107604980469,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "route_start_wp": [
+    33,
+    1
+   ],
+   "SG4b_lane": false,
+   "box_face_offset_deg": 89.22727966308594,
+   "gt_reproduction_max_abs_px": 4.547473508864641e-13,
+   "eligible_poses": 65,
+   "selected_poses": 20,
+   "seconds": 1.4
+  },
+  {
+   "unit": "ALT_Town07_j146_s745",
+   "group": "ALT",
+   "town": "Town07",
+   "junction_id": 146,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.004076710983036773,
+   "actor_to_inventory_trigger_m_r1_metric": 2.4696825379586134,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 151,
+   "actor_to_trigger_m": 2.4723663330078125,
+   "trigger_wp": [
+    1,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    1,
+    -1
+   ],
+   "ego_bbox_to_actor_m": 2.1608328819274902,
+   "ego_bbox_to_trigger_m": 4.530627250671387,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 89.31434631347656,
+   "poses": 122,
+   "eligible_poses": 53,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 59.0,
+   "seconds": 3.9
+  },
+  {
+   "unit": "ALT_Town07_j146_s762",
+   "group": "ALT",
+   "town": "Town07",
+   "junction_id": 146,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.0038995279200752316,
+   "actor_to_inventory_trigger_m_r1_metric": 3.5074870683228547,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 168,
+   "actor_to_trigger_m": 3.505706787109375,
+   "trigger_wp": [
+    60,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    60,
+    1
+   ],
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "ego_bbox_to_trigger_m": 5.167588710784912,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 83.87255859375,
+   "poses": 123,
+   "eligible_poses": 74,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 62.5,
+   "seconds": 2.0
+  },
+  {
+   "unit": "ALT_Town07_j430_s758",
+   "group": "ALT",
+   "town": "Town07",
+   "junction_id": 430,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.003381739875958987,
+   "actor_to_inventory_trigger_m_r1_metric": 2.4160235514719135,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 164,
+   "actor_to_trigger_m": 2.4191856384277344,
+   "trigger_wp": [
+    46,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    46,
+    1
+   ],
+   "ego_bbox_to_actor_m": 2.1608328819274902,
+   "ego_bbox_to_trigger_m": 4.501827239990234,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 89.31434631347656,
+   "poses": 122,
+   "eligible_poses": 55,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 57.0,
+   "seconds": 1.7
+  },
+  {
+   "unit": "ALT_Town07_j430_s760",
+   "group": "ALT",
+   "town": "Town07",
+   "junction_id": 430,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.002843773685210157,
+   "actor_to_inventory_trigger_m_r1_metric": 4.141473594761635,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 166,
+   "actor_to_trigger_m": 4.138946533203565,
+   "trigger_wp": [
+    59,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    59,
+    1
+   ],
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "ego_bbox_to_trigger_m": 5.616481781005859,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 1.76593017578125,
+   "poses": 107,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 65.5,
+   "seconds": 1.9
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "group": "P3",
+   "town": "Town07",
+   "junction_id": 260,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.006682016172163634,
+   "actor_to_inventory_trigger_m_r1_metric": 4.567664824418175,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 160,
+   "actor_to_trigger_m": 4.572364807130498,
+   "trigger_wp": [
+    55,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    55,
+    -1
+   ],
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "ego_bbox_to_trigger_m": 5.943106651306152,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "route_start_wp": [
+    55,
+    -1
+   ],
+   "SG4b_lane": true,
+   "box_face_offset_deg": 3.2642486095428467,
+   "gt_reproduction_max_abs_px": 3.410605131648481e-13,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "seconds": 1.7
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "group": "P3",
+   "town": "Town07",
+   "junction_id": 402,
+   "stop_actors_in_world": 19,
+   "trigger_to_inventory_trigger_m": 0.0029755984449538015,
+   "actor_to_inventory_trigger_m_r1_metric": 5.969403998702434,
+   "r1_nearest_actor_is_same_actor": true,
+   "actor": 156,
+   "actor_to_trigger_m": 5.97236633301398,
+   "trigger_wp": [
+    16,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    16,
+    1
+   ],
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "ego_bbox_to_trigger_m": 7.0769453048706055,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "route_start_wp": [
+    17,
+    1
+   ],
+   "SG4b_lane": false,
+   "box_face_offset_deg": 0.5312728881835938,
+   "gt_reproduction_max_abs_px": 4.547473508864641e-13,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "seconds": 1.7
+  },
+  {
+   "unit": "LM_Town12_j11369",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 11369,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.7513049264517937,
+   "actor": 887,
+   "actor_to_trigger_m": 3.422742351716117,
+   "trigger_wp": [
+    534,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    534,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047014713287354,
+   "ego_bbox_to_trigger_m": 5.268081188201904,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 3.0517578125e-05,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 115.5
+  },
+  {
+   "unit": "LM_Town12_j13431",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 13431,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.500265167001898,
+   "actor": 396,
+   "actor_to_trigger_m": 6.760517246108455,
+   "trigger_wp": [
+    807,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    807,
+    -1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047030210494995,
+   "ego_bbox_to_trigger_m": 7.818846225738525,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 9.059906005859375e-06,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 105.5
+  },
+  {
+   "unit": "LM_Town12_j15451",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 15451,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.503950112683202,
+   "actor": 369,
+   "actor_to_trigger_m": 11.400621834351881,
+   "trigger_wp": [
+    860,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    860,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047003984451294,
+   "ego_bbox_to_trigger_m": 12.04841136932373,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 4.57763671875e-05,
+   "poses": 103,
+   "eligible_poses": 103,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 64.7
+  },
+  {
+   "unit": "LM_Town12_j19625",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 19625,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.7472739254389316,
+   "actor": 552,
+   "actor_to_trigger_m": 3.5018336275161537,
+   "trigger_wp": [
+    531,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    531,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047012329101562,
+   "ego_bbox_to_trigger_m": 5.350252628326416,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 3.0517578125e-05,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 93.3
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 5463,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.5499643160350285,
+   "actor": 867,
+   "actor_to_trigger_m": 4.262108513555194,
+   "trigger_wp": [
+    347,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    347,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047040939331055,
+   "ego_bbox_to_trigger_m": 6.045762538909912,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 7.006195068359375,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 87.1
+  },
+  {
+   "unit": "LM_Town12_j5684",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 5684,
+   "stop_actors_in_world": 609,
+   "trigger_to_approach_end_m": 2.749522817999485,
+   "actor": 873,
+   "actor_to_trigger_m": 3.515252326710086,
+   "trigger_wp": [
+    39,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    39,
+    -1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.904706597328186,
+   "ego_bbox_to_trigger_m": 5.456297397613525,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 3.4242868423461914e-05,
+   "poses": 104,
+   "eligible_poses": 104,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 101.4
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 14758,
+   "stop_actors_in_world": 1064,
+   "trigger_to_approach_end_m": 2.500123891144827,
+   "actor": 4995,
+   "actor_to_trigger_m": 3.5620146387309184,
+   "trigger_wp": [
+    123,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    123,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047223329544067,
+   "ego_bbox_to_trigger_m": 5.449248313903809,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 4.57763671875e-05,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 152.9
+  },
+  {
+   "unit": "LM_Town13_j1541",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 1541,
+   "stop_actors_in_world": 1064,
+   "trigger_to_approach_end_m": 2.5029319021964573,
+   "actor": 4214,
+   "actor_to_trigger_m": 4.399529255534865,
+   "trigger_wp": [
+    837,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    837,
+    -1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047317504882812,
+   "ego_bbox_to_trigger_m": 6.133030891418457,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 7.62939453125e-06,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 61.0,
+   "seconds": 81.3
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 16147,
+   "stop_actors_in_world": 1064,
+   "trigger_to_approach_end_m": 2.499546486727691,
+   "actor": 4807,
+   "actor_to_trigger_m": 3.4104918569309057,
+   "trigger_wp": [
+    589,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    589,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.904737114906311,
+   "ego_bbox_to_trigger_m": 5.351302623748779,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 2.288818359375e-05,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 132.4
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 19359,
+   "stop_actors_in_world": 1064,
+   "trigger_to_approach_end_m": 2.4997933898427283,
+   "actor": 4270,
+   "actor_to_trigger_m": 4.29249388243873,
+   "trigger_wp": [
+    368,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    368,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.9047220945358276,
+   "ego_bbox_to_trigger_m": 5.978063106536865,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 0.01073455810546875,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 146.5
+  },
+  {
+   "unit": "LM_Town13_j5282",
+   "group": "LM",
+   "town": "Town13",
+   "error": "Empty: "
+  },
+  {
+   "unit": "LM_Town13_j9954",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 9954,
+   "stop_actors_in_world": 1064,
+   "trigger_to_approach_end_m": 2.8335378388388643,
+   "actor": 4616,
+   "actor_to_trigger_m": 3.4540126574471577,
+   "trigger_wp": [
+    1041,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    1041,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 1.904744267463684,
+   "ego_bbox_to_trigger_m": 5.3421220779418945,
+   "ego_bbox_extent": [
+    0.43891775608062744,
+    0.02096073143184185,
+    0.4397045075893402
+   ],
+   "box_face_offset_deg": 2.288818359375e-05,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 109.0
+  },
+  {
+   "unit": "LM_Town15_j1052",
+   "group": "LM",
+   "town": "Town15",
+   "junction_id": 1052,
+   "stop_actors_in_world": 7,
+   "trigger_to_approach_end_m": 2.5039120604356198,
+   "actor": 8657,
+   "actor_to_trigger_m": 5.028327088625571,
+   "trigger_wp": [
+    163,
+    -1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    163,
+    -1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 2.1608221530914307,
+   "ego_bbox_to_trigger_m": 6.747890472412109,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 0.6725349426269531,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 112.2
+  },
+  {
+   "unit": "LM_Town15_j1099",
+   "group": "LM",
+   "town": "Town15",
+   "junction_id": 1099,
+   "stop_actors_in_world": 7,
+   "trigger_to_approach_end_m": 2.500026305254042,
+   "actor": 8660,
+   "actor_to_trigger_m": 6.9282944327584515,
+   "trigger_wp": [
+    151,
+    1,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    151,
+    1
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 2.1608364582061768,
+   "ego_bbox_to_trigger_m": 8.062912940979004,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 6.866455078125e-05,
+   "poses": 106,
+   "eligible_poses": 106,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 15.3
+  },
+  {
+   "unit": "LM_Town15_j1566",
+   "group": "LM",
+   "town": "Town15",
+   "junction_id": 1566,
+   "stop_actors_in_world": 7,
+   "trigger_to_approach_end_m": 2.8753676673831423,
+   "actor": 8655,
+   "actor_to_trigger_m": 5.107744511703637,
+   "trigger_wp": [
+    75,
+    -4,
+    false
+   ],
+   "trigger_lane_pre_junction": [
+    75,
+    -4
+   ],
+   "SG4b_lane": true,
+   "ego_bbox_to_actor_m": 2.160836935043335,
+   "ego_bbox_to_trigger_m": 6.7320380210876465,
+   "ego_bbox_extent": [
+    0.40103140473365784,
+    0.006000002380460501,
+    0.4010315239429474
+   ],
+   "box_face_offset_deg": 5.98193359375,
+   "poses": 109,
+   "eligible_poses": 109,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5,
+   "seconds": 14.8
+  }
+ ],
+ "stop_gt_sha256": "a4abd9906f2445fb44d2e79f0777030885af9f318d558fd15a8f70061e662b9c"
+}

@@ -1,0 +1,11 @@
+{
+ "utc": "2026-11-20T18:09:36+00:00",
+ "pairs_new_A_vs_new_B": 8,
+ "LG3_pass_new": 8,
+ "all_new_pairs_pass": true,
+ "elapsed_after_reload_range": [
+  2.0013462705537677,
+  2.6410172847099602
+ ],
+ "note": "diagnostic only; original v2.1 acquisition and frozen protocol untouched; no inference"
+}

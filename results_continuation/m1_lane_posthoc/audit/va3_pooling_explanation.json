@@ -1,0 +1,40 @@
+{
+ "pooled_pairs": 2300,
+ "town07_pairs": 200,
+ "contrast": {
+  "pooled_p95": 0.0171671027920775,
+  "pooled_p95_without_E12": 0.0003164396820109299,
+  "pooled_frac_pairs_gt_0.05": 0.009130434782608696,
+  "E12_frac_pairs_gt_0.05": 0.105,
+  "E12_p95": 0.09065073379642098,
+  "worst_other_route_fog_p95": 0.00102393117381503,
+  "in_frozen_gate": true
+ },
+ "darkchannel": {
+  "pooled_p95": 0.012616028977376518,
+  "pooled_p95_without_E12": 0.002587707905795125,
+  "pooled_frac_pairs_gt_0.05": 0.018260869565217393,
+  "E12_frac_pairs_gt_0.05": 0.21,
+  "E12_p95": 0.08370057603459731,
+  "worst_other_route_fog_p95": 0.00598501509581903,
+  "in_frozen_gate": true
+ },
+ "spectrum": {
+  "pooled_p95": 0.03647474251568223,
+  "pooled_p95_without_E12": 0.022944652957048617,
+  "pooled_frac_pairs_gt_0.05": 0.026521739130434784,
+  "E12_frac_pairs_gt_0.05": 0.175,
+  "E12_p95": 0.06159254943390495,
+  "worst_other_route_fog_p95": 0.0937217466849111,
+  "in_frozen_gate": true
+ },
+ "brightness": {
+  "pooled_p95": 0.20944219297879632,
+  "pooled_p95_without_E12": 0.0028966654713563147,
+  "pooled_frac_pairs_gt_0.05": 0.07652173913043478,
+  "E12_frac_pairs_gt_0.05": 0.87,
+  "E12_p95": 1.4863272442341433,
+  "worst_other_route_fog_p95": 0.012728363696477648,
+  "in_frozen_gate": false
+ }
+}

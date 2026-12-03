@@ -1,0 +1,180 @@
+No CUDA runtime is found, using CUDA_HOME='/home/user1/miniconda3/envs/scdf-clrnet'
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/setuptools/__init__.py:81: _DeprecatedInstaller: setuptools.installer and fetch_build_eggs are deprecated.
+!!
+
+        ********************************************************************************
+        Requirements should be satisfied by a PEP 517 installer.
+        If you are using pip, you can try `pip install --use-pep517`.
+        ********************************************************************************
+
+!!
+  dist.fetch_build_eggs(dist.setup_requires)
+running build_ext
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/utils/cpp_extension.py:502: UserWarning: Attempted to use ninja as the BuildExtension backend but we could not find ninja.. Falling back to using the slow distutils backend.
+  warnings.warn(msg.format('we could not find ninja.'))
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/utils/cpp_extension.py:414: UserWarning: The detected CUDA version (12.4) has a minor version mismatch with the version that was used to compile PyTorch (12.1). Most likely this shouldn't be a problem.
+  warnings.warn(CUDA_MISMATCH_WARN.format(cuda_str_version, torch.version.cuda))
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/utils/cpp_extension.py:424: UserWarning: There are no /usr/bin/g++-12 version bounds defined for CUDA version 12.4
+  warnings.warn(f'There are no {compiler_name} version bounds defined for CUDA version {cuda_str_version}')
+building 'clrnet.ops.nms_impl' extension
+creating build
+creating build/temp.linux-x86_64-cpython-310
+creating build/temp.linux-x86_64-cpython-310/clrnet
+creating build/temp.linux-x86_64-cpython-310/clrnet/ops
+creating build/temp.linux-x86_64-cpython-310/clrnet/ops/csrc
+/usr/bin/gcc-12 -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -fno-merge-constants -isystem /home/user1/miniconda3/envs/scdf-clrnet/include -fPIC -O2 -fno-merge-constants -isystem /home/user1/miniconda3/envs/scdf-clrnet/include -fPIC -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/TH -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/THC -I/home/user1/miniconda3/envs/scdf-clrnet/include -I/home/user1/miniconda3/envs/scdf-clrnet/include/python3.10 -c ./clrnet/ops/csrc/nms.cpp -o build/temp.linux-x86_64-cpython-310/./clrnet/ops/csrc/nms.o -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -DTORCH_EXTENSION_NAME=nms_impl -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+In file included from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/core/Device.h:5,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:11,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/Tensor.h:3,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/Tensor.h:3,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/autograd/function_hook.h:3,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:2,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/autograd/variable.h:6,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/autograd/autograd.h:3,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:3,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/api/include/torch/all.h:7,
+                 from /home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/extension.h:5,
+                 from ./clrnet/ops/csrc/nms.cpp:30:
+./clrnet/ops/csrc/nms.cpp: In function ‘std::vector<at::Tensor> nms_forward(at::Tensor, at::Tensor, float, long unsigned int)’:
+./clrnet/ops/csrc/nms.cpp:40:40: warning: ‘at::DeprecatedTypeProperties& at::Tensor::type() const’ is deprecated: Tensor.type() is deprecated. Instead use Tensor.options(), which in many cases (e.g. in a constructor) is a drop-in replacement. If you were using data from type(), that is now available from Tensor itself, so instead of tensor.type().scalar_type(), use tensor.scalar_type() instead and instead of tensor.type().backend() use tensor.device(). [-Wdeprecated-declarations]
+   40 | #define CHECK_CUDA(x) AT_ASSERTM(x.type().is_cuda(), #x " must be a CUDA tensor")
+      |                                        ^
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:303:39: note: in definition of macro ‘C10_EXPAND_MSVC_WORKAROUND’
+  303 | #define C10_EXPAND_MSVC_WORKAROUND(x) x
+      |                                       ^
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:323:34: note: in expansion of macro ‘C10_UNLIKELY’
+  323 | #define C10_UNLIKELY_OR_CONST(e) C10_UNLIKELY(e)
+      |                                  ^~~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:375:7: note: in expansion of macro ‘C10_UNLIKELY_OR_CONST’
+  375 |   if (C10_UNLIKELY_OR_CONST(!(cond))) {                                          \
+      |       ^~~~~~~~~~~~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:668:32: note: in expansion of macro ‘TORCH_INTERNAL_ASSERT’
+  668 |     C10_EXPAND_MSVC_WORKAROUND(TORCH_INTERNAL_ASSERT(cond, __VA_ARGS__)); \
+      |                                ^~~~~~~~~~~~~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:40:23: note: in expansion of macro ‘AT_ASSERTM’
+   40 | #define CHECK_CUDA(x) AT_ASSERTM(x.type().is_cuda(), #x " must be a CUDA tensor")
+      |                       ^~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:42:24: note: in expansion of macro ‘CHECK_CUDA’
+   42 | #define CHECK_INPUT(x) CHECK_CUDA(x); CHECK_CONTIGUOUS(x)
+      |                        ^~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:53:5: note: in expansion of macro ‘CHECK_INPUT’
+   53 |     CHECK_INPUT(boxes);
+      |     ^~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:225:30: note: declared here
+  225 |   DeprecatedTypeProperties & type() const {
+      |                              ^~~~
+./clrnet/ops/csrc/nms.cpp:40:40: warning: ‘at::DeprecatedTypeProperties& at::Tensor::type() const’ is deprecated: Tensor.type() is deprecated. Instead use Tensor.options(), which in many cases (e.g. in a constructor) is a drop-in replacement. If you were using data from type(), that is now available from Tensor itself, so instead of tensor.type().scalar_type(), use tensor.scalar_type() instead and instead of tensor.type().backend() use tensor.device(). [-Wdeprecated-declarations]
+   40 | #define CHECK_CUDA(x) AT_ASSERTM(x.type().is_cuda(), #x " must be a CUDA tensor")
+      |                                        ^
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:303:39: note: in definition of macro ‘C10_EXPAND_MSVC_WORKAROUND’
+  303 | #define C10_EXPAND_MSVC_WORKAROUND(x) x
+      |                                       ^
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:323:34: note: in expansion of macro ‘C10_UNLIKELY’
+  323 | #define C10_UNLIKELY_OR_CONST(e) C10_UNLIKELY(e)
+      |                                  ^~~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:375:7: note: in expansion of macro ‘C10_UNLIKELY_OR_CONST’
+  375 |   if (C10_UNLIKELY_OR_CONST(!(cond))) {                                          \
+      |       ^~~~~~~~~~~~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/c10/util/Exception.h:668:32: note: in expansion of macro ‘TORCH_INTERNAL_ASSERT’
+  668 |     C10_EXPAND_MSVC_WORKAROUND(TORCH_INTERNAL_ASSERT(cond, __VA_ARGS__)); \
+      |                                ^~~~~~~~~~~~~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:40:23: note: in expansion of macro ‘AT_ASSERTM’
+   40 | #define CHECK_CUDA(x) AT_ASSERTM(x.type().is_cuda(), #x " must be a CUDA tensor")
+      |                       ^~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:42:24: note: in expansion of macro ‘CHECK_CUDA’
+   42 | #define CHECK_INPUT(x) CHECK_CUDA(x); CHECK_CONTIGUOUS(x)
+      |                        ^~~~~~~~~~
+./clrnet/ops/csrc/nms.cpp:54:5: note: in expansion of macro ‘CHECK_INPUT’
+   54 |     CHECK_INPUT(idx);
+      |     ^~~~~~~~~~~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:225:30: note: declared here
+  225 |   DeprecatedTypeProperties & type() const {
+      |                              ^~~~
+/home/user1/miniconda3/envs/scdf-clrnet/bin/nvcc -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/TH -I/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/THC -I/home/user1/miniconda3/envs/scdf-clrnet/include -I/home/user1/miniconda3/envs/scdf-clrnet/include/python3.10 -c ./clrnet/ops/csrc/nms_kernel.cu -o build/temp.linux-x86_64-cpython-310/./clrnet/ops/csrc/nms_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -DTORCH_EXTENSION_NAME=nms_impl -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_90,code=sm_90 -ccbin /usr/bin/gcc-12 -std=c++17
+./clrnet/ops/csrc/nms_kernel.cu: In lambda function:
+./clrnet/ops/csrc/nms_kernel.cu:171:42: warning: ‘at::DeprecatedTypeProperties& at::Tensor::type() const’ is deprecated: Tensor.type() is deprecated. Instead use Tensor.options(), which in many cases (e.g. in a constructor) is a drop-in replacement. If you were using data from type(), that is now available from Tensor itself, so instead of tensor.type().scalar_type(), use tensor.scalar_type() instead and instead of tensor.type().backend() use tensor.device(). [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                              ~~~~~~~~~~~~^~
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:225:1: note: declared here
+  225 |   DeprecatedTypeProperties & type() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:171:152: warning: ‘c10::ScalarType detail::scalar_type(const at::DeprecatedTypeProperties&)’ is deprecated: passing at::DeprecatedTypeProperties to an AT_DISPATCH macro is deprecated, pass an at::ScalarType instead [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                        ^         
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/Dispatch.h:109:1: note: declared here
+  109 | inline at::ScalarType scalar_type(const at::DeprecatedTypeProperties& t) {
+      | ^~~~~~~~~~~
+./clrnet/ops/csrc/nms_kernel.cu: In lambda function:
+./clrnet/ops/csrc/nms_kernel.cu:171:1053: warning: ‘T* at::Tensor::data() const [with T = double]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:171:1082: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:171:1112: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu: In lambda function:
+./clrnet/ops/csrc/nms_kernel.cu:171:1993: warning: ‘T* at::Tensor::data() const [with T = float]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:171:2022: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:171:2052: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  171 |   AT_DISPATCH_FLOATING_TYPES(boxes.type(), "nms_cuda_forward", ([&] {
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu: In function ‘std::vector<at::Tensor> nms_cuda_forward(at::Tensor, at::Tensor, float, long unsigned int)’:
+./clrnet/ops/csrc/nms_kernel.cu:183:114: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  183 |   nms_collect<<<1, 1>>>(boxes_num, col_blocks, top_k,
+      |                                                                                                                  ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:183:142: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  183 |   nms_collect<<<1, 1>>>(boxes_num, col_blocks, top_k,
+      |                                                                                                                                              ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:183:170: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  183 |   nms_collect<<<1, 1>>>(boxes_num, col_blocks, top_k,
+      |                                                                                                                                                                          ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:183:213: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  183 |   nms_collect<<<1, 1>>>(boxes_num, col_blocks, top_k,
+      |                                                                                                                                                                                                                     ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+./clrnet/ops/csrc/nms_kernel.cu:183:248: warning: ‘T* at::Tensor::data() const [with T = long int]’ is deprecated: Tensor.data<T>() is deprecated. Please use Tensor.data_ptr<T>() instead. [-Wdeprecated-declarations]
+  183 |   nms_collect<<<1, 1>>>(boxes_num, col_blocks, top_k,
+      |                                                                                                                                                                                                                                                        ^ 
+/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/include/ATen/core/TensorBody.h:247:1: note: declared here
+  247 |   T * data() const {
+      | ^ ~~
+creating build/lib.linux-x86_64-cpython-310
+creating build/lib.linux-x86_64-cpython-310/clrnet
+creating build/lib.linux-x86_64-cpython-310/clrnet/ops
+/usr/bin/g++-12 -shared -Wl,--allow-shlib-undefined -Wl,-rpath,/home/user1/miniconda3/envs/scdf-clrnet/lib -Wl,-rpath-link,/home/user1/miniconda3/envs/scdf-clrnet/lib -L/home/user1/miniconda3/envs/scdf-clrnet/lib -Wl,--allow-shlib-undefined -Wl,-rpath,/home/user1/miniconda3/envs/scdf-clrnet/lib -Wl,-rpath-link,/home/user1/miniconda3/envs/scdf-clrnet/lib -L/home/user1/miniconda3/envs/scdf-clrnet/lib build/temp.linux-x86_64-cpython-310/./clrnet/ops/csrc/nms.o build/temp.linux-x86_64-cpython-310/./clrnet/ops/csrc/nms_kernel.o -L/home/user1/miniconda3/envs/scdf-clrnet/lib/python3.10/site-packages/torch/lib -L/home/user1/miniconda3/envs/scdf-clrnet/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-310/clrnet/ops/nms_impl.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/clrnet/ops/nms_impl.cpython-310-x86_64-linux-gnu.so -> clrnet/ops

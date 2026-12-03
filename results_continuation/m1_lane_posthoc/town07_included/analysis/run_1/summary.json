@@ -1,0 +1,332 @@
+{
+ "utc_independent_of_run": "see file mtimes",
+ "evaluation_routes": [
+  "E01_Town03",
+  "E02_Town03",
+  "E03_Town04",
+  "E04_Town04",
+  "E05_Town04",
+  "E06_Town05",
+  "E07_Town05",
+  "E08_Town06",
+  "E09_Town06",
+  "E10_Town06",
+  "E11_Town06",
+  "E12_Town07"
+ ],
+ "calibration_routes": [
+  "C1_Town03",
+  "C2_Town04",
+  "C3_Town05",
+  "C4_Town06"
+ ],
+ "eligible_cells_eval_session1": 33411,
+ "failures_eval_session1": 4007,
+ "supported_strata": [
+  {
+   "stratum": "fog_x_distance",
+   "key": "30|9",
+   "n": 1200,
+   "n_fail": 52,
+   "n_ok": 1148,
+   "prevalence": 0.043333333333333335,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "30|15",
+   "n": 1200,
+   "n_fail": 191,
+   "n_ok": 1009,
+   "prevalence": 0.15916666666666668,
+   "routes_with_fail": 5,
+   "towns_with_fail": 3
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "45|15",
+   "n": 1200,
+   "n_fail": 79,
+   "n_ok": 1121,
+   "prevalence": 0.06583333333333333,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "60|15",
+   "n": 1200,
+   "n_fail": 79,
+   "n_ok": 1121,
+   "prevalence": 0.06583333333333333,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "75|15",
+   "n": 1200,
+   "n_fail": 36,
+   "n_ok": 1164,
+   "prevalence": 0.03,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "90|15",
+   "n": 1200,
+   "n_fail": 58,
+   "n_ok": 1142,
+   "prevalence": 0.04833333333333333,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "15|21",
+   "n": 1190,
+   "n_fail": 152,
+   "n_ok": 1038,
+   "prevalence": 0.12773109243697478,
+   "routes_with_fail": 3,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "30|21",
+   "n": 1190,
+   "n_fail": 374,
+   "n_ok": 816,
+   "prevalence": 0.3142857142857143,
+   "routes_with_fail": 9,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "45|21",
+   "n": 1190,
+   "n_fail": 196,
+   "n_ok": 994,
+   "prevalence": 0.16470588235294117,
+   "routes_with_fail": 6,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "60|21",
+   "n": 1190,
+   "n_fail": 225,
+   "n_ok": 965,
+   "prevalence": 0.18907563025210083,
+   "routes_with_fail": 5,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "75|21",
+   "n": 1190,
+   "n_fail": 252,
+   "n_ok": 938,
+   "prevalence": 0.21176470588235294,
+   "routes_with_fail": 5,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "90|21",
+   "n": 1190,
+   "n_fail": 291,
+   "n_ok": 899,
+   "prevalence": 0.2445378151260504,
+   "routes_with_fail": 6,
+   "towns_with_fail": 5
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "15|25",
+   "n": 1183,
+   "n_fail": 175,
+   "n_ok": 1008,
+   "prevalence": 0.14792899408284024,
+   "routes_with_fail": 4,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "30|25",
+   "n": 1183,
+   "n_fail": 428,
+   "n_ok": 755,
+   "prevalence": 0.3617920540997464,
+   "routes_with_fail": 10,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "45|25",
+   "n": 1183,
+   "n_fail": 298,
+   "n_ok": 885,
+   "prevalence": 0.2519019442096365,
+   "routes_with_fail": 7,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "60|25",
+   "n": 1183,
+   "n_fail": 303,
+   "n_ok": 880,
+   "prevalence": 0.25612848689771767,
+   "routes_with_fail": 6,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "75|25",
+   "n": 1183,
+   "n_fail": 327,
+   "n_ok": 856,
+   "prevalence": 0.2764158918005072,
+   "routes_with_fail": 5,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog_x_distance",
+   "key": "90|25",
+   "n": 1183,
+   "n_fail": 380,
+   "n_ok": 803,
+   "prevalence": 0.32121724429416737,
+   "routes_with_fail": 9,
+   "towns_with_fail": 5
+  },
+  {
+   "stratum": "distance",
+   "key": "all|9",
+   "n": 8400,
+   "n_fail": 95,
+   "n_ok": 8305,
+   "prevalence": 0.01130952380952381,
+   "routes_with_fail": 4,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "distance",
+   "key": "all|15",
+   "n": 8400,
+   "n_fail": 506,
+   "n_ok": 7894,
+   "prevalence": 0.060238095238095236,
+   "routes_with_fail": 6,
+   "towns_with_fail": 3
+  },
+  {
+   "stratum": "distance",
+   "key": "all|21",
+   "n": 8330,
+   "n_fail": 1492,
+   "n_ok": 6838,
+   "prevalence": 0.17911164465786314,
+   "routes_with_fail": 10,
+   "towns_with_fail": 5
+  },
+  {
+   "stratum": "distance",
+   "key": "all|25",
+   "n": 8281,
+   "n_fail": 1914,
+   "n_ok": 6367,
+   "prevalence": 0.23113150585678058,
+   "routes_with_fail": 12,
+   "towns_with_fail": 5
+  },
+  {
+   "stratum": "fog",
+   "key": "15|all",
+   "n": 4773,
+   "n_fail": 409,
+   "n_ok": 4364,
+   "prevalence": 0.085690341504295,
+   "routes_with_fail": 4,
+   "towns_with_fail": 2
+  },
+  {
+   "stratum": "fog",
+   "key": "30|all",
+   "n": 4773,
+   "n_fail": 1045,
+   "n_ok": 3728,
+   "prevalence": 0.2189398701026608,
+   "routes_with_fail": 10,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog",
+   "key": "45|all",
+   "n": 4773,
+   "n_fail": 584,
+   "n_ok": 4189,
+   "prevalence": 0.12235491305258747,
+   "routes_with_fail": 7,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog",
+   "key": "60|all",
+   "n": 4773,
+   "n_fail": 620,
+   "n_ok": 4153,
+   "prevalence": 0.12989733919966479,
+   "routes_with_fail": 6,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog",
+   "key": "75|all",
+   "n": 4773,
+   "n_fail": 615,
+   "n_ok": 4158,
+   "prevalence": 0.12884978001257072,
+   "routes_with_fail": 5,
+   "towns_with_fail": 4
+  },
+  {
+   "stratum": "fog",
+   "key": "90|all",
+   "n": 4773,
+   "n_fail": 729,
+   "n_ok": 4044,
+   "prevalence": 0.15273412947831552,
+   "routes_with_fail": 9,
+   "towns_with_fail": 5
+  },
+  {
+   "stratum": "pooled",
+   "key": "all|all",
+   "n": 33411,
+   "n_fail": 4007,
+   "n_ok": 29404,
+   "prevalence": 0.1199305617910269,
+   "routes_with_fail": 12,
+   "towns_with_fail": 5
+  }
+ ],
+ "H1_missing_share_of_failures_eval": 0.996506114299975,
+ "fast_metrics_equal_m0_impl": true,
+ "leakage": {
+  "score_columns_forbidden": [],
+  "calibration_eval_disjoint": true,
+  "normalisation_routes": [
+   "C1_Town03",
+   "C2_Town04",
+   "C3_Town05",
+   "C4_Town06"
+  ],
+  "normalisation_only_calibration": true,
+  "PASS": true
+ },
+ "bootstrap_B": 2000
+}

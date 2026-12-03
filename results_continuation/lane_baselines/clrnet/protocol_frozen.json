@@ -1,0 +1,125 @@
+{
+ "frozen_utc": "2026-11-18T22:08:00.471150+00:00",
+ "status": "POST-HOC additional baseline; development scene",
+ "model": "CLRNet official Turoad/CLRNet @7269e9d1c1c6, configs/clrnet/clr_resnet18_culane.py",
+ "checkpoint": {
+  "url": "https://github.com/Turoad/CLRNet/releases/download/models/culane_r18.pth.zip",
+  "zip_sha256": "4e2cfc77ac8d033d224b8059b5ed7df6c486a8ab792afc1978e7b484f1f1a03a",
+  "pth_sha256": "042f0a1e8d5f1cdfcf97b21b93c6f40d3d67cdeb682a5fcf80e49e65af887322"
+ },
+ "input": {
+  "ori_img_wh": [
+   1280,
+   720
+  ],
+  "cut_height": 330,
+  "cut_height_rule": "a priori: CULane crop fraction 270/590 x 720 = 329.5 -> 330; not tuned on evaluation data",
+  "fallback_if_clear_gate_fails": "one clear-only sweep cut_height in {270, 300, 360, 390}, selected by clear availability at y=504 on clear trials; fog recordings never used for selection; reported as post-hoc"
+ },
+ "test_parameters": "config defaults: conf_threshold 0.4, nms_thres 50, nms_topk = max_lanes 4",
+ "ego_rule": "GT-free: among predicted lanes whose polyline covers y=503, left boundary = lane with largest x < 640, right = lane with smallest x > 640; at each evaluation row x is interpolated on that lane's polyline only (no extrapolation; identical x_at_y to L1)",
+ "rows": [
+  410,
+  412,
+  415,
+  417,
+  420,
+  423,
+  426,
+  430,
+  434,
+  439,
+  444,
+  450,
+  457,
+  466,
+  476,
+  488,
+  503,
+  504
+ ],
+ "grid": {
+  "primary_target_m_to_row": {
+   "9": 503,
+   "10": 488,
+   "11": 476,
+   "12": 466,
+   "13": 457,
+   "14": 450,
+   "15": 444,
+   "16": 439,
+   "17": 434,
+   "19": 426,
+   "21": 420,
+   "23": 415,
+   "25": 410
+  },
+  "extra_target_m_to_row": {
+   "18": 430,
+   "20": 423,
+   "22": 417,
+   "24": 412
+  },
+  "reference_rows": {
+   "504": "v1 near row (8.9 m)",
+   "410": "v1 25.1 m row (= 25 m grid row)"
+  },
+  "all_rows": [
+   410,
+   412,
+   415,
+   417,
+   420,
+   423,
+   426,
+   430,
+   434,
+   439,
+   444,
+   450,
+   457,
+   466,
+   476,
+   488,
+   503,
+   504
+  ],
+  "anchor_note": "UFLD row anchors y = 302.4 + 5.882 k; anchor range step 0.35 m at 9 m to 2.9 m at 25 m"
+ },
+ "common_frame_set": {
+  "definition": "frames eligible at all 17 grid rows (primary + extra)",
+  "per_trial": {
+   "trial_1": [
+    51,
+    105,
+    55
+   ],
+   "trial_2": [
+    51,
+    105,
+    55
+   ],
+   "trial_3": [
+    51,
+    105,
+    55
+   ],
+   "trial_4": [
+    51,
+    105,
+    55
+   ],
+   "trial_5": [
+    51,
+    105,
+    55
+   ]
+  }
+ },
+ "metrics": "identical to L1: continuation.lane_eval.methods.attach + metrics.frame_metrics + l1_analyze.aggregate/reliable on the frozen L1 eligibility (l1_feasibility/eligibility_dense_rows.csv)",
+ "clear_gate": "frozen lane_eval GATE via run_lane_v1.gate_table, frame set = clear trials 1-5, samples 51-137, y=504 (the v1 pilot recording's PNGs are LFS pointers on this server)",
+ "frames": "samples 51-137 only (real PNGs verified by header before inference; LFS pointers never read)",
+ "code_sha256": {
+  "run_clrnet.py": "407ef1f25e7218d757c9eef2e95bff849d55a010f6421df3db02925d556d667f"
+ }
+}

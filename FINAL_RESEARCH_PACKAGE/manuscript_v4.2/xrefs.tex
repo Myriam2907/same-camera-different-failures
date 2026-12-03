@@ -1,0 +1,91 @@
+% Cross-document references between main.tex and supp.tex (manuscript V4.2).
+%
+% Why: V3 used xr-hyper, which prints "??" unless supp.aux exists when main.tex is compiled (e.g. a fresh
+% Overleaf project). V4 stores the numbers here, so either document compiles on its own, in any order.
+%
+% Safety net: each document checks, at the end of every run, that the numbers stored here equal the numbers
+% LaTeX actually assigned to its own labels (\xrcheckall below). A mismatch prints a warning
+% "Package xrefs Warning: MISMATCH ..." in the log; after the second run of a document, there must be none.
+% If a label number changes, update the entry here and recompile.
+%
+% Usage:  \suppref{fig:p3} -> "S1" (number of supp label fig:p3);  \mainref{sec:indep} -> "7".
+\RequirePackage{refcount}
+\makeatletter
+\newcommand{\xr@def}[3]{\expandafter\gdef\csname xr@#1@#2\endcsname{#3}}
+\newcommand{\xr@get}[2]{%
+  \ifcsname xr@#1@#2\endcsname\csname xr@#1@#2\endcsname
+  \else\textbf{??}\PackageWarning{xrefs}{Unknown cross-document key #1:#2}\fi}
+\newcommand{\suppref}[1]{\xr@get{S}{#1}}
+\newcommand{\mainref}[1]{\xr@get{M}{#1}}
+% \xrcheckall{S} is called at the end of supp.tex, \xrcheckall{M} at the end of main.tex.
+\newcommand{\xr@check}[2]{%
+  \edef\xr@actual{\getrefnumber{#2}}%
+  \edef\xr@stored{\csname xr@#1@#2\endcsname}%
+  \ifx\xr@actual\xr@stored\else
+    \PackageWarningNoLine{xrefs}{MISMATCH #1:#2 stored '\xr@stored' but label is '\xr@actual'}%
+  \fi}
+\newcommand{\xrcheckall}[1]{%
+  \def\xr@side{#1}%
+  \edef\xr@list{\csname xr@keys@#1\endcsname}%
+  \@for\xr@key:=\xr@list\do{\edef\xr@do{\noexpand\xr@check{\xr@side}{\xr@key}}\xr@do}}
+
+% ---------------------------------------------------------------- supplement labels used by main.tex
+\xr@def{S}{sec:classes}{S1}
+\xr@def{S}{tab:gates}{S1}
+\xr@def{S}{sec:protocol}{S2}
+\xr@def{S}{tab:amend}{S2}
+\xr@def{S}{tab:sg2}{S3}
+\xr@def{S}{sec:extra}{S3}
+\xr@def{S}{tab:sens}{S4}
+\xr@def{S}{tab:dist}{S5}
+\xr@def{S}{tab:tier}{S6}
+\xr@def{S}{tab:stopband}{S7}
+\xr@def{S}{tab:hs}{S8}
+\xr@def{S}{sec:expl}{S4}
+\xr@def{S}{fig:p3}{S1}
+\xr@def{S}{tab:decomp}{S9}
+\xr@def{S}{tab:compo}{S10}
+\xr@def{S}{tab:transitions}{S11}
+\xr@def{S}{tab:matched}{S12}
+\xr@def{S}{sec:monextra}{S5}
+\xr@def{S}{tab:monfamilies}{S13}
+\xr@def{S}{tab:spurmon}{S14}
+\xr@def{S}{fig:riskcov}{S2}
+\xr@def{S}{fig:alerts}{S3}
+\xr@def{S}{sec:devextra}{S6}
+\xr@def{S}{tab:sustained}{S15}
+\xr@def{S}{tab:fp}{S16}
+\xr@def{S}{tab:ablation}{S17}
+\xr@def{S}{tab:exposure}{S18}
+\xr@def{S}{sec:repro}{S7}
+\xr@def{S}{tab:claimmap}{S19}
+\xr@def{S}{sec:imonsupp}{S8}
+\xr@def{S}{tab:imonh12}{S20}
+\xr@def{S}{tab:imonpooled}{S21}
+\xr@def{S}{fig:imonfog}{S10}
+\gdef\xr@keys@S{sec:classes,tab:gates,sec:protocol,tab:amend,tab:sg2,sec:extra,tab:sens,tab:dist,tab:tier,tab:stopband,tab:hs,sec:expl,fig:p3,tab:decomp,tab:compo,tab:transitions,tab:matched,sec:monextra,tab:monfamilies,tab:spurmon,fig:riskcov,fig:alerts,sec:devextra,tab:sustained,tab:fp,tab:ablation,tab:exposure,sec:repro,tab:claimmap,sec:imonsupp,tab:imonh12,tab:imonpooled,fig:imonfog}
+
+% ---------------------------------------------------------------- main-paper labels used by supp.tex
+\xr@def{M}{sec:design}{3}
+\xr@def{M}{sec:methods}{4}
+\xr@def{M}{sec:stats}{4.6}
+\xr@def{M}{sec:dev}{5}
+\xr@def{M}{sec:monitor}{6}
+\xr@def{M}{sec:indep}{7}
+\xr@def{M}{sec:discussion}{8}
+\xr@def{M}{tab:lanegate}{2}
+\xr@def{M}{tab:stop}{3}
+\xr@def{M}{tab:monitor}{4}
+\xr@def{M}{tab:conf}{5}
+\xr@def{M}{tab:fptransfer}{6}
+\xr@def{M}{fig:lanedev}{2}
+\xr@def{M}{fig:strata}{3}
+\xr@def{M}{fig:p2}{5}
+\xr@def{M}{fig:p4}{6}
+\xr@def{M}{sec:indepmon}{7.3}
+\xr@def{M}{sec:imonmethods}{4.7}
+\xr@def{M}{tab:imon}{7}
+\xr@def{M}{sec:stopmethods}{4.3}
+\xr@def{M}{sec:monmethods}{4.4}
+\gdef\xr@keys@M{sec:design,sec:methods,sec:stats,sec:dev,sec:monitor,sec:indep,sec:discussion,tab:lanegate,tab:stop,tab:monitor,tab:conf,tab:fptransfer,fig:lanedev,fig:strata,fig:p2,fig:p4,sec:indepmon,sec:imonmethods,tab:imon,sec:stopmethods,sec:monmethods}
+\makeatother

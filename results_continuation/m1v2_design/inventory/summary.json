@@ -1,0 +1,51 @@
+{
+ "lane_counts": {
+  "curve": {
+   "Town03": 3.0,
+   "Town04": 10.0,
+   "Town05": 9.0,
+   "Town06": 5.0,
+   "Town07": 2.0,
+   "Town10HD": 1.0
+  },
+  "junction_approach": {
+   "Town03": 12.0,
+   "Town04": 16.0,
+   "Town05": 11.0,
+   "Town06": 16.0,
+   "Town07": 7.0,
+   "Town10HD": 2.0
+  },
+  "mild_curve": {
+   "Town03": 3.0,
+   "Town04": 10.0,
+   "Town05": 6.0,
+   "Town06": 6.0,
+   "Town07": 1.0,
+   "Town10HD": 1.0
+  },
+  "straight": {
+   "Town03": 3.0,
+   "Town04": 7.0,
+   "Town05": 4.0,
+   "Town06": 14.0,
+   "Town07": 1.0,
+   "Town10HD": 1.0
+  },
+  "strong_curve": {
+   "Town03": 4.0,
+   "Town04": 7.0,
+   "Town05": 5.0,
+   "Town06": 4.0,
+   "Town07": 4.0,
+   "Town10HD": 2.0
+  }
+ },
+ "stop": {
+  "physical_signs": 30,
+  "independent_junctions": 10,
+  "excluding_dev_junction": 9,
+  "junctions_with_>=40m_free_approach": 7,
+  "junctions_with_>=25m_free_approach": 9
+ }
+}

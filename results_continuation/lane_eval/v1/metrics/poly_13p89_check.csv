@@ -1,0 +1,6 @@
+item,value
+required penalised MAE for 13.89x (pilot 109-frame baseline),568.410129084835
+saved poly penalised MAE (results/lane_poly/summary.csv),606.2713900235116
+saved poly ratio to 40.92,14.815199758992557
+candidate numbers searched,125716.0
+matches |ratio - 13.89| < 0.005,496.0

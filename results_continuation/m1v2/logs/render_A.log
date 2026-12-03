@@ -1,0 +1,24 @@
+[2026-11-18T23:38:20+00:00] session A: 23/23 batches to render on gpu 0
+[2026-11-18T23:41:21+00:00] done lane P_straight_Town06 fog0 session A: 50 frames, 172 s
+[2026-11-18T23:43:40+00:00] done lane P_straight_Town06 fog60 session A: 50 frames, 139 s
+[2026-11-18T23:45:58+00:00] done lane P_straight_Town06 fog90 session A: 50 frames, 138 s
+[2026-11-18T23:48:40+00:00] done lane P_curve_Town04 fog0 session A: 50 frames, 162 s
+[2026-11-18T23:50:49+00:00] done lane P_curve_Town04 fog60 session A: 50 frames, 129 s
+[2026-11-18T23:52:58+00:00] done lane P_curve_Town04 fog90 session A: 50 frames, 129 s
+[2026-11-18T23:55:35+00:00] done lane P_strong_curve_Town05 fog0 session A: 50 frames, 158 s
+[2026-11-18T23:57:36+00:00] done lane P_strong_curve_Town05 fog60 session A: 50 frames, 121 s
+[2026-11-18T23:59:36+00:00] done lane P_strong_curve_Town05 fog90 session A: 50 frames, 120 s
+[2026-11-19T00:01:59+00:00] done lane P_junction_approach_Town03 fog0 session A: 50 frames, 143 s
+[2026-11-19T00:03:54+00:00] done lane P_junction_approach_Town03 fog60 session A: 50 frames, 115 s
+[2026-11-19T00:05:49+00:00] done lane P_junction_approach_Town03 fog90 session A: 50 frames, 115 s
+[2026-11-19T00:08:39+00:00] done lane P_curve_Town07 fog0 session A: 50 frames, 170 s
+[2026-11-19T00:10:36+00:00] done lane P_curve_Town07 fog60 session A: 50 frames, 118 s
+[2026-11-19T00:12:34+00:00] done lane P_curve_Town07 fog90 session A: 50 frames, 118 s
+[2026-11-19T00:18:33+00:00] done stop S_Town05_j2062 fog0 session A: 110 frames, 359 s
+[2026-11-19T00:23:12+00:00] done stop S_Town05_j2062 fog60 session A: 110 frames, 279 s
+[2026-11-19T00:27:50+00:00] done stop S_Town05_j2062 fog90 session A: 110 frames, 278 s
+[2026-11-19T00:28:23+00:00] done seg S_Town05_j2062 fog0 session A: 110 frames, 33 s
+[2026-11-19T00:35:24+00:00] done stop S_Town07_j169 fog0 session A: 105 frames, 421 s
+[2026-11-19T00:40:20+00:00] done stop S_Town07_j169 fog60 session A: 105 frames, 296 s
+[2026-11-19T00:45:17+00:00] done stop S_Town07_j169 fog90 session A: 105 frames, 297 s
+[2026-11-19T00:45:51+00:00] done seg S_Town07_j169 fog0 session A: 105 frames, 34 s

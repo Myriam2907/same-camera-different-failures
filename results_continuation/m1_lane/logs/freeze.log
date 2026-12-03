@@ -1,0 +1,40 @@
+
+[2026-11-18T02:25:08+00:00] $ scdf-carla: freeze --config full --port 2000
+[2026-11-18T02:25:08+00:00] screening 4 calibration + 25 candidate routes
+[2026-11-18T02:25:13+00:00]   C1_Town03 Town03 road 3 lane -2: rows {9: 502, 15: 442, 21: 415, 25: 404} eligible {9: np.int64(100), 15: np.int64(25), 21: np.int64(11), 25: np.int64(8)} 
+[2026-11-18T02:25:13+00:00]   cand_01 Town03 road 65 lane -2: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:14+00:00]   cand_02 Town03 road 67 lane -2: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(90), 25: np.int64(83)} 
+/home/user1/Do_with_collected_data/scdf/continuation/m1lane/pipeline.py:325: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(rng_, axis=0)
+[2026-11-18T02:25:16+00:00]   C2_Town04 Town04 road 38 lane -4: rows {9: 504, 15: 446, 21: 423, 25: 414} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(80), 25: np.int64(75)} 
+[2026-11-18T02:25:17+00:00]   cand_04 Town04 road 39 lane -4: rows {9: 502, 15: 445, 21: 422, 25: 413} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(21), 25: np.int64(15)} 
+[2026-11-18T02:25:17+00:00]   cand_05 Town04 road 40 lane -4: rows {9: 501, 15: 442, 21: 417, 25: 407} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:17+00:00]   cand_06 Town04 road 45 lane -4: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:17+00:00]   cand_07 Town04 road 6 lane 3: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:18+00:00]   cand_08 Town04 road 22 lane -3: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:18+00:00]   cand_09 Town04 road 46 lane -4: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+/home/user1/Do_with_collected_data/scdf/continuation/m1lane/pipeline.py:325: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(rng_, axis=0)
+[2026-11-18T02:25:20+00:00]   C3_Town05 Town05 road 37 lane -3: rows {9: 502, 15: 445, 21: 420, 25: 410} eligible {9: np.int64(68), 15: np.int64(54), 21: np.int64(39), 25: np.int64(29)} 
+/home/user1/Do_with_collected_data/scdf/continuation/m1lane/pipeline.py:325: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(rng_, axis=0)
+[2026-11-18T02:25:21+00:00]   cand_11 Town05 road 37 lane -3: rows {9: 513, 15: 462, 21: 431, 25: 415} eligible {9: np.int64(61), 15: np.int64(10), 21: np.int64(2), 25: np.int64(3)} 
+[2026-11-18T02:25:21+00:00]   cand_12 Town05 road 37 lane -3: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:21+00:00]   cand_13 Town05 road 34 lane 2: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:24+00:00]   C4_Town06 Town06 road 13 lane -6: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:24+00:00]   cand_15 Town06 road 15 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:24+00:00]   cand_16 Town06 road 28 lane -4: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:24+00:00]   cand_17 Town06 road 37 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:24+00:00]   cand_18 Town06 road 38 lane -7: rows {} eligible {9: np.int64(0), 15: np.int64(0), 21: np.int64(0), 25: np.int64(0)} RuntimeError('start waypoint for road 38 lane -7 at (497.2,152.0) not found')
+[2026-11-18T02:25:25+00:00]   cand_19 Town06 road 40 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:25+00:00]   cand_20 Town06 road 40 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:25+00:00]   cand_21 Town06 road 40 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:25+00:00]   cand_22 Town06 road 48 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:26+00:00]   cand_23 Town06 road 50 lane -6: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:26+00:00]   cand_24 Town06 road 30 lane -5: rows {} eligible {9: np.int64(0), 15: np.int64(0), 21: np.int64(0), 25: np.int64(0)} RuntimeError('start waypoint for road 30 lane -5 at (551.1,45.2) not found')
+[2026-11-18T02:25:26+00:00]   cand_25 Town06 road 48 lane -7: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:26+00:00]   cand_26 Town06 road 11 lane 3: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:26+00:00]   cand_27 Town06 road 53 lane -6: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:29+00:00]   cand_28 Town07 road 58 lane -1: rows {9: 502, 15: 444, 21: 420, 25: 410} eligible {9: np.int64(100), 15: np.int64(100), 21: np.int64(100), 25: np.int64(100)} 
+[2026-11-18T02:25:29+00:00] FROZEN /home/user1/Do_with_collected_data/scdf/results_continuation/m1_lane/frozen/protocol_frozen.json 16 routes, 135 batches, 13500 renders
+[2026-11-18T02:25:29+00:00] evaluation routes: [('E01_Town03', 'cand_01', 100), ('E02_Town03', 'cand_02', 83), ('E03_Town04', 'cand_05', 100), ('E04_Town04', 'cand_07', 100), ('E05_Town04', 'cand_09', 100), ('E06_Town05', 'cand_12', 100), ('E07_Town05', 'cand_13', 100), ('E08_Town06', 'cand_15', 100), ('E09_Town06', 'cand_17', 100), ('E10_Town06', 'cand_20', 100), ('E11_Town06', 'cand_25', 100), ('E12_Town07', 'cand_28', 100)]

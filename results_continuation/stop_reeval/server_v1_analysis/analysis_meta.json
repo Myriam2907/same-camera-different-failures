@@ -1,0 +1,6 @@
+{
+  "run": "server_v1",
+  "primary_op": "fpb_0.05",
+  "primary_sustained": "D_sus_cont_w2_q0.8_m",
+  "calibration_twin_trial": 3
+}

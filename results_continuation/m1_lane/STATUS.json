@@ -1,0 +1,22 @@
+{
+ "state": "STOPPED_GATE_FAIL",
+ "config": "full",
+ "run_all_pid": 3661207,
+ "host": "supermicro-528g-h27h14",
+ "started_utc": "2026-11-18T02:25:00+00:00",
+ "updated_utc": "2026-11-18T08:52:44+00:00",
+ "stage": "validate_b",
+ "stage_started_utc": "2026-11-18T08:52:43+00:00",
+ "worker_pids": {
+  "0": 3663070,
+  "1": 3663071
+ },
+ "batches_done": 135,
+ "batches_total": 135,
+ "renders_done": 13500,
+ "renders_total": 13500,
+ "acquisition_eta_hours": 0.0,
+ "failed_stage": "validate_b",
+ "finished_utc": "2026-11-18T08:52:44+00:00",
+ "note": "a mandatory gate failed in stage validate_b; see logs/validate_b.log and validation/*.json"
+}

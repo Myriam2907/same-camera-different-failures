@@ -1,0 +1,9 @@
+{
+ "spearman_absdiff_vs_flips": -0.08079200181965542,
+ "spearman_laneband_absdiff_vs_flips": 0.06666534211085247,
+ "spearman_pose_vs_signed_dgray": 0.570933093309331,
+ "frac_poses_s2_brighter": 0.85,
+ "eligible_label_cells_E12_fog60_pairs": 400,
+ "label_flips_s1fail_s2ok": 24,
+ "label_flips_s1ok_s2fail": 4
+}

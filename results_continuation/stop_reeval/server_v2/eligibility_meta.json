@@ -1,0 +1,46 @@
+{
+  "wrapper": "continuation.stop_eval.run_stop_reeval_v2",
+  "rule": "gt_touches_border",
+  "label": "POST-HOC eligibility correction",
+  "frozen_file": "continuation/stop_eval/eligibility_v2_frozen.json",
+  "frozen_file_sha256": "2f0e7b78832daef7a247c22bb79bd6764402aee3a424d012d60b52f63b4be6ee",
+  "frozen_utc": "2026-11-17T20:06:14.688901+00:00",
+  "run_utc": "2026-11-17T20:06:40.090335+00:00",
+  "frames_total": 17096,
+  "frames_kept": 16870,
+  "frames_excluded": 226,
+  "boxes_total": 69316,
+  "boxes_kept": 67765,
+  "excluded_by_detector_role": [
+    {
+      "detector": "hsv",
+      "role": "eval",
+      "n": 56
+    },
+    {
+      "detector": "rfdetr",
+      "role": "calib",
+      "n": 1
+    },
+    {
+      "detector": "rfdetr",
+      "role": "eval",
+      "n": 56
+    },
+    {
+      "detector": "template",
+      "role": "eval",
+      "n": 56
+    },
+    {
+      "detector": "yolo",
+      "role": "calib",
+      "n": 1
+    },
+    {
+      "detector": "yolo",
+      "role": "eval",
+      "n": 56
+    }
+  ]
+}

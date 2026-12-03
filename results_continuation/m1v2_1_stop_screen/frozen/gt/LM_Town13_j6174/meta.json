@@ -1,0 +1,32 @@
+{
+ "unit": "LM_Town13_j6174",
+ "group": "LM",
+ "town": "Town13",
+ "junction_id": 6174,
+ "stop_actors_in_world": 1064,
+ "trigger_to_approach_end_m": 2.501734191702016,
+ "actor": 398,
+ "actor_to_trigger_m": 4.357424809118469,
+ "trigger_wp": [
+  190,
+  1,
+  false
+ ],
+ "trigger_lane_pre_junction": [
+  190,
+  1
+ ],
+ "SG4b_lane": true,
+ "ego_bbox_to_actor_m": 1.904729962348938,
+ "ego_bbox_to_trigger_m": 6.0697526931762695,
+ "ego_bbox_extent": [
+  0.43891775608062744,
+  0.02096073143184185,
+  0.4397045075893402
+ ],
+ "box_face_offset_deg": 9.217559814453125,
+ "poses": 106,
+ "eligible_poses": 106,
+ "selected_poses": 20,
+ "approach_junction_free_m_online": 70.5
+}

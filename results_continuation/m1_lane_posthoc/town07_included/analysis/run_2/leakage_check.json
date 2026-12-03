@@ -1,0 +1,12 @@
+{
+ "score_columns_forbidden": [],
+ "calibration_eval_disjoint": true,
+ "normalisation_routes": [
+  "C1_Town03",
+  "C2_Town04",
+  "C3_Town05",
+  "C4_Town06"
+ ],
+ "normalisation_only_calibration": true,
+ "PASS": true
+}

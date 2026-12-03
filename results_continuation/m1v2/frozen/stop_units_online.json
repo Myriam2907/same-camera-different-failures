@@ -1,0 +1,36 @@
+{
+ "utc": "2026-11-18T23:37:35+00:00",
+ "units": [
+  {
+   "unit": "S_Town05_j2062",
+   "kind": "stop",
+   "town": "Town05",
+   "junction_id": 2062,
+   "stop_xy": [
+    42.7,
+    141.27
+   ],
+   "offline_free_approach_m": 60.0,
+   "stop_actor_match_m": 4.570003051757887,
+   "ego_bbox_to_actor_m": 2.1608328819274902,
+   "poses": 110,
+   "approach_junction_free_m_online": 70.0
+  },
+  {
+   "unit": "S_Town07_j169",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 169,
+   "stop_xy": [
+    -148.66,
+    -23.87
+   ],
+   "offline_free_approach_m": 60.0,
+   "stop_actor_match_m": 3.169631097673334,
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "poses": 105,
+   "approach_junction_free_m_online": 67.5
+  }
+ ],
+ "stop_gt_sha256": "c5e9e7837f0f32e1ae8597958888116d4e94705f019d316abd9825187881642c"
+}

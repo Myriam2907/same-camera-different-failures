@@ -1,0 +1,66 @@
+==============================================================================================================
+FIXED SAME-FRAME 25 m INTERSECTION
+==============================================================================================================
+trial 1: frozen=[103, 104, 105, 106, 107] -> intersection=[103, 104, 105]
+trial 2: frozen=[103, 104, 105, 106, 107] -> intersection=[103, 104, 105]
+trial 3: frozen=[103, 104, 105, 106, 107] -> intersection=[103, 104, 105]
+trial 4: frozen=[103, 104, 105, 106, 107] -> intersection=[103, 104, 105]
+trial 5: frozen=[103, 104, 105, 106, 107] -> intersection=[103, 104, 105]
+
+==============================================================================================================
+PHYSICAL RANGE OF FIXED INTERSECTION
+==============================================================================================================
+STOP range: 25.155 to 26.159 m
+STOP median: 25.658 m
+
+========================================================================================================================
+LANE ON EXACT SAME 3 FRAMES / CONFIGURATION
+========================================================================================================================
+ severity  lane_availability_mean_pct  lane_availability_std_pct  lane_conditional_mae_m_mean  lane_conditional_mae_m_std  lane_conditional_configs_n  lane_camera_range_mean_m
+        0                       100.0                        0.0                     0.032046                    0.004811                           5                 25.085074
+       15                       100.0                        0.0                     0.030658                    0.008074                           5                 25.085074
+       30                       100.0                        0.0                     0.030850                    0.006277                           5                 25.085074
+       45                       100.0                        0.0                     0.045372                    0.005346                           5                 25.085074
+       60                       100.0                        0.0                     0.051372                    0.007011                           5                 25.085074
+       75                       100.0                        0.0                     0.055286                    0.010439                           5                 25.085074
+       90                       100.0                        0.0                     0.048429                    0.009699                           5                 25.085074
+
+========================================================================================================================
+SAME-FRAME OUTPUT AVAILABILITY
+========================================================================================================================
+ severity  lane_availability_mean_pct  HSV_output_pct  Template_output_pct  YOLO_output_pct  RF-DETR_output_pct
+        0                       100.0      100.000000                100.0            100.0               100.0
+       15                       100.0      100.000000                  0.0            100.0               100.0
+       30                       100.0        0.000000                  0.0            100.0               100.0
+       45                       100.0        6.666667                  0.0            100.0               100.0
+       60                       100.0        0.000000                  0.0            100.0               100.0
+       75                       100.0        0.000000                  0.0            100.0               100.0
+       90                       100.0        0.000000                  0.0            100.0               100.0
+
+========================================================================================================================
+SAME-FRAME STOP CORRECT DETECTION
+========================================================================================================================
+ severity  HSV_correct_pct  Template_correct_pct  YOLO_correct_pct  RF-DETR_correct_pct
+        0       100.000000                 100.0             100.0                100.0
+       15        60.000000                   0.0             100.0                100.0
+       30         0.000000                   0.0             100.0                100.0
+       45         6.666667                   0.0             100.0                100.0
+       60         0.000000                   0.0             100.0                100.0
+       75         0.000000                   0.0             100.0                100.0
+       90         0.000000                   0.0             100.0                100.0
+
+========================================================================================================================
+SAVED
+========================================================================================================================
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/frozen_same_frame_intersection.csv
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/intersection_lane_per_trial.csv
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/intersection_lane_summary.csv
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/intersection_stop_per_trial.csv
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/intersection_stop_summary.csv
+/home/user1/Do_with_collected_data/scdf/results_continuation/tier_a_server/sandbox/results/final/same_frame_25m/intersection_lane_stop_comparison.csv
+
+NOTE: This is a post-hoc supplementary same-frame control.
+No replacement frames were selected.
+Fixed intersection = {103, 104, 105} for every configuration.
+
+--- STDERR ---

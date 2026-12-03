@@ -1,0 +1,27 @@
+{
+ "leakage_columns_ok": true,
+ "n_frames": 10290,
+ "profile_shape": [
+  10290,
+  360
+ ],
+ "finite_features": true,
+ "finite_profiles": true,
+ "profile_sums_to_1": true,
+ "lane_label_cells": 38724,
+ "lane_label_keys_missing_in_scores": 0,
+ "lane_cells_without_gt_range": 0,
+ "stop_label_rows": 5880,
+ "stop_label_keys_missing_in_scores": 0,
+ "stop_label_keys_missing_in_image_scores": 0,
+ "stop_frames_per_unit_fog": [
+  30
+ ],
+ "lane_frames_per_unit_fog": [
+  50
+ ],
+ "lane_fog0_frames_per_unit": [
+  50
+ ],
+ "PASS": true
+}

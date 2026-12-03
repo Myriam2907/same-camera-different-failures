@@ -1,0 +1,15 @@
+[2026-11-18 22:58:34] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-18 22:58:34] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-18 22:58:35] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+{
+ "model": "RFDETRLarge(resolution=704), rf-detr-large-2026.pth",
+ "feature": "backbone last 4-D map GAP",
+ "logits": "LWDETR pred_logits (300 queries)",
+ "stop_class_index": 13,
+ "frames": 3045,
+ "device": "cpu",
+ "seconds": 419.9,
+ "torch": "2.11.0+cu128",
+ "hook_check_max_abs(sigmoid(top STOP logit) - max STOP box conf)": 0.0143202543258667
+}
+rc=0

@@ -1,0 +1,13 @@
+{
+ "frozen_utc": "2026-11-26T16:43:33+00:00",
+ "protocol_md_sha256": "1e471710f36d001a5b48d86a12974123b4bb35a767790e9f09b24060292fd985",
+ "code_sha256": {
+  "imon.py": "5836ab6355e9b4e5f3b8a5a755da393d153e8c9646ef55ac3023893863d93d5b"
+ },
+ "n_png": 10290,
+ "png_digest": "e63b1833dc552298dfbf39d4f29c6beeb4fc3a2806f59f8b77d3f2210b9cf189",
+ "frame_counts": {
+  "lane": 7350,
+  "stop": 2940
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "utc": "2026-11-21T17:24:55+00:00",
+ "rule": "30 evenly spaced (np.linspace, rounded, unique) over eligible 8-60 m poses of the frozen GT; built before any acquisition render",
+ "per_encounter": {
+  "ALT_Town05_j1930_s533": {
+   "eligible_poses": 112,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  },
+  "D2_Town05_j359": {
+   "eligible_poses": 65,
+   "acq_poses": 30,
+   "source": "r1 D2 GT (P3)"
+  },
+  "D2_Town07_j260": {
+   "eligible_poses": 107,
+   "acq_poses": 30,
+   "source": "r1 D2 GT (P3)"
+  },
+  "D2_Town07_j402": {
+   "eligible_poses": 107,
+   "acq_poses": 30,
+   "source": "r1 D2 GT (P3)"
+  },
+  "LM_Town12_j15186": {
+   "eligible_poses": 108,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town12_j15988": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town12_j5463": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  },
+  "LM_Town12_j7847": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town12_j7964": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town12_j8125": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town13_j11100": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town13_j12673": {
+   "eligible_poses": 106,
+   "acq_poses": 30,
+   "source": "v2.1 screen GT"
+  },
+  "LM_Town13_j14758": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  },
+  "LM_Town13_j16147": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  },
+  "LM_Town13_j19359": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  },
+  "LM_Town15_j1052": {
+   "eligible_poses": 105,
+   "acq_poses": 30,
+   "source": "r2 GT"
+  }
+ },
+ "sha256": {
+  "acq_frames.csv": "e0941573b751fcfb68578d8240f28005d5499e816b154d48479a8c0dfbe1cd4e",
+  "acq_other_signs.csv": "41c3db7b7a807f9d7e08b83bbb8df0de4d8d3da6cafddbe1ccb2e8bd3bb124ca"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "utc": "2026-11-18T08:46:04+00:00",
+ "VA1_completeness": {
+  "planned_batches": 135,
+  "manifests": 135,
+  "missing": [],
+  "images_checked": 13500,
+  "hash_mismatch": [],
+  "n_hash_mismatch": 0,
+  "decode_fail": [],
+  "PASS": true
+ },
+ "VA2_geometry": {
+  "max_cam_err_m": 4.310914257864005e-05,
+  "route_and_gt_hashes": "verified by load_frozen",
+  "PASS": true
+ },
+ "VA3_render_stability_images": {
+  "pairs": 2300,
+  "p95_noise_to_signal": {
+   "contrast": 0.01716710279207754,
+   "darkchannel": 0.012616028977376566,
+   "spectrum": 0.036474742515682314,
+   "brightness": 0.20944219297879635
+  },
+  "max_p95": 0.05,
+  "PASS": true
+ },
+ "PASS": true
+}

@@ -1,0 +1,86 @@
+[2026-11-21T17:45:03+00:00] worker A1: gpu 0 locked and idle; other apps on GPUs:
+GPU-e271806d-3ba9-beb8-a937-fafa5b61a4d0, 665701, 33788 MiB
+GPU-4187f006-b4c0-d283-a2d8-fbfc90cc3b04, 688873, 8413 MiB
+[2026-11-21T17:45:03+00:00] server A1: 72 of 72 batches to render on gpu 0
+[2026-11-21T17:45:14+00:00] S-INIT probe 1 A1 Town05: {'town': 'Town05', 'frame': 15, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town05'} |d| 0.0000
+[2026-11-21T17:45:16+00:00] S-INIT probe 2 A1 Town05: {'town': 'Town05', 'frame': 18, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town05'} |d| 0.0000
+[2026-11-21T17:48:15+00:00] done ALT_Town05_j1930_s533 fog0 session A [A1]: 30 frames, 176 s, elapsed after re-init 0.0500
+[2026-11-21T17:50:35+00:00] done ALT_Town05_j1930_s533 fog15 session A [A1]: 30 frames, 138 s, elapsed after re-init 0.0500
+[2026-11-21T17:52:57+00:00] done ALT_Town05_j1930_s533 fog30 session A [A1]: 30 frames, 140 s, elapsed after re-init 0.0500
+[2026-11-21T17:54:45+00:00] done ALT_Town05_j1930_s533 fog45 session A [A1]: 30 frames, 106 s, elapsed after re-init 0.0500
+[2026-11-21T17:56:35+00:00] done ALT_Town05_j1930_s533 fog60 session A [A1]: 30 frames, 108 s, elapsed after re-init 0.0500
+[2026-11-21T17:58:26+00:00] done ALT_Town05_j1930_s533 fog75 session A [A1]: 30 frames, 108 s, elapsed after re-init 0.0500
+[2026-11-21T18:00:16+00:00] done ALT_Town05_j1930_s533 fog90 session A [A1]: 30 frames, 108 s, elapsed after re-init 0.0500
+[2026-11-21T18:02:49+00:00] done D2_Town05_j359 fog0 session A [A1]: 30 frames, 151 s, elapsed after re-init 0.0500
+[2026-11-21T18:04:28+00:00] done D2_Town05_j359 fog60 session A [A1]: 30 frames, 97 s, elapsed after re-init 0.0500
+[2026-11-21T18:04:31+00:00] S-INIT probe 1 A1 Town07: {'town': 'Town07', 'frame': 17130, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town07'} |d| 0.0000
+[2026-11-21T18:04:33+00:00] S-INIT probe 2 A1 Town07: {'town': 'Town07', 'frame': 17133, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town07'} |d| 0.0000
+[2026-11-21T18:07:31+00:00] done D2_Town07_j260 fog0 session A [A1]: 30 frames, 176 s, elapsed after re-init 0.0500
+[2026-11-21T18:10:00+00:00] done D2_Town07_j260 fog15 session A [A1]: 30 frames, 147 s, elapsed after re-init 0.0500
+[2026-11-21T18:12:28+00:00] done D2_Town07_j260 fog30 session A [A1]: 30 frames, 145 s, elapsed after re-init 0.1000
+[2026-11-21T18:14:14+00:00] done D2_Town07_j260 fog45 session A [A1]: 30 frames, 104 s, elapsed after re-init 0.0500
+[2026-11-21T18:15:58+00:00] done D2_Town07_j260 fog60 session A [A1]: 30 frames, 103 s, elapsed after re-init 0.0500
+[2026-11-21T18:17:41+00:00] done D2_Town07_j260 fog75 session A [A1]: 30 frames, 101 s, elapsed after re-init 0.0500
+[2026-11-21T18:19:25+00:00] done D2_Town07_j260 fog90 session A [A1]: 30 frames, 102 s, elapsed after re-init 0.0500
+[2026-11-21T18:22:15+00:00] done D2_Town07_j402 fog0 session A [A1]: 30 frames, 168 s, elapsed after re-init 0.0500
+[2026-11-21T18:24:01+00:00] done D2_Town07_j402 fog60 session A [A1]: 30 frames, 104 s, elapsed after re-init 0.0500
+[2026-11-21T18:24:21+00:00] S-INIT probe 1 A1 Town12: {'town': 'Town12', 'frame': 34251, 'elapsed_seconds': 0.10000000149011612, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town12/Town12'} |d| 0.0000
+[2026-11-21T18:24:41+00:00] S-INIT probe 2 A1 Town12: {'town': 'Town12', 'frame': 34255, 'elapsed_seconds': 0.10000000149011612, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town12/Town12'} |d| 0.0000
+[2026-11-21T18:43:49+00:00] done LM_Town12_j15186 fog0 session A [A1]: 30 frames, 1126 s, elapsed after re-init 0.1000
+[2026-11-21T18:57:18+00:00] done LM_Town12_j15186 fog15 session A [A1]: 30 frames, 783 s, elapsed after re-init 0.1000
+[2026-11-21T19:10:38+00:00] done LM_Town12_j15186 fog30 session A [A1]: 30 frames, 776 s, elapsed after re-init 0.1000
+[2026-11-21T19:21:20+00:00] done LM_Town12_j15186 fog45 session A [A1]: 30 frames, 617 s, elapsed after re-init 0.1000
+[2026-11-21T19:30:10+00:00] done LM_Town12_j15186 fog60 session A [A1]: 30 frames, 506 s, elapsed after re-init 0.1000
+[2026-11-21T19:38:39+00:00] done LM_Town12_j15186 fog75 session A [A1]: 30 frames, 485 s, elapsed after re-init 0.1000
+[2026-11-21T19:47:08+00:00] done LM_Town12_j15186 fog90 session A [A1]: 30 frames, 484 s, elapsed after re-init 0.1000
+[2026-11-21T20:02:05+00:00] done LM_Town12_j15988 fog0 session A [A1]: 30 frames, 872 s, elapsed after re-init 0.1000
+[2026-11-21T20:12:53+00:00] done LM_Town12_j15988 fog60 session A [A1]: 30 frames, 623 s, elapsed after re-init 0.1000
+[2026-11-21T20:26:11+00:00] done LM_Town12_j5463 fog0 session A [A1]: 30 frames, 772 s, elapsed after re-init 0.1000
+[2026-11-21T20:35:07+00:00] done LM_Town12_j5463 fog15 session A [A1]: 30 frames, 512 s, elapsed after re-init 0.1000
+[2026-11-21T20:44:22+00:00] done LM_Town12_j5463 fog30 session A [A1]: 30 frames, 530 s, elapsed after re-init 0.1000
+[2026-11-21T20:52:13+00:00] done LM_Town12_j5463 fog45 session A [A1]: 30 frames, 446 s, elapsed after re-init 0.1000
+[2026-11-21T21:00:08+00:00] done LM_Town12_j5463 fog60 session A [A1]: 30 frames, 451 s, elapsed after re-init 0.1000
+[2026-11-21T21:08:06+00:00] done LM_Town12_j5463 fog75 session A [A1]: 30 frames, 453 s, elapsed after re-init 0.1000
+[2026-11-21T21:15:55+00:00] done LM_Town12_j5463 fog90 session A [A1]: 30 frames, 445 s, elapsed after re-init 0.1000
+[2026-11-21T21:42:43+00:00] done LM_Town12_j7847 fog0 session A [A1]: 30 frames, 1584 s, elapsed after re-init 0.1000
+[2026-11-21T22:02:02+00:00] done LM_Town12_j7847 fog60 session A [A1]: 30 frames, 1134 s, elapsed after re-init 0.1000
+[2026-11-21T22:11:36+00:00] done LM_Town12_j7964 fog0 session A [A1]: 30 frames, 550 s, elapsed after re-init 0.1000
+[2026-11-21T22:18:29+00:00] done LM_Town12_j7964 fog15 session A [A1]: 30 frames, 387 s, elapsed after re-init 0.1000
+[2026-11-21T22:25:08+00:00] done LM_Town12_j7964 fog30 session A [A1]: 30 frames, 374 s, elapsed after re-init 0.1000
+[2026-11-21T22:30:28+00:00] done LM_Town12_j7964 fog45 session A [A1]: 30 frames, 296 s, elapsed after re-init 0.1000
+[2026-11-21T22:35:50+00:00] done LM_Town12_j7964 fog60 session A [A1]: 30 frames, 297 s, elapsed after re-init 0.1000
+[2026-11-21T22:41:05+00:00] done LM_Town12_j7964 fog75 session A [A1]: 30 frames, 290 s, elapsed after re-init 0.1000
+[2026-11-21T22:46:28+00:00] done LM_Town12_j7964 fog90 session A [A1]: 30 frames, 298 s, elapsed after re-init 0.1000
+[2026-11-21T22:57:16+00:00] done LM_Town12_j8125 fog0 session A [A1]: 30 frames, 624 s, elapsed after re-init 0.1000
+[2026-11-21T23:03:31+00:00] done LM_Town12_j8125 fog60 session A [A1]: 30 frames, 351 s, elapsed after re-init 0.1000
+[2026-11-21T23:04:22+00:00] S-INIT probe 1 A1 Town13: {'town': 'Town13', 'frame': 93632, 'elapsed_seconds': 0.10000000149011612, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town13/Town13'} |d| 0.0000
+[2026-11-21T23:05:15+00:00] S-INIT probe 2 A1 Town13: {'town': 'Town13', 'frame': 93636, 'elapsed_seconds': 0.10000000149011612, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town13/Town13'} |d| 0.0000
+[2026-11-21T23:08:46+00:00] done LM_Town13_j11100 fog0 session A [A1]: 30 frames, 155 s, elapsed after re-init 0.1000
+[2026-11-21T23:12:06+00:00] done LM_Town13_j11100 fog15 session A [A1]: 30 frames, 123 s, elapsed after re-init 0.1000
+[2026-11-21T23:15:32+00:00] done LM_Town13_j11100 fog30 session A [A1]: 30 frames, 126 s, elapsed after re-init 0.1000
+[2026-11-21T23:18:36+00:00] done LM_Town13_j11100 fog45 session A [A1]: 30 frames, 105 s, elapsed after re-init 0.1000
+[2026-11-21T23:21:39+00:00] done LM_Town13_j11100 fog60 session A [A1]: 30 frames, 105 s, elapsed after re-init 0.1000
+[2026-11-21T23:24:41+00:00] done LM_Town13_j11100 fog75 session A [A1]: 30 frames, 104 s, elapsed after re-init 0.1000
+[2026-11-21T23:27:46+00:00] done LM_Town13_j11100 fog90 session A [A1]: 30 frames, 108 s, elapsed after re-init 0.1000
+[2026-11-21T23:34:09+00:00] done LM_Town13_j12673 fog0 session A [A1]: 30 frames, 305 s, elapsed after re-init 0.1000
+[2026-11-21T23:38:47+00:00] done LM_Town13_j12673 fog60 session A [A1]: 30 frames, 187 s, elapsed after re-init 0.1000
+[2026-11-21T23:52:38+00:00] done LM_Town13_j14758 fog0 session A [A1]: 30 frames, 743 s, elapsed after re-init 0.1000
+[2026-11-22T00:01:19+00:00] done LM_Town13_j14758 fog15 session A [A1]: 30 frames, 435 s, elapsed after re-init 0.1000
+[2026-11-22T00:09:58+00:00] done LM_Town13_j14758 fog30 session A [A1]: 30 frames, 433 s, elapsed after re-init 0.1000
+[2026-11-22T00:18:24+00:00] done LM_Town13_j14758 fog45 session A [A1]: 30 frames, 415 s, elapsed after re-init 0.1000
+[2026-11-22T00:26:41+00:00] done LM_Town13_j14758 fog60 session A [A1]: 30 frames, 412 s, elapsed after re-init 0.1000
+[2026-11-22T00:34:57+00:00] done LM_Town13_j14758 fog75 session A [A1]: 30 frames, 412 s, elapsed after re-init 0.1000
+[2026-11-22T00:43:15+00:00] done LM_Town13_j14758 fog90 session A [A1]: 30 frames, 412 s, elapsed after re-init 0.1000
+[2026-11-22T00:52:08+00:00] done LM_Town13_j16147 fog0 session A [A1]: 30 frames, 449 s, elapsed after re-init 0.1000
+[2026-11-22T00:57:34+00:00] done LM_Town13_j16147 fog60 session A [A1]: 30 frames, 244 s, elapsed after re-init 0.1000
+[2026-11-22T01:02:30+00:00] done LM_Town13_j19359 fog0 session A [A1]: 30 frames, 212 s, elapsed after re-init 0.1000
+[2026-11-22T01:06:48+00:00] done LM_Town13_j19359 fog15 session A [A1]: 30 frames, 171 s, elapsed after re-init 0.1000
+[2026-11-22T01:11:03+00:00] done LM_Town13_j19359 fog30 session A [A1]: 30 frames, 168 s, elapsed after re-init 0.1000
+[2026-11-22T01:14:47+00:00] done LM_Town13_j19359 fog45 session A [A1]: 30 frames, 135 s, elapsed after re-init 0.1000
+[2026-11-22T01:18:32+00:00] done LM_Town13_j19359 fog60 session A [A1]: 30 frames, 140 s, elapsed after re-init 0.1000
+[2026-11-22T01:22:25+00:00] done LM_Town13_j19359 fog75 session A [A1]: 30 frames, 141 s, elapsed after re-init 0.1000
+[2026-11-22T01:26:09+00:00] done LM_Town13_j19359 fog90 session A [A1]: 30 frames, 137 s, elapsed after re-init 0.1000
+[2026-11-22T01:26:48+00:00] S-INIT probe 1 A1 Town15: {'town': 'Town15', 'frame': 148614, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town15/Town15'} |d| 0.0000
+[2026-11-22T01:26:50+00:00] S-INIT probe 2 A1 Town15: {'town': 'Town15', 'frame': 148617, 'elapsed_seconds': 0.05000000074505806, 'synchronous_mode': True, 'fixed_delta_seconds': 0.05, 'map': 'Carla/Maps/Town15/Town15'} |d| 0.0000
+[2026-11-22T01:28:51+00:00] done LM_Town15_j1052 fog0 session A [A1]: 30 frames, 118 s, elapsed after re-init 0.0500
+[2026-11-22T01:30:10+00:00] done LM_Town15_j1052 fog60 session A [A1]: 30 frames, 76 s, elapsed after re-init 0.0500

@@ -1,0 +1,915 @@
+{
+ "utc": "2026-11-19T16:10:04+00:00",
+ "gates": {
+  "PG1r_freeze": {
+   "original_PG1": true,
+   "original_tree_files": 2692,
+   "original_tree_changed_files": [],
+   "r1_code_changed_since_freeze": [],
+   "frozen_r1_files_changed": [],
+   "r1_frozen_utc": "2026-11-19T15:32:30+00:00",
+   "first_r1_render_utc": "2026-11-19T15:36:08+00:00",
+   "frozen_before_render": true,
+   "PASS": true
+  },
+  "PG2r_render_complete": {
+   "original_PG2": true,
+   "expected_batches": 37,
+   "missing_batches": [],
+   "bad_counts": [],
+   "max_cam_err_m": 4.303702680169071e-05,
+   "d2_stop_gt_frozen": true,
+   "status": "DONE",
+   "PASS": true
+  },
+  "PG3r_lane_render_reproducibility": {
+   "per_unit_pass": {
+    "P_curve_Town04": true,
+    "P_curve_Town07": true,
+    "P_junction_approach_Town03": true,
+    "P_straight_Town06": true,
+    "P_strong_curve_Town05": true
+   },
+   "per_unit_p95": {
+    "P_curve_Town04": {
+     "0": 0.000665,
+     "60": 2.4e-05
+    },
+    "P_curve_Town07": {
+     "0": 0.000395,
+     "60": 5.5e-05
+    },
+    "P_junction_approach_Town03": {
+     "0": 0.000188,
+     "60": 3.6e-05
+    },
+    "P_straight_Town06": {
+     "0": 0.000313,
+     "60": 1.9e-05
+    },
+    "P_strong_curve_Town05": {
+     "0": 0.000215,
+     "60": 2.8e-05
+    }
+   },
+   "failing_units_excluded_by_rule": [],
+   "PASS": true,
+   "note": "no unit excluded a priori (Town07 included)"
+  },
+  "PG4r_lane_gt_consistency": {
+   "a_eligible_9_15_all_units": true,
+   "b_gt_recompute_identical": true,
+   "b_max_abs_diff": 7.958078640513122e-12,
+   "b_eligibility_mismatch": 0,
+   "c_perp_width_ratio_min_max": [
+    0.9611642856408098,
+    1.0001420893953414
+   ],
+   "c_row_chord_ratio_min_max": [
+    0.9981401680477524,
+    1.8361886433474175
+   ],
+   "c_share_perp_within_0.95_1.05": 1.0,
+   "c_share_chord_within_0.95_1.05": 0.9315555555555556,
+   "c_cells_chord_outside_0.5_1.5": 3,
+   "c_worst_perp_cell": {
+    "unit": "P_curve_Town07",
+    "pose": 96.0,
+    "target_m": 35.0,
+    "heading_rel_deg": -33.662715270994454,
+    "perp_width_ratio": 0.9611642856408098,
+    "row_chord_ratio": 1.8361886433474175
+   },
+   "c_gt_centre_backprojected_max_abs_lateral_m": 4.678241472460887e-05,
+   "eligible_cells": 1125,
+   "PASS": true
+  },
+  "PG5r_lane_label_stability": {
+   "per_unit_pass_frozen_label": {
+    "P_curve_Town04": true,
+    "P_curve_Town07": true,
+    "P_junction_approach_Town03": true,
+    "P_straight_Town06": true,
+    "P_strong_curve_Town05": true
+   },
+   "per_unit_pass_perp_label": {
+    "P_curve_Town04": true,
+    "P_curve_Town07": true,
+    "P_junction_approach_Town03": true,
+    "P_straight_Town06": true,
+    "P_strong_curve_Town05": true
+   },
+   "total_flips_frozen": 2,
+   "total_flips_perp": 2,
+   "PASS": true,
+   "note": "every unit incl. Town07; table analysis/label_stability_r1.csv"
+  },
+  "PG6r_lane_model_sanity": {
+   "unit": "P_straight_Town06 (D1 offset poses)",
+   "row_y": 502,
+   "models": {
+    "clrnet": {
+     "n": 50,
+     "availability": 1.0,
+     "cond_mae_px": 0.28395311247189964,
+     "trivial_mae_px": 33.66751477180606,
+     "bias_px": 0.273190367021416,
+     "corr_left": 0.9999674669605442,
+     "corr_right": 0.9999739658799298,
+     "straddle": 1.0,
+     "width_mae_px": 0.44231016202225193,
+     "width_cv": 0.002105175194098581,
+     "gt_width_px": 254.9875083105617,
+     "gt_x_std_px": 41.11474012593047,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    },
+    "laneatt": {
+     "n": 50,
+     "availability": 1.0,
+     "cond_mae_px": 1.6685099377313533,
+     "trivial_mae_px": 33.66751477180606,
+     "bias_px": -1.301287949303021,
+     "corr_left": 0.9946674503105348,
+     "corr_right": 0.999533709527807,
+     "straddle": 1.0,
+     "width_mae_px": 2.8840336907818234,
+     "width_cv": 0.018209593355721483,
+     "gt_width_px": 254.9875083105617,
+     "gt_x_std_px": 41.11474012593047,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    },
+    "ufld": {
+     "n": 50,
+     "availability": 1.0,
+     "cond_mae_px": 0.871695538193278,
+     "trivial_mae_px": 33.66751477180606,
+     "bias_px": -0.1335818172993072,
+     "corr_left": 0.9995045205576462,
+     "corr_right": 0.9993024058500226,
+     "straddle": 1.0,
+     "width_mae_px": 1.8863600657628978,
+     "width_cv": 0.007826708626236573,
+     "gt_width_px": 254.9875083105617,
+     "gt_x_std_px": 41.11474012593047,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    }
+   },
+   "informational_curve_Town04_offset": {
+    "clrnet": {
+     "n": 50,
+     "availability": 1.0,
+     "cond_mae_px": 0.4386590616786634,
+     "trivial_mae_px": 33.81357001625257,
+     "bias_px": 0.14021403865281626,
+     "corr_left": 0.9997104614655156,
+     "corr_right": 0.9999088359220558,
+     "straddle": 1.0,
+     "width_mae_px": 1.7426941092169363,
+     "width_cv": 0.005709148694414833,
+     "gt_width_px": 255.1413537479035,
+     "gt_x_std_px": 41.15724333069136,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    },
+    "laneatt": {
+     "n": 50,
+     "availability": 0.98,
+     "cond_mae_px": 3.236770958319161,
+     "trivial_mae_px": 33.5392228891074,
+     "bias_px": -2.7302210311145267,
+     "corr_left": 0.9949501294979987,
+     "corr_right": 0.9981990851828829,
+     "straddle": 1.0,
+     "width_mae_px": 3.5302722537093296,
+     "width_cv": 0.01721471311039211,
+     "gt_width_px": 255.14461144253607,
+     "gt_x_std_px": 40.75696722300145,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    },
+    "ufld": {
+     "n": 50,
+     "availability": 1.0,
+     "cond_mae_px": 1.0767037096569014,
+     "trivial_mae_px": 33.81357001625257,
+     "bias_px": -0.6663551598449863,
+     "corr_left": 0.9991878515088124,
+     "corr_right": 0.9994031792023361,
+     "straddle": 1.0,
+     "width_mae_px": 1.7965399827564612,
+     "width_cv": 0.008545264871314111,
+     "gt_width_px": 255.1413537479035,
+     "gt_x_std_px": 41.15724333069136,
+     "criteria": {
+      "availability": true,
+      "beats_trivial": true,
+      "bias": true,
+      "corr_left": true,
+      "corr_right": true,
+      "straddle": true,
+      "width_mae": true,
+      "width_cv": true
+     },
+     "pass": true
+    }
+   },
+   "offsets": {
+    "lat_m_min_max": [
+     -0.7881077355708235,
+     0.7790730166931255
+    ],
+    "dyaw_min_max": [
+     -2.96803646245784,
+     2.9845501329761213
+    ]
+   },
+   "PASS": true,
+   "status": "DONE"
+  },
+  "PG7r_positivity": {
+   "gt_b3": {
+    "P_curve_Town04": {
+     "gt_b3_correct_fixed_rows": 0.0,
+     "n_fixed": 50,
+     "gt_b3_correct_per_pose_rows_perp": 0.0,
+     "n_per_pose": 50,
+     "gt_b3_err_perp_m_p10_p50_p90": [
+      0.32268185640749225,
+      0.32290459476492517,
+      0.3229334761061496
+     ]
+    },
+    "P_strong_curve_Town05": {
+     "gt_b3_correct_fixed_rows": 0.0,
+     "n_fixed": 35,
+     "gt_b3_correct_per_pose_rows_perp": 0.0,
+     "n_per_pose": 50,
+     "gt_b3_err_perp_m_p10_p50_p90": [
+      0.5788855904436976,
+      0.5950166138643231,
+      1.5877032850945179
+     ]
+    },
+    "P_curve_Town07": {
+     "gt_b3_correct_fixed_rows": 1.0,
+     "n_fixed": 8,
+     "gt_b3_correct_per_pose_rows_perp": 0.6,
+     "n_per_pose": 50,
+     "gt_b3_err_perp_m_p10_p50_p90": [
+      0.16440424848573046,
+      0.2784980968369536,
+      1.2698505887721718
+     ]
+    }
+   },
+   "model_b3_original": {
+    "P_curve_Town04|ufld": {
+     "eligible_25m": 50,
+     "B3_correct": 0.94,
+     "model_correct": 1.0
+    },
+    "P_curve_Town04|clrnet": {
+     "eligible_25m": 50,
+     "B3_correct": 1.0,
+     "model_correct": 1.0
+    },
+    "P_curve_Town04|laneatt": {
+     "eligible_25m": 50,
+     "B3_correct": 0.21999999999999997,
+     "model_correct": 0.020000000000000018
+    },
+    "P_strong_curve_Town05|ufld": {
+     "eligible_25m": 35,
+     "B3_correct": 0.0,
+     "model_correct": 0.02857142857142858
+    },
+    "P_strong_curve_Town05|clrnet": {
+     "eligible_25m": 35,
+     "B3_correct": 0.0,
+     "model_correct": 0.05714285714285716
+    },
+    "P_strong_curve_Town05|laneatt": {
+     "eligible_25m": 25,
+     "B3_correct": 0.0,
+     "model_correct": 0.0
+    },
+    "P_curve_Town07|ufld": {
+     "eligible_25m": 8,
+     "B3_correct": 0.125,
+     "model_correct": 0.0
+    },
+    "P_curve_Town07|clrnet": {
+     "eligible_25m": 8,
+     "B3_correct": 0.75,
+     "model_correct": 0.875
+    },
+    "P_curve_Town07|laneatt": {
+     "eligible_25m": 8,
+     "B3_correct": 0.0,
+     "model_correct": 0.0
+    }
+   },
+   "median_gt_b3_correct": 0.0,
+   "PASS": true,
+   "note": "informational"
+  },
+  "STOP_SG_pilot_and_D2": {
+   "encounters": [
+    {
+     "encounter": "S_Town05_j2062",
+     "source": "pilot (excluded from evaluation draw)",
+     "eligible_poses": 110,
+     "SG1g_p95": {
+      "0": 0.000189,
+      "60": 0.000193
+     },
+     "SG1r_p95": {
+      "0": 0.000328,
+      "60": 0.000286
+     },
+     "SG1g": true,
+     "SG1r": true,
+     "SG2": true,
+     "SG2_failing": [],
+     "SG3": true,
+     "coverage_median": 0.665513264129181,
+     "coverage_gt0": 1.0,
+     "ego_box_to_actor_m": 2.1608328819274902,
+     "class": "PRIMARY"
+    },
+    {
+     "encounter": "S_Town07_j169",
+     "source": "pilot (excluded from evaluation draw)",
+     "eligible_poses": 105,
+     "SG1g_p95": {
+      "0": 0.005226,
+      "60": 0.01567
+     },
+     "SG1r_p95": {
+      "0": 0.003844,
+      "60": 0.01935
+     },
+     "SG1g": false,
+     "SG1r": false,
+     "SG2": false,
+     "SG2_failing": [
+      {
+       "detector": "rfdetr",
+       "fog": 0,
+       "op": "original",
+       "label": "spur",
+       "poses": 105,
+       "flips": 4,
+       "ok": false
+      },
+      {
+       "detector": "rfdetr",
+       "fog": 60,
+       "op": "original",
+       "label": "miss",
+       "poses": 105,
+       "flips": 2,
+       "ok": false
+      },
+      {
+       "detector": "rfdetr",
+       "fog": 60,
+       "op": "original",
+       "label": "spur",
+       "poses": 105,
+       "flips": 5,
+       "ok": false
+      },
+      {
+       "detector": "yolo",
+       "fog": 0,
+       "op": "original",
+       "label": "spur",
+       "poses": 105,
+       "flips": 2,
+       "ok": false
+      },
+      {
+       "detector": "yolo",
+       "fog": 60,
+       "op": "original",
+       "label": "miss",
+       "poses": 105,
+       "flips": 2,
+       "ok": false
+      }
+     ],
+     "SG3": true,
+     "coverage_median": 0.6433823529411765,
+     "coverage_gt0": 1.0,
+     "ego_box_to_actor_m": 2.1608333587646484,
+     "class": "EXCLUDED"
+    },
+    {
+     "encounter": "D2_Town05_j359",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town05",
+     "online_poses": 124,
+     "eligible_poses": 65,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 51.0,
+     "ego_box_to_actor_m": 2.1608331203460693,
+     "stop_actor_match_m": 4.5687442746100855,
+     "SG1g_p95": {
+      "0": 0.001062,
+      "60": 0.000547
+     },
+     "SG1r_p95": {
+      "0": 0.000483,
+      "60": 0.000237
+     },
+     "SG1g": false,
+     "SG1r": true,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6858618233618234,
+     "coverage_gt0": 1.0,
+     "class": "PROVISIONAL_ROI_ONLY"
+    },
+    {
+     "encounter": "D2_Town05_j1930",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town05",
+     "online_poses": 112,
+     "eligible_poses": 102,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 70.5,
+     "ego_box_to_actor_m": 7.798210144042969,
+     "stop_actor_match_m": 2.8784528540136285,
+     "SG1g_p95": {
+      "0": 0.002755,
+      "60": 0.000572
+     },
+     "SG1r_p95": {
+      "0": 0.000494,
+      "60": 0.000229
+     },
+     "SG1g": false,
+     "SG1r": true,
+     "SG2": "deferred (blind, full run)",
+     "SG3": false,
+     "coverage_median": 0.6451439111695523,
+     "coverage_gt0": 1.0,
+     "class": "EXCLUDED"
+    },
+    {
+     "encounter": "D2_Town07_j146",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town07",
+     "online_poses": 105,
+     "eligible_poses": 105,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 65.5,
+     "ego_box_to_actor_m": 2.1608331203460693,
+     "stop_actor_match_m": 3.3401199117856217,
+     "SG1g_p95": {
+      "0": 0.005177,
+      "60": 0.010117
+     },
+     "SG1r_p95": {
+      "0": 0.008764,
+      "60": 0.018394
+     },
+     "SG1g": false,
+     "SG1r": false,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6671188893411115,
+     "coverage_gt0": 1.0,
+     "class": "EXCLUDED"
+    },
+    {
+     "encounter": "D2_Town07_j260",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town07",
+     "online_poses": 107,
+     "eligible_poses": 107,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 70.5,
+     "ego_box_to_actor_m": 2.1608333587646484,
+     "stop_actor_match_m": 4.567664824418175,
+     "SG1g_p95": {
+      "0": 0.00199,
+      "60": 9.8e-05
+     },
+     "SG1r_p95": {
+      "0": 0.000511,
+      "60": 0.000216
+     },
+     "SG1g": false,
+     "SG1r": true,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6753472222222223,
+     "coverage_gt0": 1.0,
+     "class": "PROVISIONAL_ROI_ONLY"
+    },
+    {
+     "encounter": "D2_Town07_j402",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town07",
+     "online_poses": 108,
+     "eligible_poses": 107,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 70.5,
+     "ego_box_to_actor_m": 2.1608333587646484,
+     "stop_actor_match_m": 5.969403998702434,
+     "SG1g_p95": {
+      "0": 0.002391,
+      "60": 0.000139
+     },
+     "SG1r_p95": {
+      "0": 8.1e-05,
+      "60": 0.000258
+     },
+     "SG1g": false,
+     "SG1r": true,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6905636873248209,
+     "coverage_gt0": 1.0,
+     "class": "PROVISIONAL_ROI_ONLY"
+    },
+    {
+     "encounter": "D2_Town07_j430",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town07",
+     "online_poses": 104,
+     "eligible_poses": 104,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 70.5,
+     "ego_box_to_actor_m": 2.1608331203460693,
+     "stop_actor_match_m": 2.858702465715701,
+     "SG1g_p95": {
+      "0": 0.012402,
+      "60": 0.021124
+     },
+     "SG1r_p95": {
+      "0": 0.012196,
+      "60": 0.021293
+     },
+     "SG1g": false,
+     "SG1r": false,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6312037037037037,
+     "coverage_gt0": 1.0,
+     "class": "EXCLUDED"
+    },
+    {
+     "encounter": "D2_Town07_j907",
+     "source": "D2 screen (evaluation encounter; pixel-only)",
+     "town": "Town07",
+     "online_poses": 123,
+     "eligible_poses": 60,
+     "selected_poses": 20,
+     "approach_junction_free_m_online": 56.5,
+     "ego_box_to_actor_m": 2.1608331203460693,
+     "stop_actor_match_m": 2.7893533631000356,
+     "SG1g_p95": {
+      "0": 0.006284,
+      "60": 0.011638
+     },
+     "SG1r_p95": {
+      "0": 0.003664,
+      "60": 0.005922
+     },
+     "SG1g": false,
+     "SG1r": false,
+     "SG2": "deferred (blind, full run)",
+     "SG3": true,
+     "coverage_median": 0.6875540676147963,
+     "coverage_gt0": 1.0,
+     "class": "EXCLUDED"
+    }
+   ],
+   "status": "DONE",
+   "PASS": null
+  },
+  "PG8r_stop_gt_quality": {
+   "original_PG8": true,
+   "per_encounter_SG3": {
+    "S_Town05_j2062": true,
+    "S_Town07_j169": true
+   },
+   "PASS": true
+  },
+  "PG9r_inference": {
+   "original_PG9": true,
+   "d1": {
+    "ufld": {
+     "pass1": true,
+     "pass2": true,
+     "identical": true
+    },
+    "clrnet": {
+     "pass1": true,
+     "pass2": true,
+     "identical": true
+    },
+    "laneatt": {
+     "pass1": true,
+     "pass2": true,
+     "identical": true
+    }
+   },
+   "status": "DONE",
+   "PASS": true
+  },
+  "FLOOR_CEILING_calibration": {
+   "H_max_deg": 10,
+   "trace_25m": [
+    {
+     "bin": 0,
+     "n": 129,
+     "models_ge_50pct": 3
+    },
+    {
+     "bin": 10,
+     "n": 29,
+     "models_ge_50pct": 0
+    }
+   ],
+   "per_unit_model_25m": [
+    {
+     "unit": "P_curve_Town04",
+     "model": "clrnet",
+     "n": 50,
+     "correct": 1.0,
+     "med_abs_head": 5.991
+    },
+    {
+     "unit": "P_curve_Town04",
+     "model": "laneatt",
+     "n": 50,
+     "correct": 0.02,
+     "med_abs_head": 5.991
+    },
+    {
+     "unit": "P_curve_Town04",
+     "model": "ufld",
+     "n": 50,
+     "correct": 1.0,
+     "med_abs_head": 5.991
+    },
+    {
+     "unit": "P_curve_Town07",
+     "model": "clrnet",
+     "n": 8,
+     "correct": 0.875,
+     "med_abs_head": 4.455
+    },
+    {
+     "unit": "P_curve_Town07",
+     "model": "laneatt",
+     "n": 8,
+     "correct": 0.0,
+     "med_abs_head": 4.455
+    },
+    {
+     "unit": "P_curve_Town07",
+     "model": "ufld",
+     "n": 8,
+     "correct": 0.0,
+     "med_abs_head": 4.455
+    },
+    {
+     "unit": "P_junction_approach_Town03",
+     "model": "clrnet",
+     "n": 21,
+     "correct": 1.0,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_junction_approach_Town03",
+     "model": "laneatt",
+     "n": 21,
+     "correct": 1.0,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_junction_approach_Town03",
+     "model": "ufld",
+     "n": 21,
+     "correct": 0.81,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_straight_Town06",
+     "model": "clrnet",
+     "n": 50,
+     "correct": 1.0,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_straight_Town06",
+     "model": "laneatt",
+     "n": 50,
+     "correct": 1.0,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_straight_Town06",
+     "model": "ufld",
+     "n": 50,
+     "correct": 1.0,
+     "med_abs_head": 0.0
+    },
+    {
+     "unit": "P_strong_curve_Town05",
+     "model": "clrnet",
+     "n": 35,
+     "correct": 0.057,
+     "med_abs_head": 10.825
+    },
+    {
+     "unit": "P_strong_curve_Town05",
+     "model": "laneatt",
+     "n": 35,
+     "correct": 0.0,
+     "med_abs_head": 10.825
+    },
+    {
+     "unit": "P_strong_curve_Town05",
+     "model": "ufld",
+     "n": 35,
+     "correct": 0.114,
+     "med_abs_head": 10.825
+    }
+   ],
+   "table": "analysis/clear_correctness_by_heading.csv",
+   "PASS": null,
+   "caveat": "calibrated on 5 pilot units (excluded from evaluation); coarse"
+  },
+  "ROUTE_POLICY": {
+   "H_max_deg": 10,
+   "by_tier": [
+    {
+     "tier": "curve",
+     "candidates": 26,
+     "R1": 26,
+     "R1_R2": 15,
+     "all_rules": 6,
+     "towns": 2,
+     "max_drawable_<=3_per_town": 5,
+     "design_need_eval": 8.0
+    },
+    {
+     "tier": "junction_approach",
+     "candidates": 60,
+     "R1": 59,
+     "R1_R2": 59,
+     "all_rules": 59,
+     "towns": 6,
+     "max_drawable_<=3_per_town": 17,
+     "design_need_eval": 6.0
+    },
+    {
+     "tier": "mild_curve",
+     "candidates": 27,
+     "R1": 27,
+     "R1_R2": 27,
+     "all_rules": 27,
+     "towns": 6,
+     "max_drawable_<=3_per_town": 14,
+     "design_need_eval": NaN
+    },
+    {
+     "tier": "straight",
+     "candidates": 27,
+     "R1": 27,
+     "R1_R2": 27,
+     "all_rules": 27,
+     "towns": 6,
+     "max_drawable_<=3_per_town": 14,
+     "design_need_eval": 4.0
+    },
+    {
+     "tier": "strong_curve",
+     "candidates": 23,
+     "R1": 23,
+     "R1_R2": 21,
+     "all_rules": 1,
+     "towns": 1,
+     "max_drawable_<=3_per_town": 1,
+     "design_need_eval": 6.0
+    }
+   ],
+   "far_30_35_median_elig_of_drawable": {
+    "curve": {
+     "elig_30": 1.0,
+     "elig_35": 1.0
+    },
+    "junction_approach": {
+     "elig_30": 0.7,
+     "elig_35": 0.62
+    },
+    "mild_curve": {
+     "elig_30": 1.0,
+     "elig_35": 1.0
+    },
+    "straight": {
+     "elig_30": 1.0,
+     "elig_35": 1.0
+    },
+    "strong_curve": {
+     "elig_30": 1.0,
+     "elig_35": 0.98
+    }
+   },
+   "offline_route_errors": [
+    {
+     "route": "I018_Town03_junction_approach",
+     "error": "RuntimeError: start waypoint for road 30 lane -2 at (-10.1,43.6) not found"
+    },
+    {
+     "route": "I048_Town04_curve",
+     "error": "RuntimeError: start waypoint for road 41 lane -4 at (-507.5,63.0) not found"
+    },
+    {
+     "route": "I052_Town04_strong_curve",
+     "error": "RuntimeError: start waypoint for road 5 lane -1 at (310.5,-110.7) not found"
+    },
+    {
+     "route": "I061_Town04_junction_approach",
+     "error": "RuntimeError: start waypoint for road 18 lane -1 at (198.4,-162.2) not found"
+    },
+    {
+     "route": "I092_Town05_curve",
+     "error": "RuntimeError: start waypoint for road 38 lane -3 at (44.1,208.8) not found"
+    },
+    {
+     "route": "I097_Town05_strong_curve",
+     "error": "RuntimeError: start waypoint for road 24 lane -2 at (-204.1,84.3) not found"
+    },
+    {
+     "route": "I114_Town06_straight",
+     "error": "RuntimeError: start waypoint for road 30 lane -5 at (551.1,45.2) not found"
+    },
+    {
+     "route": "I116_Town06_straight",
+     "error": "RuntimeError: start waypoint for road 38 lane -7 at (497.2,152.0) not found"
+    },
+    {
+     "route": "I148_Town06_junction_approach",
+     "error": "RuntimeError: start waypoint for road 32 lane -3 at (124.0,223.4) not found"
+    }
+   ],
+   "note": "GT geometry only; G1 stability screen still applies before the draw; calibration routes also come from this pool",
+   "PASS": null
+  }
+ }
+}

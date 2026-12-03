@@ -1,0 +1,40 @@
+[2026-11-22 21:10:18] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-22 21:10:18] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-22 21:10:19] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+[2026-11-22T21:10:27+00:00] rfdetr pass 1: ALT_Town05_j1930_s533 done (270 frames)
+[2026-11-22T21:10:34+00:00] rfdetr pass 1: D2_Town05_j359 done (540 frames)
+[2026-11-22T21:10:41+00:00] rfdetr pass 1: D2_Town07_j260 done (810 frames)
+[2026-11-22T21:10:48+00:00] rfdetr pass 1: D2_Town07_j402 done (1080 frames)
+[2026-11-22T21:10:55+00:00] rfdetr pass 1: LM_Town12_j15186 done (1350 frames)
+[2026-11-22T21:11:02+00:00] rfdetr pass 1: LM_Town12_j15988 done (1620 frames)
+[2026-11-22T21:11:09+00:00] rfdetr pass 1: LM_Town12_j5463 done (1890 frames)
+[2026-11-22T21:11:16+00:00] rfdetr pass 1: LM_Town12_j7847 done (2160 frames)
+[2026-11-22T21:11:24+00:00] rfdetr pass 1: LM_Town12_j7964 done (2430 frames)
+[2026-11-22T21:11:31+00:00] rfdetr pass 1: LM_Town12_j8125 done (2700 frames)
+[2026-11-22T21:11:38+00:00] rfdetr pass 1: LM_Town13_j11100 done (2970 frames)
+[2026-11-22T21:11:45+00:00] rfdetr pass 1: LM_Town13_j12673 done (3240 frames)
+[2026-11-22T21:11:51+00:00] rfdetr pass 1: LM_Town13_j14758 done (3510 frames)
+[2026-11-22T21:11:58+00:00] rfdetr pass 1: LM_Town13_j16147 done (3780 frames)
+[2026-11-22T21:12:04+00:00] rfdetr pass 1: LM_Town13_j19359 done (4050 frames)
+[2026-11-22T21:12:12+00:00] rfdetr pass 1: LM_Town15_j1052 done (4320 frames)
+[2026-11-22T21:12:12+00:00] rfdetr pass 1: 4320 frames, 0.026 s/frame
+[2026-11-22 21:15:09] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-22 21:15:09] [INFO] rf-detr - File /home/user1/.roboflow/models/rf-detr-large-2026.pth already exists with correct MD5 hash.
+[2026-11-22 21:15:09] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+[2026-11-22T21:15:16+00:00] rfdetr pass 2: ALT_Town05_j1930_s533 done (270 frames)
+[2026-11-22T21:15:23+00:00] rfdetr pass 2: D2_Town05_j359 done (540 frames)
+[2026-11-22T21:15:30+00:00] rfdetr pass 2: D2_Town07_j260 done (810 frames)
+[2026-11-22T21:15:37+00:00] rfdetr pass 2: D2_Town07_j402 done (1080 frames)
+[2026-11-22T21:15:44+00:00] rfdetr pass 2: LM_Town12_j15186 done (1350 frames)
+[2026-11-22T21:15:50+00:00] rfdetr pass 2: LM_Town12_j15988 done (1620 frames)
+[2026-11-22T21:15:57+00:00] rfdetr pass 2: LM_Town12_j5463 done (1890 frames)
+[2026-11-22T21:16:04+00:00] rfdetr pass 2: LM_Town12_j7847 done (2160 frames)
+[2026-11-22T21:16:12+00:00] rfdetr pass 2: LM_Town12_j7964 done (2430 frames)
+[2026-11-22T21:16:19+00:00] rfdetr pass 2: LM_Town12_j8125 done (2700 frames)
+[2026-11-22T21:16:26+00:00] rfdetr pass 2: LM_Town13_j11100 done (2970 frames)
+[2026-11-22T21:16:33+00:00] rfdetr pass 2: LM_Town13_j12673 done (3240 frames)
+[2026-11-22T21:16:39+00:00] rfdetr pass 2: LM_Town13_j14758 done (3510 frames)
+[2026-11-22T21:16:45+00:00] rfdetr pass 2: LM_Town13_j16147 done (3780 frames)
+[2026-11-22T21:16:52+00:00] rfdetr pass 2: LM_Town13_j19359 done (4050 frames)
+[2026-11-22T21:17:00+00:00] rfdetr pass 2: LM_Town15_j1052 done (4320 frames)
+[2026-11-22T21:17:00+00:00] rfdetr pass 2: 4320 frames, 0.026 s/frame

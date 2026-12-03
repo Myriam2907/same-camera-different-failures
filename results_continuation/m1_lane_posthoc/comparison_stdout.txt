@@ -1,0 +1,528 @@
+
+### Lane summary, evaluation routes, session 1
+        variant slice     n  availability  prevalence  err_median_m  err_p90_m  H1_missing_share
+town07_included   all 33411         0.880       0.120         0.013      0.072             0.997
+town07_included  fog0  4773         0.999       0.001         0.010      0.067             1.000
+town07_included fog15  4773         0.914       0.086         0.014      0.070             1.000
+town07_included fog30  4773         0.784       0.219         0.016      0.076             0.987
+town07_included fog45  4773         0.878       0.122         0.012      0.058             1.000
+town07_included fog60  4773         0.870       0.130         0.013      0.067             1.000
+town07_included fog75  4773         0.871       0.129         0.014      0.077             1.000
+town07_included fog90  4773         0.847       0.153         0.014      0.081             1.000
+town07_included    9m  8400         0.989       0.011         0.007      0.014             0.979
+town07_included   15m  8400         0.940       0.060         0.010      0.025             0.994
+town07_included   21m  8330         0.821       0.179         0.029      0.072             0.997
+town07_included   25m  8281         0.769       0.231         0.040      0.098             0.997
+town07_excluded   all 30611         0.880       0.120         0.013      0.070             1.000
+town07_excluded  fog0  4373         0.999       0.001         0.010      0.063             1.000
+town07_excluded fog15  4373         0.906       0.094         0.013      0.066             1.000
+town07_excluded fog30  4373         0.765       0.235         0.014      0.065             1.000
+town07_excluded fog45  4373         0.879       0.121         0.012      0.059             1.000
+town07_excluded fog60  4373         0.871       0.129         0.013      0.068             1.000
+town07_excluded fog75  4373         0.876       0.124         0.014      0.078             1.000
+town07_excluded fog90  4373         0.860       0.140         0.014      0.081             1.000
+town07_excluded    9m  7700         0.989       0.011         0.007      0.013             1.000
+town07_excluded   15m  7700         0.940       0.060         0.009      0.024             1.000
+town07_excluded   21m  7630         0.817       0.183         0.029      0.071             1.000
+town07_excluded   25m  7581         0.770       0.230         0.038      0.096             1.000
+
+### Per-route failure prevalence (eval, pooled) and by fog
+  town      route    n  n_fail  availability  prevalence  prev_fog0  prev_fog15  prev_fog30  prev_fog45  prev_fog60  prev_fog75  prev_fog90
+Town03 E01_Town03 2800     368         0.869       0.131      0.002       0.000       0.110       0.175       0.180       0.202       0.250
+Town03 E02_Town03 2611      37         0.986       0.014      0.000       0.000       0.043       0.054       0.000       0.000       0.003
+Town04 E03_Town04 2800    1187         0.576       0.424      0.000       0.342       0.662       0.368       0.462       0.535       0.598
+Town04 E04_Town04 2800     967         0.655       0.345      0.005       0.002       0.028       0.685       0.680       0.518       0.500
+Town04 E05_Town04 2800     616         0.780       0.220      0.005       0.660       0.832       0.000       0.000       0.000       0.042
+Town05 E06_Town05 2800      11         0.996       0.004      0.000       0.000       0.000       0.000       0.000       0.000       0.028
+Town05 E07_Town05 2800       9         0.997       0.003      0.000       0.000       0.000       0.000       0.000       0.000       0.022
+Town06 E08_Town06 2800     156         0.944       0.056      0.000       0.000       0.090       0.028       0.082       0.098       0.092
+Town06 E09_Town06 2800      90         0.968       0.032      0.000       0.000       0.225       0.000       0.000       0.000       0.000
+Town06 E10_Town06 2800     245         0.912       0.088      0.000       0.018       0.572       0.020       0.002       0.000       0.000
+Town06 E11_Town06 2800       2         0.999       0.001      0.000       0.000       0.005       0.000       0.000       0.000       0.000
+Town07 E12_Town07 2800     319         0.891       0.114      0.000       0.000       0.048       0.135       0.142       0.185       0.288
+
+### Failure prevalence fog x distance (eval) [route-bootstrap 95% CI]
+ target_m                   0                  15                  30                  45                  60                  75                  90         variant
+        9 0.000 [0.000,0.000] 0.016 [0.000,0.048] 0.043 [0.000,0.126] 0.009 [0.000,0.022] 0.011 [0.000,0.028] 0.000 [0.000,0.000] 0.000 [0.000,0.000] town07_included
+       15 0.000 [0.000,0.000] 0.052 [0.000,0.132] 0.159 [0.023,0.336] 0.066 [0.000,0.186] 0.066 [0.000,0.170] 0.030 [0.000,0.067] 0.048 [0.000,0.130] town07_included
+       21 0.002 [0.000,0.004] 0.128 [0.000,0.332] 0.314 [0.115,0.556] 0.165 [0.030,0.355] 0.189 [0.032,0.386] 0.212 [0.039,0.437] 0.245 [0.067,0.455] town07_included
+       25 0.003 [0.000,0.005] 0.148 [0.002,0.343] 0.362 [0.150,0.605] 0.252 [0.069,0.465] 0.256 [0.066,0.478] 0.276 [0.085,0.500] 0.321 [0.134,0.545] town07_included
+        9 0.000 [0.000,0.000] 0.017 [0.000,0.052] 0.045 [0.000,0.135] 0.005 [0.000,0.016] 0.009 [0.000,0.027] 0.000 [0.000,0.000] 0.000 [0.000,0.000] town07_excluded
+       15 0.000 [0.000,0.000] 0.057 [0.000,0.143] 0.171 [0.026,0.364] 0.065 [0.000,0.191] 0.064 [0.000,0.184] 0.025 [0.000,0.061] 0.039 [0.000,0.116] town07_excluded
+       21 0.002 [0.000,0.005] 0.139 [0.000,0.358] 0.339 [0.112,0.602] 0.167 [0.019,0.374] 0.192 [0.017,0.412] 0.213 [0.022,0.448] 0.228 [0.036,0.470] town07_excluded
+       25 0.003 [0.000,0.006] 0.162 [0.003,0.399] 0.387 [0.165,0.632] 0.250 [0.038,0.485] 0.253 [0.046,0.498] 0.260 [0.051,0.505] 0.298 [0.090,0.527] town07_excluded
+
+### Reliable range (m) per evaluation route x fog
+     route  0 15 30 45 60 75 90         variant
+E01_Town03 25 25 15 15 15 15 15 town07_included
+E02_Town03 25 25 21 15 25 25 25 town07_included
+E03_Town04 25  9  9 15 15  9  9 town07_included
+E04_Town04 25 25 25  9  9 15 15 town07_included
+E05_Town04 25 <9 <9 25 25 25 21 town07_included
+E06_Town05 25 25 25 25 25 25 21 town07_included
+E07_Town05 25 25 25 25 25 25 25 town07_included
+E08_Town06 25 25 15 25 21 15 15 town07_included
+E09_Town06 25 25  9 25 25 25 25 town07_included
+E10_Town06 25 25  9 25 25 25 25 town07_included
+E11_Town06 25 25 25 25 25 25 25 town07_included
+E12_Town07 25 25 25 15 15 15  9 town07_included
+E01_Town03 25 25 15 15 15 15 15 town07_excluded
+E02_Town03 25 25 21 15 25 25 25 town07_excluded
+E03_Town04 25  9  9 15 15  9  9 town07_excluded
+E04_Town04 25 25 25  9  9 15 15 town07_excluded
+E05_Town04 25 <9 <9 25 25 25 21 town07_excluded
+E06_Town05 25 25 25 25 25 25 21 town07_excluded
+E07_Town05 25 25 25 25 25 25 25 town07_excluded
+E08_Town06 25 25 15 25 21 15 15 town07_excluded
+E09_Town06 25 25  9 25 25 25 25 town07_excluded
+E10_Town06 25 25  9 25 25 25 25 town07_excluded
+E11_Town06 25 25 25 25 25 25 25 town07_excluded
+
+### Support status per stratum
+       stratum     key  n_fail_town07_excluded  n_fail_town07_included  supported_town07_excluded  supported_town07_included
+      distance  all|15                     462                     506                       True                       True
+      distance  all|21                    1394                    1492                       True                       True
+      distance  all|25                    1747                    1914                       True                       True
+      distance   all|9                      85                      95                      False                       True
+           fog   0|all                       5                       5                      False                      False
+           fog  15|all                     409                     409                       True                       True
+           fog  30|all                    1026                    1045                       True                       True
+           fog  45|all                     530                     584                       True                       True
+           fog  60|all                     563                     620                       True                       True
+           fog  75|all                     541                     615                       True                       True
+           fog  90|all                     614                     729                       True                       True
+fog_x_distance    0|15                       0                       0                      False                      False
+fog_x_distance    0|21                       2                       2                      False                      False
+fog_x_distance    0|25                       3                       3                      False                      False
+fog_x_distance     0|9                       0                       0                      False                      False
+fog_x_distance   15|15                      63                      63                      False                      False
+fog_x_distance   15|21                     152                     152                       True                       True
+fog_x_distance   15|25                     175                     175                       True                       True
+fog_x_distance    15|9                      19                      19                      False                      False
+fog_x_distance   30|15                     188                     191                       True                       True
+fog_x_distance   30|21                     369                     374                       True                       True
+fog_x_distance   30|25                     419                     428                       True                       True
+fog_x_distance    30|9                      50                      52                      False                       True
+fog_x_distance   45|15                      71                      79                      False                       True
+fog_x_distance   45|21                     182                     196                       True                       True
+fog_x_distance   45|25                     271                     298                       True                       True
+fog_x_distance    45|9                       6                      11                      False                      False
+fog_x_distance   60|15                      70                      79                      False                       True
+fog_x_distance   60|21                     209                     225                       True                       True
+fog_x_distance   60|25                     274                     303                       True                       True
+fog_x_distance    60|9                      10                      13                      False                      False
+fog_x_distance   75|15                      27                      36                      False                       True
+fog_x_distance   75|21                     232                     252                       True                       True
+fog_x_distance   75|25                     282                     327                       True                       True
+fog_x_distance    75|9                       0                       0                      False                      False
+fog_x_distance   90|15                      43                      58                      False                       True
+fog_x_distance   90|21                     248                     291                       True                       True
+fog_x_distance   90|25                     323                     380                       True                       True
+fog_x_distance    90|9                       0                       0                      False                      False
+        pooled all|all                    3688                    4007                       True                       True
+
+### Monitor metrics stratum all|all
+        variant                monitor             family  supported  n_fail  prevalence  auroc  auroc_ci_lo  auroc_ci_hi  auprc  auprc_ci_lo  auprc_ci_hi
+town07_included           img_contrast         image_only       True    4007        0.12  0.610        0.495        0.731  0.208        0.087        0.346
+town07_included        img_darkchannel         image_only       True    4007        0.12  0.598        0.433        0.747  0.177        0.059        0.415
+town07_included           img_specdist         image_only       True    4007        0.12  0.609        0.402        0.726  0.151        0.039        0.306
+town07_included    img_brightness_absz         image_only       True    4007        0.12  0.542        0.378        0.833  0.158        0.088        0.348
+town07_included        lane_pexist_far   decision_coupled       True    4007        0.12  0.957        0.925        0.981  0.702        0.590        0.799
+town07_included        lane_margin_far   decision_coupled       True    4007        0.12  0.669        0.575        0.846  0.246        0.123        0.387
+town07_included lane_width_instability output_consistency       True    4007        0.12  0.901        0.855        0.939  0.560        0.471        0.623
+town07_included             lane_reach     output_derived       True    4007        0.12  0.961        0.930        0.983  0.718        0.602        0.818
+town07_included             fog_oracle             oracle       True    4007        0.12  0.587        0.434        0.687  0.144        0.060        0.256
+town07_included        distance_oracle             oracle       True    4007        0.12  0.736        0.696        0.776  0.216        0.106        0.348
+town07_included                 random    random_baseline       True    4007        0.12  0.507        0.500        0.516  0.124        0.053        0.204
+town07_excluded           img_contrast         image_only       True    3688        0.12  0.616        0.491        0.769  0.214        0.082        0.364
+town07_excluded        img_darkchannel         image_only       True    3688        0.12  0.611        0.431        0.793  0.182        0.053        0.455
+town07_excluded           img_specdist         image_only       True    3688        0.12  0.617        0.397        0.751  0.153        0.036        0.314
+town07_excluded    img_brightness_absz         image_only       True    3688        0.12  0.534        0.362        0.854  0.157        0.082        0.366
+town07_excluded        lane_pexist_far   decision_coupled       True    3688        0.12  0.960        0.922        0.984  0.712        0.554        0.818
+town07_excluded        lane_margin_far   decision_coupled       True    3688        0.12  0.673        0.567        0.887  0.261        0.129        0.415
+town07_excluded lane_width_instability output_consistency       True    3688        0.12  0.904        0.850        0.946  0.561        0.446        0.631
+town07_excluded             lane_reach     output_derived       True    3688        0.12  0.962        0.925        0.987  0.718        0.568        0.827
+town07_excluded             fog_oracle             oracle       True    3688        0.12  0.572        0.395        0.680  0.139        0.048        0.269
+town07_excluded        distance_oracle             oracle       True    3688        0.12  0.737        0.693        0.787  0.218        0.097        0.366
+town07_excluded                 random    random_baseline       True    3688        0.12  0.505        0.498        0.513  0.123        0.046        0.216
+
+### Monitor metrics stratum all|9
+        variant                monitor             family  supported  n_fail  prevalence  auroc  auroc_ci_lo  auroc_ci_hi  auprc  auprc_ci_lo  auprc_ci_hi
+town07_included           img_contrast         image_only       True      95       0.011  0.796        0.168        0.933  0.058        0.001        0.340
+town07_included        img_darkchannel         image_only       True      95       0.011  0.803        0.238        0.973  0.093        0.001        0.516
+town07_included           img_specdist         image_only       True      95       0.011  0.537        0.153        0.709  0.011        0.001        0.030
+town07_included    img_brightness_absz         image_only       True      95       0.011  0.731        0.174        0.942  0.028        0.001        0.302
+town07_included        lane_pexist_far   decision_coupled       True      95       0.011  0.981        0.908        0.999  0.529        0.076        0.908
+town07_included        lane_margin_far   decision_coupled       True      95       0.011  0.810        0.427        0.943  0.078        0.002        0.165
+town07_included lane_width_instability output_consistency       True      95       0.011  0.915        0.851        0.966  0.063        0.004        0.180
+town07_included             lane_reach     output_derived       True      95       0.011  0.990        0.922        1.000  0.936        0.785        0.990
+town07_included             fog_oracle             oracle       True      95       0.011  0.383        0.314        0.587  0.011        0.001        0.027
+town07_included        distance_oracle             oracle       True      95       0.011  0.573        0.332        0.678  0.017        0.001        0.044
+town07_included                 random    random_baseline       True      95       0.011  0.581        0.404        0.693  0.014        0.001        0.035
+town07_excluded           img_contrast         image_only      False      85       0.011  0.864          NaN          NaN  0.064          NaN          NaN
+town07_excluded        img_darkchannel         image_only      False      85       0.011  0.866          NaN          NaN  0.103          NaN          NaN
+town07_excluded           img_specdist         image_only      False      85       0.011  0.547          NaN          NaN  0.011          NaN          NaN
+town07_excluded    img_brightness_absz         image_only      False      85       0.011  0.737          NaN          NaN  0.028          NaN          NaN
+town07_excluded        lane_pexist_far   decision_coupled      False      85       0.011  0.994          NaN          NaN  0.698          NaN          NaN
+town07_excluded        lane_margin_far   decision_coupled      False      85       0.011  0.841          NaN          NaN  0.074          NaN          NaN
+town07_excluded lane_width_instability output_consistency      False      85       0.011  0.914          NaN          NaN  0.061          NaN          NaN
+town07_excluded             lane_reach     output_derived      False      85       0.011  0.999          NaN          NaN  0.952          NaN          NaN
+town07_excluded             fog_oracle             oracle      False      85       0.011  0.367          NaN          NaN  0.011          NaN          NaN
+town07_excluded        distance_oracle             oracle      False      85       0.011  0.576          NaN          NaN  0.017          NaN          NaN
+town07_excluded                 random    random_baseline      False      85       0.011  0.594          NaN          NaN  0.014          NaN          NaN
+
+### Monitor metrics stratum all|15
+        variant                monitor             family  supported  n_fail  prevalence  auroc  auroc_ci_lo  auroc_ci_hi  auprc  auprc_ci_lo  auprc_ci_hi
+town07_included           img_contrast         image_only       True     506        0.06  0.656        0.503        0.886  0.132        0.033        0.330
+town07_included        img_darkchannel         image_only       True     506        0.06  0.706        0.471        0.927  0.152        0.024        0.547
+town07_included           img_specdist         image_only       True     506        0.06  0.604        0.376        0.732  0.071        0.013        0.141
+town07_included    img_brightness_absz         image_only       True     506        0.06  0.546        0.262        0.883  0.071        0.019        0.328
+town07_included        lane_pexist_far   decision_coupled       True     506        0.06  0.988        0.979        0.997  0.873        0.810        0.950
+town07_included        lane_margin_far   decision_coupled       True     506        0.06  0.679        0.519        0.915  0.140        0.040        0.320
+town07_included lane_width_instability output_consistency       True     506        0.06  0.937        0.888        0.977  0.338        0.199        0.463
+town07_included             lane_reach     output_derived       True     506        0.06  0.998        0.991        1.000  0.989        0.975        0.999
+town07_included             fog_oracle             oracle       True     506        0.06  0.502        0.327        0.617  0.061        0.021        0.117
+town07_included        distance_oracle             oracle       True     506        0.06  0.442        0.174        0.651  0.062        0.015        0.126
+town07_included                 random    random_baseline       True     506        0.06  0.493        0.476        0.510  0.060        0.017        0.109
+town07_excluded           img_contrast         image_only       True     462        0.06  0.675        0.526        0.920  0.138        0.030        0.383
+town07_excluded        img_darkchannel         image_only       True     462        0.06  0.735        0.490        0.964  0.160        0.024        0.580
+town07_excluded           img_specdist         image_only       True     462        0.06  0.616        0.426        0.764  0.071        0.009        0.145
+town07_excluded    img_brightness_absz         image_only       True     462        0.06  0.534        0.225        0.930  0.070        0.015        0.332
+town07_excluded        lane_pexist_far   decision_coupled       True     462        0.06  0.990        0.978        0.998  0.878        0.812        0.958
+town07_excluded        lane_margin_far   decision_coupled       True     462        0.06  0.679        0.501        0.951  0.145        0.031        0.350
+town07_excluded lane_width_instability output_consistency       True     462        0.06  0.935        0.879        0.979  0.331        0.164        0.464
+town07_excluded             lane_reach     output_derived       True     462        0.06  1.000        0.999        1.000  0.993        0.989        1.000
+town07_excluded             fog_oracle             oracle       True     462        0.06  0.480        0.306        0.580  0.058        0.014        0.124
+town07_excluded        distance_oracle             oracle       True     462        0.06  0.437        0.137        0.671  0.063        0.011        0.134
+town07_excluded                 random    random_baseline       True     462        0.06  0.493        0.467        0.511  0.059        0.009        0.114
+
+### Monitor metrics stratum all|21
+        variant                monitor             family  supported  n_fail  prevalence  auroc  auroc_ci_lo  auroc_ci_hi  auprc  auprc_ci_lo  auprc_ci_hi
+town07_included           img_contrast         image_only       True    1492       0.179  0.637        0.496        0.747  0.330        0.137        0.518
+town07_included        img_darkchannel         image_only       True    1492       0.179  0.619        0.447        0.762  0.258        0.093        0.578
+town07_included           img_specdist         image_only       True    1492       0.179  0.641        0.393        0.786  0.245        0.058        0.535
+town07_included    img_brightness_absz         image_only       True    1492       0.179  0.528        0.361        0.857  0.220        0.133        0.489
+town07_included        lane_pexist_far   decision_coupled       True    1492       0.179  0.997        0.989        1.000  0.988        0.941        0.999
+town07_included        lane_margin_far   decision_coupled       True    1492       0.179  0.688        0.588        0.869  0.373        0.196        0.575
+town07_included lane_width_instability output_consistency       True    1492       0.179  1.000        1.000        1.000  1.000        1.000        1.000
+town07_included             lane_reach     output_derived       True    1492       0.179  0.999        0.994        1.000  0.998        0.991        1.000
+town07_included             fog_oracle             oracle       True    1492       0.179  0.607        0.424        0.726  0.223        0.080        0.427
+town07_included        distance_oracle             oracle       True    1492       0.179  0.690        0.485        0.827  0.411        0.078        0.560
+town07_included                 random    random_baseline       True    1492       0.179  0.503        0.485        0.524  0.182        0.072        0.313
+town07_excluded           img_contrast         image_only       True    1394       0.183  0.637        0.513        0.786  0.339        0.151        0.547
+town07_excluded        img_darkchannel         image_only       True    1394       0.183  0.625        0.473        0.813  0.263        0.100        0.588
+town07_excluded           img_specdist         image_only       True    1394       0.183  0.644        0.381        0.792  0.248        0.052        0.530
+town07_excluded    img_brightness_absz         image_only       True    1394       0.183  0.521        0.349        0.877  0.221        0.131        0.481
+town07_excluded        lane_pexist_far   decision_coupled       True    1394       0.183  0.999        0.998        1.000  0.997        0.982        0.999
+town07_excluded        lane_margin_far   decision_coupled       True    1394       0.183  0.689        0.577        0.918  0.399        0.212        0.635
+town07_excluded lane_width_instability output_consistency       True    1394       0.183  1.000        1.000        1.000  1.000        1.000        1.000
+town07_excluded             lane_reach     output_derived       True    1394       0.183  1.000        1.000        1.000  1.000        1.000        1.000
+town07_excluded             fog_oracle             oracle       True    1394       0.183  0.593        0.368        0.723  0.218        0.068        0.439
+town07_excluded        distance_oracle             oracle       True    1394       0.183  0.708        0.509        0.849  0.427        0.090        0.573
+town07_excluded                 random    random_baseline       True    1394       0.183  0.500        0.480        0.522  0.184        0.064        0.327
+
+### Monitor metrics stratum all|25
+        variant                monitor             family  supported  n_fail  prevalence  auroc  auroc_ci_lo  auroc_ci_hi  auprc  auprc_ci_lo  auprc_ci_hi
+town07_included           img_contrast         image_only       True    1914       0.231  0.579        0.455        0.701  0.339        0.168        0.508
+town07_included        img_darkchannel         image_only       True    1914       0.231  0.549        0.352        0.708  0.280        0.111        0.544
+town07_included           img_specdist         image_only       True    1914       0.231  0.608        0.384        0.755  0.286        0.086        0.568
+town07_included    img_brightness_absz         image_only       True    1914       0.231  0.547        0.386        0.827  0.338        0.167        0.530
+town07_included        lane_pexist_far   decision_coupled       True    1914       0.231  0.993        0.984        0.998  0.979        0.930        0.994
+town07_included        lane_margin_far   decision_coupled       True    1914       0.231  0.669        0.554        0.836  0.425        0.227        0.606
+town07_included lane_width_instability output_consistency       True    1914       0.231  0.875        0.785        0.937  0.864        0.692        0.935
+town07_included             lane_reach     output_derived       True    1914       0.231  0.996        0.993        1.000  0.989        0.979        1.000
+town07_included             fog_oracle             oracle       True    1914       0.231  0.627        0.476        0.734  0.294        0.125        0.504
+town07_included        distance_oracle             oracle       True    1914       0.231  0.407        0.205        0.621  0.210        0.101        0.359
+town07_included                 random    random_baseline       True    1914       0.231  0.508        0.497        0.519  0.240        0.108        0.389
+town07_excluded           img_contrast         image_only       True    1747       0.230  0.583        0.446        0.763  0.347        0.154        0.532
+town07_excluded        img_darkchannel         image_only       True    1747       0.230  0.562        0.354        0.753  0.285        0.107        0.562
+town07_excluded           img_specdist         image_only       True    1747       0.230  0.619        0.383        0.775  0.289        0.074        0.571
+town07_excluded    img_brightness_absz         image_only       True    1747       0.230  0.537        0.361        0.862  0.340        0.148        0.545
+town07_excluded        lane_pexist_far   decision_coupled       True    1747       0.230  0.996        0.992        0.999  0.986        0.945        0.996
+town07_excluded        lane_margin_far   decision_coupled       True    1747       0.230  0.678        0.544        0.883  0.452        0.240        0.643
+town07_excluded lane_width_instability output_consistency       True    1747       0.230  0.883        0.779        0.948  0.874        0.689        0.949
+town07_excluded             lane_reach     output_derived       True    1747       0.230  0.998        0.994        1.000  0.990        0.978        1.000
+town07_excluded             fog_oracle             oracle       True    1747       0.230  0.609        0.442        0.727  0.281        0.102        0.505
+town07_excluded        distance_oracle             oracle       True    1747       0.230  0.405        0.193        0.637  0.210        0.091        0.368
+town07_excluded                 random    random_baseline       True    1747       0.230  0.505        0.494        0.516  0.237        0.093        0.398
+
+### fog x distance strata: paired dAUROC vs references (count of strata with CI excluding 0)
+        variant                monitor       reference  supported_strata  median_d_auroc  ci_above_0  ci_below_0
+town07_excluded        distance_oracle          random              13.0          -0.010         1.0         0.0
+town07_excluded             fog_oracle distance_oracle              13.0           0.013         0.0         0.0
+town07_excluded             fog_oracle          random              13.0           0.003         2.0         1.0
+town07_excluded    img_brightness_absz distance_oracle              13.0           0.017         0.0         0.0
+town07_excluded    img_brightness_absz          random              13.0          -0.050         0.0         0.0
+town07_excluded           img_contrast distance_oracle              13.0           0.037         1.0         0.0
+town07_excluded           img_contrast          random              13.0           0.043         0.0         0.0
+town07_excluded        img_darkchannel distance_oracle              13.0          -0.030         0.0         1.0
+town07_excluded        img_darkchannel          random              13.0          -0.038         1.0         0.0
+town07_excluded           img_specdist distance_oracle              13.0           0.089         0.0         0.0
+town07_excluded           img_specdist          random              13.0           0.081         1.0         0.0
+town07_excluded        lane_margin_far distance_oracle              13.0           0.113         4.0         0.0
+town07_excluded        lane_margin_far          random              13.0           0.181         5.0         0.0
+town07_excluded        lane_pexist_far distance_oracle              13.0           0.507        13.0         0.0
+town07_excluded        lane_pexist_far          random              13.0           0.497        13.0         0.0
+town07_excluded             lane_reach distance_oracle              13.0           0.513        13.0         0.0
+town07_excluded             lane_reach          random              13.0           0.503        13.0         0.0
+town07_excluded lane_width_instability distance_oracle              13.0           0.420        13.0         0.0
+town07_excluded lane_width_instability          random              13.0           0.453        13.0         0.0
+town07_excluded                 random distance_oracle              13.0           0.010         0.0         1.0
+town07_included        distance_oracle          random              18.0          -0.009         1.0         0.0
+town07_included             fog_oracle distance_oracle              18.0          -0.024         0.0         0.0
+town07_included             fog_oracle          random              18.0          -0.000         2.0         1.0
+town07_included    img_brightness_absz distance_oracle              18.0           0.067         0.0         0.0
+town07_included    img_brightness_absz          random              18.0          -0.020         0.0         0.0
+town07_included           img_contrast distance_oracle              18.0           0.078         1.0         0.0
+town07_included           img_contrast          random              18.0           0.059         0.0         0.0
+town07_included        img_darkchannel distance_oracle              18.0          -0.005         0.0         1.0
+town07_included        img_darkchannel          random              18.0          -0.002         1.0         1.0
+town07_included           img_specdist distance_oracle              18.0           0.097         0.0         0.0
+town07_included           img_specdist          random              18.0           0.106         2.0         0.0
+town07_included        lane_margin_far distance_oracle              18.0           0.152         4.0         0.0
+town07_included        lane_margin_far          random              18.0           0.131         5.0         0.0
+town07_included        lane_pexist_far distance_oracle              18.0           0.454        17.0         0.0
+town07_included        lane_pexist_far          random              18.0           0.489        17.0         0.0
+town07_included             lane_reach distance_oracle              18.0           0.461        17.0         0.0
+town07_included             lane_reach          random              18.0           0.495        17.0         0.0
+town07_included lane_width_instability distance_oracle              18.0           0.396        17.0         0.0
+town07_included lane_width_instability          random              18.0           0.436        18.0         0.0
+town07_included                 random distance_oracle              18.0           0.009         0.0         1.0
+
+### fog x distance supported strata: AUROC distribution per monitor
+        variant                monitor  strata  auroc_median  auroc_min  auroc_max  ci_lo_gt_05  auprc_minus_prev_median
+town07_excluded        distance_oracle      13         0.487      0.353      0.769            0                    0.156
+town07_excluded             fog_oracle      13         0.500      0.500      0.500            0                    0.000
+town07_excluded    img_brightness_absz      13         0.452      0.345      0.539            0                    0.003
+town07_excluded           img_contrast      13         0.529      0.402      0.628            0                    0.050
+town07_excluded        img_darkchannel      13         0.448      0.334      0.707            0                   -0.027
+town07_excluded           img_specdist      13         0.582      0.495      0.700            0                    0.050
+town07_excluded        lane_margin_far      13         0.687      0.425      0.831            4                    0.192
+town07_excluded        lane_pexist_far      13         0.998      0.989      1.000           13                    0.771
+town07_excluded             lane_reach      13         1.000      0.989      1.000           13                    0.772
+town07_excluded lane_width_instability      13         0.949      0.773      1.000           13                    0.661
+town07_excluded                 random      13         0.497      0.464      0.547            1                    0.005
+town07_included        distance_oracle      18         0.524      0.180      0.775            0                    0.044
+town07_included             fog_oracle      18         0.500      0.500      0.500            0                    0.000
+town07_included    img_brightness_absz      18         0.470      0.289      0.712            0                    0.006
+town07_included           img_contrast      18         0.555      0.331      0.790            0                    0.048
+town07_included        img_darkchannel      18         0.475      0.326      0.845            0                   -0.009
+town07_included           img_specdist      18         0.583      0.448      0.800            1                    0.030
+town07_included        lane_margin_far      18         0.640      0.447      0.848            4                    0.134
+town07_included        lane_pexist_far      18         0.993      0.969      1.000           18                    0.736
+town07_included             lane_reach      18         0.999      0.977      1.000           18                    0.821
+town07_included lane_width_instability      18         0.939      0.772      1.000           18                    0.587
+town07_included                 random      18         0.500      0.384      0.568            1                    0.007
+
+### Pooled paired differences vs references
+        variant                monitor       reference  d_auroc  d_auroc_ci_lo  d_auroc_ci_hi  d_auprc  d_auprc_ci_lo  d_auprc_ci_hi
+town07_included           img_contrast      fog_oracle    0.022         -0.145          0.284    0.064         -0.049          0.237
+town07_included           img_contrast distance_oracle   -0.126         -0.258          0.024   -0.008         -0.115          0.159
+town07_included           img_contrast          random    0.103         -0.015          0.227    0.084         -0.005          0.231
+town07_included        img_darkchannel      fog_oracle    0.010         -0.235          0.311    0.034         -0.067          0.275
+town07_included        img_darkchannel distance_oracle   -0.138         -0.330          0.041   -0.038         -0.156          0.193
+town07_included        img_darkchannel          random    0.090         -0.080          0.237    0.054         -0.014          0.273
+town07_included           img_specdist      fog_oracle    0.022         -0.165          0.122    0.007         -0.034          0.066
+town07_included           img_specdist distance_oracle   -0.126         -0.344         -0.023   -0.065         -0.113         -0.012
+town07_included           img_specdist          random    0.102         -0.115          0.222    0.028         -0.020          0.118
+town07_included    img_brightness_absz      fog_oracle   -0.045         -0.295          0.386    0.014         -0.091          0.222
+town07_included    img_brightness_absz distance_oracle   -0.193         -0.377          0.118   -0.058         -0.178          0.159
+town07_included    img_brightness_absz          random    0.035         -0.126          0.320    0.034         -0.030          0.225
+town07_included        lane_pexist_far      fog_oracle    0.370          0.256          0.545    0.558          0.411          0.709
+town07_included        lane_pexist_far distance_oracle    0.222          0.160          0.279    0.487          0.325          0.635
+town07_included        lane_pexist_far          random    0.450          0.418          0.477    0.579          0.468          0.705
+town07_included        lane_margin_far      fog_oracle    0.081         -0.077          0.393    0.102         -0.023          0.286
+town07_included        lane_margin_far distance_oracle   -0.067         -0.173          0.121    0.030         -0.094          0.216
+town07_included        lane_margin_far          random    0.162          0.070          0.333    0.122          0.024          0.286
+town07_included lane_width_instability      fog_oracle    0.313          0.190          0.489    0.416          0.301          0.530
+town07_included lane_width_instability distance_oracle    0.165          0.086          0.232    0.344          0.213          0.458
+town07_included lane_width_instability          random    0.393          0.343          0.434    0.436          0.356          0.527
+town07_excluded           img_contrast      fog_oracle    0.044         -0.130          0.352    0.075         -0.044          0.262
+town07_excluded           img_contrast distance_oracle   -0.121         -0.272          0.066   -0.004         -0.123          0.186
+town07_excluded           img_contrast          random    0.111         -0.018          0.264    0.091         -0.003          0.259
+town07_excluded        img_darkchannel      fog_oracle    0.039         -0.226          0.395    0.044         -0.069          0.333
+town07_excluded        img_darkchannel distance_oracle   -0.126         -0.352          0.094   -0.035         -0.166          0.246
+town07_excluded        img_darkchannel          random    0.106         -0.075          0.290    0.059         -0.013          0.328
+town07_excluded           img_specdist      fog_oracle    0.046         -0.114          0.143    0.014         -0.022          0.077
+town07_excluded           img_specdist distance_oracle   -0.120         -0.341         -0.005   -0.065         -0.117         -0.003
+town07_excluded           img_specdist          random    0.112         -0.110          0.248    0.030         -0.018          0.125
+town07_excluded    img_brightness_absz      fog_oracle   -0.038         -0.310          0.441    0.019         -0.099          0.239
+town07_excluded    img_brightness_absz distance_oracle   -0.203         -0.396          0.136   -0.060         -0.189          0.159
+town07_excluded    img_brightness_absz          random    0.029         -0.140          0.346    0.035         -0.036          0.235
+town07_excluded        lane_pexist_far      fog_oracle    0.388          0.261          0.588    0.574          0.410          0.732
+town07_excluded        lane_pexist_far distance_oracle    0.223          0.157          0.287    0.495          0.324          0.655
+town07_excluded        lane_pexist_far          random    0.455          0.418          0.482    0.589          0.462          0.725
+town07_excluded        lane_margin_far      fog_oracle    0.102         -0.080          0.474    0.122         -0.022          0.332
+town07_excluded        lane_margin_far distance_oracle   -0.064         -0.189          0.171    0.043         -0.101          0.257
+town07_excluded        lane_margin_far          random    0.168          0.064          0.380    0.138          0.024          0.327
+town07_excluded lane_width_instability      fog_oracle    0.332          0.199          0.533    0.422          0.297          0.541
+town07_excluded lane_width_instability distance_oracle    0.167          0.070          0.244    0.343          0.202          0.464
+town07_excluded lane_width_instability          random    0.399          0.343          0.444    0.438          0.346          0.534
+
+### Risk-coverage, pooled
+        variant                monitor   aurc  aurc_oracle  excess_aurc  risk_at_80  risk_at_90  risk_at_95  risk_full
+town07_included           img_contrast 0.0801       0.0075       0.0726      0.1045      0.1072      0.1099     0.1199
+town07_included        img_darkchannel 0.1066       0.0075       0.0991      0.0980      0.1023      0.1145     0.1199
+town07_included           img_specdist 0.0765       0.0075       0.0690      0.1122      0.1155      0.1181     0.1199
+town07_included    img_brightness_absz 0.1122       0.0075       0.1047      0.1053      0.1145      0.1150     0.1199
+town07_included        lane_pexist_far 0.0128       0.0075       0.0053      0.0121      0.0588      0.0864     0.1199
+town07_included        lane_margin_far 0.0699       0.0075       0.0624      0.0907      0.0971      0.1069     0.1199
+town07_included lane_width_instability 0.0387       0.0075       0.0312      0.0153      0.0666      0.0947     0.1199
+town07_included             lane_reach 0.0139       0.0075       0.0064      0.0094      0.0578      0.0839     0.1199
+town07_included             fog_oracle 0.0856       0.0075       0.0781      0.1134      0.1163      0.1182     0.1199
+town07_included        distance_oracle 0.0493       0.0075       0.0418      0.1010      0.1116      0.1153     0.1199
+town07_included                 random 0.1170       0.0075       0.1095      0.1197      0.1194      0.1190     0.1199
+town07_excluded           img_contrast 0.0798       0.0076       0.0723      0.1041      0.1065      0.1102     0.1205
+town07_excluded        img_darkchannel 0.1032       0.0076       0.0956      0.0944      0.1037      0.1142     0.1205
+town07_excluded           img_specdist 0.0720       0.0076       0.0645      0.1132      0.1165      0.1184     0.1205
+town07_excluded    img_brightness_absz 0.1160       0.0076       0.1084      0.1040      0.1192      0.1150     0.1205
+town07_excluded        lane_pexist_far 0.0125       0.0076       0.0049      0.0105      0.0594      0.0869     0.1205
+town07_excluded        lane_margin_far 0.0704       0.0076       0.0628      0.0885      0.0958      0.1061     0.1205
+town07_excluded lane_width_instability 0.0381       0.0076       0.0305      0.0140      0.0675      0.0954     0.1205
+town07_excluded             lane_reach 0.0138       0.0076       0.0062      0.0089      0.0585      0.0845     0.1205
+town07_excluded             fog_oracle 0.0892       0.0076       0.0816      0.1167      0.1183      0.1194     0.1205
+town07_excluded        distance_oracle 0.0492       0.0076       0.0417      0.1036      0.1116      0.1157     0.1205
+town07_excluded                 random 0.1182       0.0076       0.1106      0.1205      0.1202      0.1198     0.1205
+
+### H3 clear-weather alert rate on evaluation routes (threshold from calibration clear frames)
+               monitor             family  alpha  clear_alert_rate_eval  ci_lo  ci_hi  ratio_to_alpha         variant
+          img_contrast         image_only   0.05                 0.0350 0.0000 0.1050          0.7000 town07_included
+       img_darkchannel         image_only   0.05                 0.0000 0.0000 0.0000          0.0000 town07_included
+          img_specdist         image_only   0.05                 0.3542 0.1258 0.6042          7.0833 town07_included
+   img_brightness_absz         image_only   0.05                 0.0642 0.0000 0.1925          1.2833 town07_included
+       lane_pexist_far   decision_coupled   0.05                 0.0000 0.0000 0.0000          0.0000 town07_included
+       lane_margin_far   decision_coupled   0.05                 0.0000 0.0000 0.0000          0.0000 town07_included
+lane_width_instability output_consistency   0.05                 0.0000 0.0000 0.0000          0.0000 town07_included
+            lane_reach     output_derived   0.05                 0.0000 0.0000 0.0000          0.0000 town07_included
+          img_contrast         image_only   0.05                 0.0382 0.0000 0.1145          0.7636 town07_excluded
+       img_darkchannel         image_only   0.05                 0.0000 0.0000 0.0000          0.0000 town07_excluded
+          img_specdist         image_only   0.05                 0.2955 0.0673 0.5473          5.9091 town07_excluded
+   img_brightness_absz         image_only   0.05                 0.0700 0.0000 0.2100          1.4000 town07_excluded
+       lane_pexist_far   decision_coupled   0.05                 0.0000 0.0000 0.0000          0.0000 town07_excluded
+       lane_margin_far   decision_coupled   0.05                 0.0000 0.0000 0.0000          0.0000 town07_excluded
+lane_width_instability output_consistency   0.05                 0.0000 0.0000 0.0000          0.0000 town07_excluded
+            lane_reach     output_derived   0.05                 0.0000 0.0000 0.0000          0.0000 town07_excluded
+
+### Cell-level alerts alpha=0.05 per fog (distances pooled)
+               monitor     0    15    30    45    60    75    90
+   img_brightness_absz 0.065 0.065 0.066 0.082 0.083 0.083 0.083
+          img_contrast 0.035 0.708 0.827 0.831 0.832 0.836 0.842
+       img_darkchannel 0.000 0.803 0.832 0.370 0.626 0.729 0.761
+          img_specdist 0.351 0.914 0.916 0.919 0.916 0.931 0.952
+       lane_margin_far 0.000 0.001 0.008 0.000 0.000 0.000 0.000
+       lane_pexist_far 0.000 0.000 0.000 0.000 0.001 0.000 0.001
+            lane_reach 0.000 0.025 0.080 0.032 0.028 0.003 0.007
+lane_width_instability 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+
+### Cell-level recall alpha=0.05 per fog (included)
+               monitor   0    15    30    45    60    75    90
+   img_brightness_absz 0.2 0.000 0.042 0.120 0.116 0.132 0.137
+          img_contrast 0.0 0.795 0.940 0.784 0.784 0.746 0.708
+       img_darkchannel 0.0 1.000 0.940 0.344 0.615 0.688 0.671
+          img_specdist 0.2 1.000 0.982 0.916 0.908 0.896 0.911
+       lane_margin_far 0.0 0.005 0.020 0.000 0.000 0.000 0.000
+       lane_pexist_far 0.0 0.000 0.000 0.000 0.005 0.000 0.004
+            lane_reach 0.0 0.267 0.319 0.214 0.184 0.020 0.033
+lane_width_instability 0.0 0.000 0.000 0.000 0.000 0.000 0.000
+
+### Sensitivity (pooled): near-tie / render-unstable excluded
+        variant                monitor  n_fail_v  auroc_v
+town07_included           img_contrast      3112    0.617
+town07_included        img_darkchannel      3112    0.612
+town07_included           img_specdist      3112    0.619
+town07_included    img_brightness_absz      3112    0.536
+town07_included        lane_pexist_far      3112    0.960
+town07_included        lane_margin_far      3112    0.668
+town07_included lane_width_instability      3112    0.908
+town07_included             lane_reach      3112    0.963
+town07_included             fog_oracle      3112    0.582
+town07_included        distance_oracle      3112    0.745
+town07_included                 random      3112    0.508
+town07_included           img_contrast      3982    0.612
+town07_included        img_darkchannel      3982    0.600
+town07_included           img_specdist      3982    0.612
+town07_included    img_brightness_absz      3982    0.542
+town07_included        lane_pexist_far      3982    0.957
+town07_included        lane_margin_far      3982    0.669
+town07_included lane_width_instability      3982    0.901
+town07_included             lane_reach      3982    0.961
+town07_included             fog_oracle      3982    0.587
+town07_included        distance_oracle      3982    0.736
+town07_included                 random      3982    0.507
+town07_excluded           img_contrast      2888    0.620
+town07_excluded        img_darkchannel      2888    0.622
+town07_excluded           img_specdist      2888    0.624
+town07_excluded    img_brightness_absz      2888    0.528
+town07_excluded        lane_pexist_far      2888    0.963
+town07_excluded        lane_margin_far      2888    0.668
+town07_excluded lane_width_instability      2888    0.910
+town07_excluded             lane_reach      2888    0.965
+town07_excluded             fog_oracle      2888    0.567
+town07_excluded        distance_oracle      2888    0.746
+town07_excluded                 random      2888    0.506
+town07_excluded           img_contrast      3687    0.616
+town07_excluded        img_darkchannel      3687    0.611
+town07_excluded           img_specdist      3687    0.617
+town07_excluded    img_brightness_absz      3687    0.534
+town07_excluded        lane_pexist_far      3687    0.960
+town07_excluded        lane_margin_far      3687    0.673
+town07_excluded lane_width_instability      3687    0.904
+town07_excluded             lane_reach      3687    0.962
+town07_excluded             fog_oracle      3687    0.572
+town07_excluded        distance_oracle      3687    0.737
+town07_excluded                 random      3687    0.505
+
+### Leave-one-town-out (pooled stratum) AUROC
+        variant                monitor  Town03  Town04  Town05  Town06  Town07
+town07_excluded        distance_oracle   0.719   0.783   0.742   0.749     NaN
+town07_excluded             fog_oracle   0.558   0.563   0.572   0.595     NaN
+town07_excluded    img_brightness_absz   0.524   0.798   0.537   0.462     NaN
+town07_excluded           img_contrast   0.623   0.519   0.632   0.613     NaN
+town07_excluded        img_darkchannel   0.639   0.450   0.638   0.592     NaN
+town07_excluded           img_specdist   0.615   0.426   0.601   0.685     NaN
+town07_excluded        lane_margin_far   0.674   0.841   0.639   0.669     NaN
+town07_excluded        lane_pexist_far   0.961   0.973   0.950   0.946     NaN
+town07_excluded             lane_reach   0.963   0.979   0.953   0.949     NaN
+town07_excluded lane_width_instability   0.916   0.854   0.896   0.891     NaN
+town07_excluded                 random   0.505   0.510   0.505   0.504     NaN
+town07_included        distance_oracle   0.719   0.763   0.741   0.747   0.737
+town07_included             fog_oracle   0.577   0.611   0.588   0.611   0.572
+town07_included    img_brightness_absz   0.535   0.756   0.545   0.478   0.534
+town07_included           img_contrast   0.617   0.470   0.632   0.623   0.616
+town07_included        img_darkchannel   0.624   0.398   0.628   0.592   0.611
+town07_included           img_specdist   0.612   0.394   0.604   0.674   0.617
+town07_included        lane_margin_far   0.671   0.750   0.640   0.672   0.673
+town07_included        lane_pexist_far   0.958   0.965   0.949   0.945   0.960
+town07_included             lane_reach   0.962   0.973   0.953   0.950   0.962
+town07_included lane_width_instability   0.911   0.858   0.894   0.889   0.904
+town07_included                 random   0.507   0.514   0.507   0.506   0.505
+
+### Per-route AUROC, pooled stratum (included)
+               monitor  E01_Town03  E02_Town03  E03_Town04  E04_Town04  E05_Town04  E06_Town05  E07_Town05  E08_Town06  E09_Town06  E10_Town06  E12_Town07
+       distance_oracle       0.836       0.788       0.856       0.788       0.629       0.813       0.850       0.815       0.726       0.730       0.718
+            fog_oracle       0.718       0.449       0.665       0.786       0.257       0.930       0.930       0.680       0.352       0.345       0.768
+   img_brightness_absz       0.789       0.610       0.502       0.154       0.960       0.480       0.501       0.528       0.949       0.935       0.536
+          img_contrast       0.613       0.407       0.663       0.496       0.795       0.866       0.807       0.515       0.813       0.939       0.751
+       img_darkchannel       0.216       0.459       0.676       0.367       0.964       0.621       0.642       0.474       0.958       0.942       0.593
+          img_specdist       0.424       0.431       0.656       0.785       0.266       0.919       0.609       0.653       0.349       0.344       0.487
+       lane_margin_far       0.809       0.446       0.664       0.699       0.837       0.773       0.875       0.552       0.968       0.942       0.688
+       lane_pexist_far       0.906       0.982       0.777       0.862       0.975       0.993       0.995       0.960       0.988       0.969       0.938
+            lane_reach       0.907       0.990       0.781       0.869       0.979       0.994       0.996       0.962       0.990       0.970       0.947
+lane_width_instability       0.774       0.886       0.712       0.818       0.936       0.438       0.484       0.806       0.948       0.941       0.850
+                random       0.513       0.458       0.493       0.502       0.508       0.546       0.425       0.514       0.453       0.530       0.530
+
+### AUROC change (excluded - included), strata supported in both: per monitor
+               monitor  size  median    min    max
+       distance_oracle    23   0.001 -0.007  0.053
+            fog_oracle    23   0.000 -0.022  0.000
+   img_brightness_absz    23  -0.037 -0.056 -0.008
+          img_contrast    23   0.000 -0.043  0.037
+       img_darkchannel    23  -0.007 -0.040  0.029
+          img_specdist    23   0.009 -0.039  0.053
+       lane_margin_far    23   0.002 -0.027  0.045
+       lane_pexist_far    23   0.003 -0.002  0.006
+            lane_reach    23   0.000 -0.002  0.007
+lane_width_instability    23   0.000 -0.009  0.030
+                random    23  -0.002 -0.014  0.006
+
+comparison done

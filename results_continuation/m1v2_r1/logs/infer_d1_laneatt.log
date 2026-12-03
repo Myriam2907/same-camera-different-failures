@@ -1,0 +1,6 @@
+/home/user1/Do_with_collected_data/scdf/continuation/lane_baselines/diag_lane.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, "bool"):      # numpy 1.24-1.26 removed np.bool; numpy >= 2 has it again (do not override)
+[2026-11-19T16:09:14+00:00] laneatt pass 1: 100 frames, 0.056 s/frame
+/home/user1/Do_with_collected_data/scdf/continuation/lane_baselines/diag_lane.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, "bool"):      # numpy 1.24-1.26 removed np.bool; numpy >= 2 has it again (do not override)
+[2026-11-19T16:09:27+00:00] laneatt pass 2: 100 frames, 0.059 s/frame

@@ -1,0 +1,170 @@
+{
+ "frozen": true,
+ "utc": "2026-11-22T21:08:51Z",
+ "deviation": "D-5",
+ "definition": "global(API/map frame) = image.transform location (frames_rendered.csv cam_x/y/z) + origin_xyz; rotation unchanged",
+ "measurement": "CARLA API probe 2026-11-22 17:41-18:59 UTC (CARLA 0.9.x UE4.26 server, same rig/reinit/tick sequence as run_batch2, fog 0, no PNGs): origin = camera.get_transform() - image.transform, per frame, 30 poses per unit; rounded to 1 m (per-frame spread <= 1.04e-3 m = float32 rounding)",
+ "probe_frames_sha256": {
+  "g0": "9c777d0f2c82c2ea419d82bbb7c97345a99d4417ffaa486ac2621d325b3bee2a",
+  "g1": "264a9bf39737687dcbf3a34961dc51e06de40972af2206539a007698605cca2e"
+ },
+ "units": {
+  "ALT_Town05_j1930_s533": {
+   "town": "Town05",
+   "origin_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": "non-large map (no origin rebasing; probe control D2_Town07_j402 measured 0); identical to the original check"
+  },
+  "D2_Town05_j359": {
+   "town": "Town05",
+   "origin_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": "non-large map (no origin rebasing; probe control D2_Town07_j402 measured 0); identical to the original check"
+  },
+  "D2_Town07_j260": {
+   "town": "Town07",
+   "origin_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": "non-large map (no origin rebasing; probe control D2_Town07_j402 measured 0); identical to the original check"
+  },
+  "D2_Town07_j402": {
+   "town": "Town07",
+   "origin_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0
+  },
+  "LM_Town12_j15186": {
+   "town": "Town12",
+   "origin_xyz": [
+    1000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.000732421875
+  },
+  "LM_Town12_j15988": {
+   "town": "Town12",
+   "origin_xyz": [
+    3000.0,
+    3000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.00030517578125
+  },
+  "LM_Town12_j5463": {
+   "town": "Town12",
+   "origin_xyz": [
+    -1000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.000561237335205
+  },
+  "LM_Town12_j7847": {
+   "town": "Town12",
+   "origin_xyz": [
+    3000.0,
+    3000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0002975463867187
+  },
+  "LM_Town12_j7964": {
+   "town": "Town12",
+   "origin_xyz": [
+    -1000.0,
+    7000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.00103759765625
+  },
+  "LM_Town12_j8125": {
+   "town": "Town12",
+   "origin_xyz": [
+    -1000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.00042724609375
+  },
+  "LM_Town13_j11100": {
+   "town": "Town13",
+   "origin_xyz": [
+    -5000.0,
+    -1000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0006103515625
+  },
+  "LM_Town13_j12673": {
+   "town": "Town13",
+   "origin_xyz": [
+    3000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.00048828125
+  },
+  "LM_Town13_j14758": {
+   "town": "Town13",
+   "origin_xyz": [
+    -3000.0,
+    3000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0003662109375
+  },
+  "LM_Town13_j16147": {
+   "town": "Town13",
+   "origin_xyz": [
+    -3000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.00042724609375
+  },
+  "LM_Town13_j19359": {
+   "town": "Town13",
+   "origin_xyz": [
+    3000.0,
+    5000.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0005073547363281
+  },
+  "LM_Town15_j1052": {
+   "town": "Town15",
+   "origin_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "basis": "probe-measured",
+   "probe_per_frame_spread_m": 0.0
+  }
+ }
+}

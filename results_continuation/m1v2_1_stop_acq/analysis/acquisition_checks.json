@@ -1,0 +1,208 @@
+{
+ "utc": "2026-11-22T21:09:51+00:00",
+ "batches_done": 144,
+ "batches_total": 144,
+ "complete_pass": true,
+ "failures": [],
+ "SINIT": {
+  "batches": 144,
+  "max_abs_diff_s": 0.05000000074505806,
+  "elapsed_by_town": {},
+  "pass": true
+ },
+ "SG1_informational_p95": [
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "fog": 0,
+   "global": 0.000139,
+   "roi": 0.000387
+  },
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "fog": 60,
+   "global": 1.2e-05,
+   "roi": 3.2e-05
+  },
+  {
+   "unit": "D2_Town05_j359",
+   "fog": 0,
+   "global": 0.00014,
+   "roi": 0.000343
+  },
+  {
+   "unit": "D2_Town05_j359",
+   "fog": 60,
+   "global": 0.000509,
+   "roi": 1e-06
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "fog": 0,
+   "global": 0.00014,
+   "roi": 0.000224
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "fog": 60,
+   "global": 1.5e-05,
+   "roi": 4e-06
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "fog": 0,
+   "global": 0.000237,
+   "roi": 0.00043
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "fog": 60,
+   "global": 3.1e-05,
+   "roi": 4.6e-05
+  },
+  {
+   "unit": "LM_Town12_j15186",
+   "fog": 0,
+   "global": 0.016209,
+   "roi": 0.043186
+  },
+  {
+   "unit": "LM_Town12_j15186",
+   "fog": 60,
+   "global": 0.000268,
+   "roi": 0.000435
+  },
+  {
+   "unit": "LM_Town12_j15988",
+   "fog": 0,
+   "global": 0.0002,
+   "roi": 0.000326
+  },
+  {
+   "unit": "LM_Town12_j15988",
+   "fog": 60,
+   "global": 0.000143,
+   "roi": 0.000304
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "fog": 0,
+   "global": 0.000332,
+   "roi": 0.000198
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "fog": 60,
+   "global": 0.000297,
+   "roi": 0.000297
+  },
+  {
+   "unit": "LM_Town12_j7847",
+   "fog": 0,
+   "global": 0.000326,
+   "roi": 0.000387
+  },
+  {
+   "unit": "LM_Town12_j7847",
+   "fog": 60,
+   "global": 1.9e-05,
+   "roi": 1.6e-05
+  },
+  {
+   "unit": "LM_Town12_j7964",
+   "fog": 0,
+   "global": 0.000313,
+   "roi": 0.000371
+  },
+  {
+   "unit": "LM_Town12_j7964",
+   "fog": 60,
+   "global": 0.000265,
+   "roi": 0.000337
+  },
+  {
+   "unit": "LM_Town12_j8125",
+   "fog": 0,
+   "global": 0.000442,
+   "roi": 0.000437
+  },
+  {
+   "unit": "LM_Town12_j8125",
+   "fog": 60,
+   "global": 0.000333,
+   "roi": 0.000394
+  },
+  {
+   "unit": "LM_Town13_j11100",
+   "fog": 0,
+   "global": 0.000147,
+   "roi": 0.000994
+  },
+  {
+   "unit": "LM_Town13_j11100",
+   "fog": 60,
+   "global": 5.6e-05,
+   "roi": 0.000624
+  },
+  {
+   "unit": "LM_Town13_j12673",
+   "fog": 0,
+   "global": 0.000149,
+   "roi": 0.000134
+  },
+  {
+   "unit": "LM_Town13_j12673",
+   "fog": 60,
+   "global": 0.000117,
+   "roi": 0.000157
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "fog": 0,
+   "global": 0.000214,
+   "roi": 0.000268
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "fog": 60,
+   "global": 4e-05,
+   "roi": 3.8e-05
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "fog": 0,
+   "global": 6.8e-05,
+   "roi": 0.00013
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "fog": 60,
+   "global": 6.4e-05,
+   "roi": 0.000136
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "fog": 0,
+   "global": 0.000407,
+   "roi": 0.000438
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "fog": 60,
+   "global": 0.000121,
+   "roi": 0.00012
+  },
+  {
+   "unit": "LM_Town15_j1052",
+   "fog": 0,
+   "global": 0.000407,
+   "roi": 0.000979
+  },
+  {
+   "unit": "LM_Town15_j1052",
+   "fog": 60,
+   "global": 0.000141,
+   "roi": 0.000168
+  }
+ ],
+ "note": "SG1 here is informational (screening already applied); SG2 (label flips) is evaluated blind in the detector stage"
+}

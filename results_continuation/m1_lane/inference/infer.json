@@ -1,0 +1,17 @@
+{
+ "S1": {
+  "sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967",
+  "sha256_ok": true,
+  "size_ok": true,
+  "load_mode": "weights_only=True",
+  "S1_pass": true
+ },
+ "determinism_subset_images": 64,
+ "mismatches": 0,
+ "PASS": true,
+ "images": 13500,
+ "cells": 54000,
+ "seconds": 394.5,
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA H200 NVL"
+}

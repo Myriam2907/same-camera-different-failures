@@ -1,0 +1,13 @@
+{
+ "gpu": 1,
+ "seconds": 315.6,
+ "poses": [
+  0,
+  20,
+  40,
+  60,
+  80,
+  98
+ ],
+ "settings": "M1 P1 (lane_pilot.P1): settle 60, warmup 60, wind 0, fixed_delta 0.05"
+}

@@ -1,0 +1,124 @@
+{
+ "yolo|original|max_abs_diff_vs_frozen_H-S1": 4.2857142857143093e-05,
+ "yolo|original|SFR": 0.24897959183673468,
+ "yolo|original|SFR_frozen": 0.24897959183673468,
+ "yolo|original|FPB": 0.3914965986394558,
+ "yolo|original|FPB_nonsig": 0.15,
+ "yolo|original|FPB_unmatched": 0.39183673469387753,
+ "rfdetr|original|max_abs_diff_vs_frozen_H-S1": 4.603174603174526e-05,
+ "rfdetr|original|SFR": 0.6598639455782312,
+ "rfdetr|original|SFR_frozen": 0.6598639455782312,
+ "rfdetr|original|FPB": 2.696938775510204,
+ "rfdetr|original|FPB_nonsig": 1.6197278911564625,
+ "rfdetr|original|FPB_unmatched": 2.9156462585034015,
+ "yolo|fpb_0.05|max_abs_diff_vs_frozen_H-S1": 4.603174603174526e-05,
+ "yolo|fpb_0.05|SFR": 0.26326530612244897,
+ "yolo|fpb_0.05|SFR_frozen": 0.26326530612244897,
+ "yolo|fpb_0.05|FPB": 0.42891156462585034,
+ "yolo|fpb_0.05|FPB_nonsig": 0.17517006802721088,
+ "yolo|fpb_0.05|FPB_unmatched": 0.42925170068027213,
+ "rfdetr|fpb_0.05|max_abs_diff_vs_frozen_H-S1": 4.285714285717779e-05,
+ "rfdetr|fpb_0.05|SFR": 0.11122448979591837,
+ "rfdetr|fpb_0.05|SFR_frozen": 0.11122448979591837,
+ "rfdetr|fpb_0.05|FPB": 0.12687074829931974,
+ "rfdetr|fpb_0.05|FPB_nonsig": 0.011224489795918367,
+ "rfdetr|fpb_0.05|FPB_unmatched": 0.12789115646258503
+}
+                                                   label  thr_yolo  thr_rfdetr  FPB_yolo  FPB_rfdetr    mean_D  yolo_better  rfdetr_better  ties  p_sign_two_sided_unadjusted
+0        anchor_rfdetr_fpb0.05_frozen__match_yolo_FPB_le  0.350771    0.292034  0.126871    0.126871 -0.040533            4             10     0                     0.179565
+1   anchor_rfdetr_fpb0.05_frozen__match_yolo_FPB_nearest  0.350771    0.292034  0.126871    0.126871 -0.040533            4             10     0                     0.179565
+2        anchor_yolo_fpb0.05_frozen__match_rfdetr_FPB_le  0.034042    0.127907  0.428912    0.428912  0.076105            7              2     5                     0.179688
+3   anchor_yolo_fpb0.05_frozen__match_rfdetr_FPB_nearest  0.034042    0.127907  0.428912    0.428912  0.076105            7              2     5                     0.179688
+4                      grid_FPB_calib_allfogs_target0.01  0.793254    0.685361  0.009864    0.009864 -0.146825            3             10     1                     0.092285
+5                      grid_FPB_calib_allfogs_target0.02  0.722657    0.616838  0.019728    0.019728 -0.155754            3             11     0                     0.057373
+6                      grid_FPB_calib_allfogs_target0.05  0.607749    0.444363  0.050000    0.050000 -0.195578            3             11     0                     0.057373
+7                       grid_FPB_calib_allfogs_target0.1  0.436815    0.332010  0.100000    0.100000 -0.083759            4             10     0                     0.179565
+8                       grid_FPB_calib_allfogs_target0.2  0.177378    0.212567  0.200000    0.200000  0.043934            6              4     4                     0.753906
+9                       grid_FPB_calib_allfogs_target0.3  0.069040    0.162055  0.300000    0.300000  0.078798            7              4     3                     0.548828
+10                      grid_FPB_calib_allfogs_target0.5  0.024714    0.116498  0.500000    0.500000  0.072137            7              2     5                     0.179688
+11                        grid_FPB_calib_fog0_target0.01  0.765796    0.702931  0.012245    0.008844 -0.054563            6              6     2                     1.000000
+12                        grid_FPB_calib_fog0_target0.02  0.728416    0.600290  0.019388    0.022109 -0.178997            3             11     0                     0.057373
+13                        grid_FPB_calib_fog0_target0.05  0.597415    0.440239  0.052381    0.052721 -0.178430            3             10     1                     0.092285
+14                         grid_FPB_calib_fog0_target0.1  0.436932    0.342944  0.099660    0.091156 -0.070720            4             10     0                     0.179565
+15                         grid_FPB_calib_fog0_target0.2  0.192799    0.252155  0.191497    0.158844  0.062925            8              4     2                     0.387695
+16                         grid_FPB_calib_fog0_target0.3  0.094764    0.202376  0.265986    0.218027  0.085317            7              4     3                     0.548828
+17                         grid_FPB_calib_fog0_target0.5  0.026689    0.139667  0.479932    0.368027  0.085459            7              2     5                     0.179688
+18                     grid_SFR_calib_allfogs_target0.01  0.793254    0.681538  0.009864    0.010204 -0.155045            3             11     0                     0.057373
+19                     grid_SFR_calib_allfogs_target0.02  0.711766    0.616425  0.021088    0.020068 -0.144274            3             11     0                     0.057373
+20                     grid_SFR_calib_allfogs_target0.05  0.557930    0.440651  0.060544    0.051701 -0.120748            3             10     1                     0.092285
+21                      grid_SFR_calib_allfogs_target0.1  0.335588    0.314621  0.134694    0.111224 -0.011621            4             10     0                     0.179565
+22                      grid_SFR_calib_allfogs_target0.2  0.077001    0.172418  0.288095    0.277211  0.075822            7              4     3                     0.548828
+23                      grid_SFR_calib_allfogs_target0.3  0.019530    0.118488  0.558163    0.488776  0.073413            7              2     5                     0.179688
+24                      grid_SFR_calib_allfogs_target0.5  0.002270    0.065240  1.423810    1.290476  0.045351            6              2     6                     0.289062
+25                        grid_SFR_calib_fog0_target0.01  0.765796    0.650574  0.012245    0.013946 -0.173186            2             12     0                     0.012939
+26                        grid_SFR_calib_fog0_target0.02  0.716130    0.577852  0.020408    0.025510 -0.189768            2             11     1                     0.022461
+27                        grid_SFR_calib_fog0_target0.05  0.537362    0.422203  0.068367    0.058503 -0.095096            3             11     0                     0.057373
+28                         grid_SFR_calib_fog0_target0.1  0.324982    0.330080  0.138435    0.101361  0.013889            5              9     0                     0.423950
+29                         grid_SFR_calib_fog0_target0.2  0.119016    0.224975  0.238435    0.185714  0.088719            7              4     3                     0.548828
+30                         grid_SFR_calib_fog0_target0.3  0.037352    0.163020  0.409524    0.296939  0.096372            7              1     6                     0.070312
+31                         grid_SFR_calib_fog0_target0.5  0.003745    0.089473  1.138776    0.769048  0.066468            6              1     7                     0.125000
+32              grid_FPB_nonsig_calib_allfogs_target0.01  0.372119    0.303097  0.119048    0.121769 -0.041808            4             10     0                     0.179565
+33              grid_FPB_nonsig_calib_allfogs_target0.02  0.318093    0.262183  0.143197    0.149320 -0.037557            4              9     1                     0.266846
+34              grid_FPB_nonsig_calib_allfogs_target0.05  0.128382    0.195464  0.232313    0.231633  0.068594            7              4     3                     0.548828
+35               grid_FPB_nonsig_calib_allfogs_target0.1  0.062368    0.145945  0.314286    0.347959  0.070578            7              2     5                     0.179688
+36               grid_FPB_nonsig_calib_allfogs_target0.2  0.027793    0.111656  0.467687    0.530272  0.066468            6              2     6                     0.289062
+37               grid_FPB_nonsig_calib_allfogs_target0.3  0.015487    0.094379  0.612925    0.710544  0.063634            6              2     6                     0.289062
+38               grid_FPB_nonsig_calib_allfogs_target0.5  0.006105    0.074427  0.912585    1.034354  0.055414            6              2     6                     0.289062
+39                 grid_FPB_nonsig_calib_fog0_target0.01  0.336141    0.369669  0.134354    0.077211  0.043793            5              7     2                     0.774414
+40                 grid_FPB_nonsig_calib_fog0_target0.02  0.317152    0.333372  0.143537    0.097959  0.027636            5              7     2                     0.774414
+41                 grid_FPB_nonsig_calib_fog0_target0.05  0.161739    0.251443  0.209864    0.159864  0.077523            8              4     2                     0.387695
+42                  grid_FPB_nonsig_calib_fog0_target0.1  0.094764    0.193288  0.265986    0.235034  0.078940            7              4     3                     0.548828
+43                  grid_FPB_nonsig_calib_fog0_target0.2  0.034636    0.132998  0.424830    0.398980  0.077381            7              2     5                     0.179688
+44                  grid_FPB_nonsig_calib_fog0_target0.3  0.016067    0.108150  0.604762    0.559864  0.069870            6              2     6                     0.289062
+45                  grid_FPB_nonsig_calib_fog0_target0.5  0.005903    0.084167  0.923129    0.843197  0.057965            6              2     6                     0.289062
+46           grid_FPB_unmatched_calib_allfogs_target0.01  0.793254    0.685361  0.009864    0.009864 -0.146825            3             10     1                     0.092285
+47           grid_FPB_unmatched_calib_allfogs_target0.02  0.722657    0.616838  0.019728    0.019728 -0.155754            3             11     0                     0.057373
+48           grid_FPB_unmatched_calib_allfogs_target0.05  0.607749    0.444363  0.050000    0.050000 -0.195578            3             11     0                     0.057373
+49            grid_FPB_unmatched_calib_allfogs_target0.1  0.436815    0.332010  0.100000    0.100000 -0.083759            4             10     0                     0.179565
+50            grid_FPB_unmatched_calib_allfogs_target0.2  0.177378    0.215420  0.200000    0.196599  0.047477            6              4     4                     0.753906
+51            grid_FPB_unmatched_calib_allfogs_target0.3  0.069040    0.163626  0.300000    0.294898  0.080074            7              4     3                     0.548828
+52            grid_FPB_unmatched_calib_allfogs_target0.5  0.024737    0.117530  0.499660    0.492857  0.072137            7              2     5                     0.179688
+53              grid_FPB_unmatched_calib_fog0_target0.01  0.765796    0.702931  0.012245    0.008844 -0.054563            6              6     2                     1.000000
+54              grid_FPB_unmatched_calib_fog0_target0.02  0.728416    0.600290  0.019388    0.022109 -0.178997            3             11     0                     0.057373
+55              grid_FPB_unmatched_calib_fog0_target0.05  0.597415    0.440239  0.052381    0.052721 -0.178430            3             10     1                     0.092285
+56               grid_FPB_unmatched_calib_fog0_target0.1  0.436932    0.342944  0.099660    0.091156 -0.070720            4             10     0                     0.179565
+57               grid_FPB_unmatched_calib_fog0_target0.2  0.192799    0.255950  0.191497    0.155102  0.065051            8              4     2                     0.387695
+58               grid_FPB_unmatched_calib_fog0_target0.3  0.094764    0.203476  0.265986    0.215646  0.085317            7              4     3                     0.548828
+59               grid_FPB_unmatched_calib_fog0_target0.5  0.026967    0.141801  0.476871    0.359184  0.085459            7              2     5                     0.179688
+60                                   LOEO_FPB_target0.01       NaN         NaN       NaN         NaN -0.130244            3              9     2                     0.145996
+61                                   LOEO_FPB_target0.02       NaN         NaN       NaN         NaN -0.157171            3             10     1                     0.092285
+62                                   LOEO_FPB_target0.05       NaN         NaN       NaN         NaN -0.180839            3             10     1                     0.092285
+63                                    LOEO_FPB_target0.1       NaN         NaN       NaN         NaN -0.086451            4             10     0                     0.179565
+64                                    LOEO_FPB_target0.2       NaN         NaN       NaN         NaN  0.041808            6              4     4                     0.753906
+65                                    LOEO_FPB_target0.3       NaN         NaN       NaN         NaN  0.075822            7              4     3                     0.548828
+66                                    LOEO_FPB_target0.5       NaN         NaN       NaN         NaN  0.067744            7              2     5                     0.179688
+{
+ "0.01": [
+  -0.2742382369614512,
+  0.013219246031745797
+ ],
+ "0.02": [
+  -0.2952274659863946,
+  -0.003794642857143038
+ ],
+ "0.05": [
+  -0.3269770408163265,
+  0.04172689909297023
+ ],
+ "0.1": [
+  -0.25227820294784586,
+  0.12632157029478433
+ ],
+ "0.2": [
+  -0.09469600340136056,
+  0.15008857709750567
+ ],
+ "0.3": [
+  -1.4172335600908304e-05,
+  0.14597505668934238
+ ],
+ "0.5": [
+  0.018845663265306123,
+  0.13095592403628117
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "model": "RFDETRLarge(resolution=704), rf-detr-large-2026.pth",
+ "feature": "backbone last 4-D map GAP",
+ "logits": "LWDETR pred_logits (300 queries)",
+ "stop_class_index": 13,
+ "feature_dims": 256,
+ "feature_zero_variance_dims": 0,
+ "frames": 3045,
+ "device": "cpu",
+ "seconds": 413.0,
+ "torch": "2.11.0+cu128",
+ "hook_check_max_abs(sigmoid(top STOP logit) - max STOP box conf)": 0.0143202543258667
+}

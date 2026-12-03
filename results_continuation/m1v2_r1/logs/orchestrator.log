@@ -1,0 +1,34 @@
+[2026-11-19T15:32:28Z] STATUS freeze protocol r1 + D1 frames/GT + D2 encounter list
+[2026-11-19T15:32:28Z] START freeze
+[2026-11-19T15:32:30Z] END freeze rc=0
+[2026-11-19T15:32:30Z] STATUS audit GT recompute, curve-aware geometry, label audit, eligibility, GT-B3, inventory geometry (CPU)
+[2026-11-19T15:32:30Z] START audit
+[2026-11-19T15:33:00Z] END audit rc=0
+[2026-11-19T15:33:00Z] STATUS analysis_preliminary revised gates on existing pilot outputs
+[2026-11-19T15:33:00Z] START analysis_pre
+[2026-11-19T15:33:19Z] END analysis_pre rc=0
+[2026-11-19T15:33:59Z] STATUS d2_stop_gt gpu 0
+[2026-11-19T15:34:00Z] START d2_stop_gt
+[2026-11-19T15:34:18Z] END d2_stop_gt rc=0
+[2026-11-19T15:34:58Z] STATUS rendering A on gpu 0, B on gpu 1 (parallel)
+[2026-11-19T15:34:58Z] START render_A
+[2026-11-19T15:34:58Z] START render_B
+[2026-11-19T16:00:09Z] END render_B rc=0
+[2026-11-19T16:09:06Z] END render_A rc=0
+[2026-11-19T16:09:06Z] STATUS inference D1 lane: ufld, clrnet, laneatt (2 passes, CPU)
+[2026-11-19T16:09:06Z] START d1_ufld_1
+[2026-11-19T16:09:06Z] START d1_clrnet_1
+[2026-11-19T16:09:06Z] START d1_laneatt_1
+[2026-11-19T16:09:14Z] END d1_laneatt_1 rc=0
+[2026-11-19T16:09:15Z] END d1_clrnet_1 rc=0
+[2026-11-19T16:09:19Z] END d1_ufld_1 rc=0
+[2026-11-19T16:09:19Z] START d1_ufld_2
+[2026-11-19T16:09:19Z] START d1_clrnet_2
+[2026-11-19T16:09:19Z] START d1_laneatt_2
+[2026-11-19T16:09:27Z] END d1_laneatt_2 rc=0
+[2026-11-19T16:09:28Z] END d1_clrnet_2 rc=0
+[2026-11-19T16:09:32Z] END d1_ufld_2 rc=0
+[2026-11-19T16:09:32Z] STATUS analysis final revised gates
+[2026-11-19T16:09:32Z] START analysis
+[2026-11-19T16:10:04Z] END analysis rc=0
+[2026-11-19T16:10:04Z] STATUS COMPLETED see results_continuation/m1v2_r1/REMEDIATION_GATES.md

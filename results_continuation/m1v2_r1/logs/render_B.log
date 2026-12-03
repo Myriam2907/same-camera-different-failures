@@ -1,0 +1,15 @@
+[2026-11-19T15:34:58+00:00] session B: 14/14 batches to render on gpu 1
+[2026-11-19T15:36:08+00:00] done stop D2_Town05_j359 fog0 session B: 20 frames, 61 s
+[2026-11-19T15:36:53+00:00] done stop D2_Town05_j359 fog60 session B: 20 frames, 44 s
+[2026-11-19T15:38:16+00:00] done stop D2_Town05_j1930 fog0 session B: 20 frames, 84 s
+[2026-11-19T15:40:02+00:00] done stop D2_Town05_j1930 fog60 session B: 20 frames, 105 s
+[2026-11-19T15:42:40+00:00] done stop D2_Town07_j146 fog0 session B: 20 frames, 158 s
+[2026-11-19T15:44:01+00:00] done stop D2_Town07_j146 fog60 session B: 20 frames, 81 s
+[2026-11-19T15:46:16+00:00] done stop D2_Town07_j260 fog0 session B: 20 frames, 135 s
+[2026-11-19T15:47:59+00:00] done stop D2_Town07_j260 fog60 session B: 20 frames, 103 s
+[2026-11-19T15:50:15+00:00] done stop D2_Town07_j402 fog0 session B: 20 frames, 135 s
+[2026-11-19T15:51:30+00:00] done stop D2_Town07_j402 fog60 session B: 20 frames, 76 s
+[2026-11-19T15:54:17+00:00] done stop D2_Town07_j430 fog0 session B: 20 frames, 167 s
+[2026-11-19T15:56:10+00:00] done stop D2_Town07_j430 fog60 session B: 20 frames, 112 s
+[2026-11-19T15:58:08+00:00] done stop D2_Town07_j907 fog0 session B: 20 frames, 118 s
+[2026-11-19T16:00:05+00:00] done stop D2_Town07_j907 fog60 session B: 20 frames, 117 s

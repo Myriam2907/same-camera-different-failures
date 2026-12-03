@@ -1,0 +1,178 @@
+{
+ "frozen_utc": "2026-11-19T15:32:30+00:00",
+ "version": "r1",
+ "status": "M1 v2 PILOT REMEDIATION r1 (diagnostic; not the evaluation). The original pilot (results_continuation/m1v2, verdict NO-GO) is preserved unchanged and remains the record.",
+ "original_record": "original gates and failures stay as recorded in results_continuation/m1v2/analysis/pilot_gates.json",
+ "original_protocol_sha256": "300ff32f9ffde628b08decabd0437d56b4de6c574bae0fca4fe642bd2e9e40eb",
+ "original_pilot_gates_sha256": "ab5d91bea679b9b1beae74ae843448ce954fde811c3931d834ff21d31c2fffba",
+ "seed": 20261120,
+ "revised_gates": {
+  "PG1r_freeze": "original pilot freeze unchanged (PG1 as before) AND r1 protocol frozen before any r1 render/inference AND the original results_continuation/m1v2 tree is byte-identical (sha256 manifest) to the pre-r1 manifest",
+  "PG2r_render_complete": "original PG2 result carried over; every r1 diagnostic batch present with the planned PNG count; camera position error <= 1e-3 m vs the frozen frame",
+  "PG3r_lane_render_reproducibility": "UNCHANGED G1 pixel rule (p95 over poses of mean |dGrey| A vs B <= 1e-3 at fog 0 and 60), applied to EVERY lane unit individually; no town is excluded a priori. A failing unit is excluded by rule (G1); the gate passes if every unit passes, and each failing unit is listed",
+  "PG4r_lane_gt_consistency": "(a) every lane unit has eligible cells at 9 and 15 m (unchanged); (b) NEW, implemented: GT recomputed from the frozen route CSVs with the frozen gt_table code equals lane_gt.csv (max |d| <= 1e-6 px, identical eligibility); (c) curve-aware width: GT left/right image points back-projected to the plane z = z(GT centre crossing); perpendicular width to the route centreline / lane width within 0.5-1.5 (UNCHANGED bounds) for every eligible cell. The original row-chord ratio is reported alongside, as is the share of cells within 0.95-1.05 (diagnostic only)",
+  "PG5r_lane_label_stability": "UNCHANGED rule (0 flips, or <= 1 if >= 100 eligible cells), every lane unit individually, frozen labels; flips under the curve-aware label reported alongside",
+  "PG6r_lane_model_sanity": "frozen lane_eval GATE, ALL thresholds UNCHANGED (availability >= 0.90, centre MAE < trivial x=640 MAE, |bias| <= 10 % GT width, corr(left), corr(right) > 0, straddle >= 0.95, width MAE <= 15 %, width CV <= 0.10), evaluated on independent OFFSET-POSE renders (D1) of the straight unit, 9 m row, clear, all 3 models. Rationale: on centreline poses GT is constant at x = 640 (std 1.6e-4 px), so the trivial-baseline and correlation criteria are undefined, not failed. D1 curve unit informational",
+  "PG7r_positivity": "informational: model-free GT-B3 (GT boundaries at the 9/15 m rows extrapolated linearly in row to 25 m) corridor-correct share at 25 m on clear curve units; model-based B3 (original PG7) reported alongside",
+  "PG8r_stop_gt_quality": "UNCHANGED pooled rule AND per encounter: median semantic coverage >= 0.2, >= 90 % of eligible boxes with coverage > 0, ego sign <= 5 m from the matched STOP actor",
+  "PG9r_inference": "UNCHANGED (all 5 models, two passes byte-identical) AND D1 lane inference two passes byte-identical",
+  "SG1_stop_pixel": "NEW, per STOP encounter: SG1g = p95 over eligible poses of whole-frame mean |dGrey| (A vs B) <= 1e-3 at fog 0 and 60 (= G1 rule); SG1r = same statistic inside the ego-sign ROI (projected ego box scaled x2 about its centre, at least 32 x 32 px, clipped to the image) <= 1e-3 at fog 0 and 60",
+  "SG2_stop_label_stability": "NEW, per encounter x detector (YOLO, RF-DETR) x fog (0, 60) x operating point (original, fpb_0.05): A-vs-B flips of the per-pose miss label AND of the per-pose spurious label each 0, or <= 1 if >= 100 eligible poses (same G1 rule as lanes)",
+  "SG3_stop_gt": "NEW, per encounter: PG8r per-encounter criteria",
+  "STOP_encounter_class": "PRIMARY = SG1g AND SG2 AND SG3; ROI_ONLY = SG1r AND SG2 AND SG3 but NOT SG1g -> reported only in a pre-declared render-unstable sensitivity analysis, never pooled with PRIMARY; EXCLUDED otherwise (published). Every encounter (incl. Town07) is classified individually; no town excluded a priori. D2 encounters get a provisional pixel class (SG1g/SG1r + SG3 only); SG2 is applied blind in the full run"
+ },
+ "label_audit": {
+  "frozen_label": "err_row = |(L+R)/2 - gt_x| * m_per_px (along the image row); valid = row width 0.5-1.5 x GT row width and L < gt_x < R; fail = NOT(available AND valid AND err <= 0.30 m)",
+  "curve_aware_label": "predicted L and R image points back-projected to the plane z = z(GT crossing); err_perp = |mean signed perpendicular offset of L and R from the route centreline|; valid_perp = perpendicular width 0.5-1.5 x lane width and lateral(L) < 0 < lateral(R); same 0.30 m threshold",
+  "use_in_r1": "audit only (flip counts, per unit/target/heading); the label for the full run is decided in the r1 report and frozen in the full-run protocol, never chosen from evaluation-route outcomes"
+ },
+ "route_selection_policy_proposal": {
+  "inputs": "offline OpenDRIVE GT geometry of inventory routes (no rendering, no model outputs) + pilot units (excluded from evaluation) for calibration only",
+  "rows": "per-pose GT rows: for each pose and target, the integer image row nearest the projection of the first centreline point at camera range = target (replaces fixed per-route rows, which lose E4 on curves/hills); model x is read at that row from each model's lane curve",
+  "R1_far_coverage": "eligible (E1-E4) on >= 80 % of poses at each of 9, 15, 21, 25 m; 30/35 m shares reported (secondary rows)",
+  "R2_positivity_curve_tiers": "model-free GT-B3 fails (|err| > 0.30 m or invalid) at 25 m on >= 50 % of eligible poses",
+  "R3_floor_guard": "median |heading_rel| at the 25 m crossing <= H_max, H_max = the upper edge of the largest 10-deg bin up to which pooled clear-weather (fog 0, session A) 25 m correctness on PILOT units is >= 50 % for >= 2 of 3 models (curve-aware label); computed in r1 from pilot data only, reported with its n",
+  "R4_junction_tier": "junction-approach routes: R1 at 9 and 15 m only (far targets fall in the junction by design)"
+ },
+ "diagnostics": {
+  "D1_offset_pose_lane": {
+   "units": [
+    "P_straight_Town06",
+    "P_curve_Town04"
+   ],
+   "poses": "original LANE_POSES (50)",
+   "lateral_m": "U(-0.8, 0.8)",
+   "yaw_deg": "U(-3.0, 3.0)",
+   "fog": [
+    0
+   ],
+   "session": [
+    "A"
+   ],
+   "render": "frozen P1 run_batch",
+   "inference": "UFLD/CLRNet/LaneATT frozen wrappers, CPU, 2 passes",
+   "renders": 100,
+   "purpose": "PG6r only"
+  },
+  "D2_stop_pixel_screen": {
+   "encounters": [
+    {
+     "unit": "D2_Town05_j359",
+     "kind": "stop",
+     "town": "Town05",
+     "junction_id": 359,
+     "stop_id": 531,
+     "stop_xy": [
+      142.19,
+      1.48
+     ],
+     "offline_free_approach_m": 28.0,
+     "offline_marked_frac": 1.0
+    },
+    {
+     "unit": "D2_Town05_j1930",
+     "kind": "stop",
+     "town": "Town05",
+     "junction_id": 1930,
+     "stop_id": 530,
+     "stop_xy": [
+      -275.07,
+      -15.11
+     ],
+     "offline_free_approach_m": 60.0,
+     "offline_marked_frac": 1.0
+    },
+    {
+     "unit": "D2_Town07_j146",
+     "kind": "stop",
+     "town": "Town07",
+     "junction_id": 146,
+     "stop_id": 761,
+     "stop_xy": [
+      -203.22,
+      39.06
+     ],
+     "offline_free_approach_m": 60.0,
+     "offline_marked_frac": 1.0
+    },
+    {
+     "unit": "D2_Town07_j260",
+     "kind": "stop",
+     "town": "Town07",
+     "junction_id": 260,
+     "stop_id": 754,
+     "stop_xy": [
+      -15.41,
+      61.38
+     ],
+     "offline_free_approach_m": 60.0,
+     "offline_marked_frac": 1.0
+    },
+    {
+     "unit": "D2_Town07_j402",
+     "kind": "stop",
+     "town": "Town07",
+     "junction_id": 402,
+     "stop_id": 750,
+     "stop_xy": [
+      -14.3,
+      -62.76
+     ],
+     "offline_free_approach_m": 60.0,
+     "offline_marked_frac": 0.0
+    },
+    {
+     "unit": "D2_Town07_j430",
+     "kind": "stop",
+     "town": "Town07",
+     "junction_id": 430,
+     "stop_id": 759,
+     "stop_xy": [
+      -201.59,
+      -47.34
+     ],
+     "offline_free_approach_m": 60.0,
+     "offline_marked_frac": 1.0
+    },
+    {
+     "unit": "D2_Town07_j907",
+     "kind": "stop",
+     "town": "Town07",
+     "junction_id": 907,
+     "stop_id": 747,
+     "stop_xy": [
+      -111.2,
+      -33.04
+     ],
+     "offline_free_approach_m": 30.0,
+     "offline_marked_frac": 0.0
+    }
+   ],
+   "selection": "per non-development, non-pilot junction: the STOP approach with the longest offline junction-free approach, then highest marked fraction, then lowest stop_id",
+   "gt": "same online procedure as the pilot stop_gt stage (ego box, other signs, eligibility)",
+   "poses": "20 evenly spaced (index linspace) over eligible poses",
+   "fogs": [
+    0,
+    60
+   ],
+   "sessions": [
+    "A",
+    "B"
+   ],
+   "semantic": "session A fog 0",
+   "outputs": "SG1g/SG1r and SG3 coverage only. NO detector inference on D2 (these junctions are STOP evaluation encounters; SG2 is applied blind in the full run)",
+   "renders_max": 700
+  }
+ },
+ "gpu_policy": "CARLA starts only on a GPU idle for 3 consecutive checks 20 s apart (util < 10 %, > 20 GB free); waits otherwise; other users' processes are never touched",
+ "code_sha256": {
+  "analyze_r1.py": "06395e06a7483d2183b4cfeb42fcbace9523552c7eb23d7944a20c0bb2c13197",
+  "audit_r1.py": "7703d2aa4a2e09e24cb017ca9fc0a8a88dcb35210acb17825431dc931d4c27d3",
+  "carla_r1.py": "a88860ad78d3be1c1b4c7405e4646745be6012a3f6108cf063068eef2293fc8d",
+  "freeze_r1.py": "6a55f289553caeca6e36df363aee891c7bf6db5792dcc564228e15f98825cc40",
+  "geom_r1.py": "f3db3203258021c0e3b1de7acc76cfe9bae3fc92b897b8f3e040b367a5aef3d2",
+  "infer_lane_r1.py": "08af4e9163cb854ce6c57a994411a8bf3ccae71296d0dbc5e3010b1facc8b307",
+  "r1_common.py": "571efeeaf1fc6a9cf02048e5c9a97098a3553607cbafa8bbf397438e7857e8fb",
+  "run_r1.sh": "4bb897b141a941b8dd028b887cc10b2d0c6d722f5b14a6fef423fa43cc2caad7"
+ }
+}

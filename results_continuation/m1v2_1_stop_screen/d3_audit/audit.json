@@ -1,0 +1,72 @@
+{
+ "utc": "2026-11-19T22:49:13+00:00",
+ "frozen_SG4b_text": "trigger waypoint road/lane == route's last pre-junction road/lane (sign governs the ego lane)",
+ "diff_lines_changed": 13,
+ "changed_encounters": [
+  {
+   "unit": "D2_Town05_j359",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "PRIMARY_CANDIDATE",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "PRIMARY_CANDIDATE",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "PRIMARY_CANDIDATE",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "ALT_Town05_j1930_s557",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "EXCLUDED",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "ALT_Town05_j1930_s559",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "EXCLUDED",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "ALT_Town07_j146_s745",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "EXCLUDED",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  },
+  {
+   "unit": "ALT_Town07_j430_s758",
+   "class_preD3": "EXCLUDED",
+   "class_postD3": "EXCLUDED",
+   "SG4b_lane_preD3": false,
+   "SG4b_lane_postD3": true
+  }
+ ],
+ "positive": {
+  "n": 12,
+  "all_on_trigger_chain": true,
+  "all_heading_ok": true,
+  "all_reverse_walk_ok": true,
+  "postD3_pass": 12,
+  "preD3_pass": 5,
+  "postD3_agrees_with_independent": true
+ },
+ "negative": {
+  "n_other_triggers": 54,
+  "n_distinct_lane": 54,
+  "postD3_false_accepts_distinct_lane": 0,
+  "preD3_false_accepts_distinct_lane": 2,
+  "n_same_lane_as_true_trigger": 0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "frames": 3045,
+ "frameset": "full",
+ "S1": {
+  "ckpt": "/home/user1/Do_with_collected_data/third_party/lane_weights/clrnet_r18/culane_r18.pth",
+  "sha256": "042f0a1e8d5f1cdfcf97b21b93c6f40d3d67cdeb682a5fcf80e49e65af887322",
+  "sha_ok": true,
+  "n_ckpt_keys": 201,
+  "missing": [
+   "heads.sample_x_indexs",
+   "heads.prior_feat_ys",
+   "heads.prior_ys",
+   "heads.criterion.weight"
+  ],
+  "unexpected": [],
+  "ckpt_other_fields": [],
+  "missing_allowed_init_buffers": [
+   "heads.criterion.weight",
+   "heads.prior_feat_ys",
+   "heads.prior_ys",
+   "heads.sample_x_indexs"
+  ],
+  "S1_pass": true
+ },
+ "torch": "2.1.2+cu121",
+ "cuda": "12.1",
+ "device": "cpu",
+ "nms": "cpu_port",
+ "sec_per_frame_median": 0.048054128885269165,
+ "utc": "2026-11-18T22:25:17.783015+00:00"
+}

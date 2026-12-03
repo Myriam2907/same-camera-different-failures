@@ -1,0 +1,156 @@
+{
+  "started_utc": "2026-11-17T20:06:40.932338+00:00",
+  "stage": "all",
+  "git_commit": "97cfe8c98e8bf21dff59ccc1fb4e1ab4296e64d5",
+  "command": "python -m continuation.stop_eval.run_stop_reeval --stage all --run server_v2_sens_aspect",
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "config": {
+    "SEVERITIES": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "TRIALS": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "IOU_THRESHOLD": 0.5,
+    "CALIBRATION_SOURCES": {
+      "yolo": "results/sign_yolo_iou/clear_drift",
+      "rfdetr": "results/sign_rfdetr_iou/clear_drift"
+    },
+    "EVAL_DIRS": {
+      "hsv": "results/final/stop_hsv",
+      "template": "results/final/stop_template",
+      "yolo": "results/final/stop_yolo",
+      "rfdetr": "results/final/stop_rfdetr"
+    },
+    "LABELS": {
+      "hsv": "HSV",
+      "template": "Template",
+      "yolo": "YOLO26s",
+      "rfdetr": "RF-DETR-L"
+    },
+    "DEEP": [
+      "yolo",
+      "rfdetr"
+    ],
+    "CLASSICAL": [
+      "hsv",
+      "template"
+    ],
+    "ORIGINAL_THRESHOLDS": {
+      "yolo": 0.041,
+      "rfdetr": 0.043
+    },
+    "SCORE_FLOOR": {
+      "yolo": 0.001,
+      "rfdetr": 0.02
+    },
+    "SWEEP_STEP": 0.001,
+    "SWEEP_MAX": 0.95,
+    "FP_BUDGETS": [
+      0.01,
+      0.05,
+      0.1,
+      0.5
+    ],
+    "MATCHED_RECALLS": [
+      0.5,
+      0.6,
+      0.7
+    ],
+    "SUSTAINED_PRIMARY": {
+      "window_m": 2.0,
+      "min_fraction": 0.8
+    },
+    "SUSTAINED_GRID": [
+      {
+        "window_m": 2.0,
+        "min_fraction": 0.8
+      },
+      {
+        "window_m": 2.0,
+        "min_fraction": 1.0
+      },
+      {
+        "window_m": 5.0,
+        "min_fraction": 0.8
+      },
+      {
+        "window_m": 5.0,
+        "min_fraction": 1.0
+      }
+    ],
+    "PERSISTENCE_PRIMARY": {
+      "window_m": 2.0,
+      "min_hits": 2,
+      "centre_gate": 1.5,
+      "size_ratio": 2.0
+    },
+    "PERSISTENCE_GRID": [
+      {
+        "window_m": 1.0,
+        "min_hits": 1,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      },
+      {
+        "window_m": 1.0,
+        "min_hits": 2,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      },
+      {
+        "window_m": 2.0,
+        "min_hits": 1,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      },
+      {
+        "window_m": 2.0,
+        "min_hits": 2,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      },
+      {
+        "window_m": 3.0,
+        "min_hits": 1,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      },
+      {
+        "window_m": 3.0,
+        "min_hits": 2,
+        "centre_gate": 1.5,
+        "size_ratio": 2.0
+      }
+    ],
+    "DISTANCE_BIN_EDGES": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65
+    ]
+  },
+  "finished_utc": "2026-11-17T20:07:01.121015+00:00"
+}

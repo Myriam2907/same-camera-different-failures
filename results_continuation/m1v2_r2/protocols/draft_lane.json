@@ -1,0 +1,359 @@
+{
+ "name": "M1 v2.1-Lane (confirmatory)",
+ "status": "DRAFT",
+ "utc": "2026-11-19T22:42:16+00:00",
+ "supersedes": "M1 v2 pilot design (results_continuation/m1v2_design/M1V2_DESIGN.md); pilot NO-GO and r1 NO-GO preserved",
+ "routes": {
+  "evaluation": [
+   {
+    "route": "I046_Town04_curve",
+    "tier": "curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 60,
+    "outband_far_cells_21_30": 90,
+    "disc_cells_25": 5,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I007_Town03_curve",
+    "tier": "curve",
+    "town": "Town03",
+    "inband_far_cells_21_30": 0,
+    "outband_far_cells_21_30": 150,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I049_Town04_curve",
+    "tier": "curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 100,
+    "outband_far_cells_21_30": 50,
+    "disc_cells_25": 50,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I045_Town04_curve",
+    "tier": "curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 50,
+    "outband_far_cells_21_30": 100,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I089_Town05_curve",
+    "tier": "curve",
+    "town": "Town05",
+    "inband_far_cells_21_30": 0,
+    "outband_far_cells_21_30": 150,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I086_Town05_curve",
+    "tier": "curve",
+    "town": "Town05",
+    "inband_far_cells_21_30": 33,
+    "outband_far_cells_21_30": 117,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I132_Town06_curve",
+    "tier": "curve",
+    "town": "Town06",
+    "inband_far_cells_21_30": 15,
+    "outband_far_cells_21_30": 135,
+    "disc_cells_25": 3,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I093_Town05_curve",
+    "tier": "curve",
+    "town": "Town05",
+    "inband_far_cells_21_30": 24,
+    "outband_far_cells_21_30": 126,
+    "disc_cells_25": 2,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I050_Town04_curve",
+    "tier": "curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 50,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I087_Town05_curve",
+    "tier": "curve",
+    "town": "Town05",
+    "inband_far_cells_21_30": 63,
+    "outband_far_cells_21_30": 87,
+    "disc_cells_25": 2,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I009_Town03_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town03",
+    "inband_far_cells_21_30": 41,
+    "outband_far_cells_21_30": 109,
+    "disc_cells_25": 2,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I057_Town04_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 0,
+    "outband_far_cells_21_30": 150,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I098_Town05_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town05",
+    "inband_far_cells_21_30": 0,
+    "outband_far_cells_21_30": 150,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I052_Town04_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 12,
+    "outband_far_cells_21_30": 119,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I138_Town06_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town06",
+    "inband_far_cells_21_30": 68,
+    "outband_far_cells_21_30": 82,
+    "disc_cells_25": 10,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I174_Town10HD_strong_curve",
+    "tier": "strong_curve",
+    "town": "Town10HD",
+    "inband_far_cells_21_30": 50,
+    "outband_far_cells_21_30": 100,
+    "disc_cells_25": 6,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I102_Town05_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town05",
+    "inband_far_cells_21_30": 107,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I018_Town03_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town03",
+    "inband_far_cells_21_30": 143,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I147_Town06_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town06",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I072_Town04_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town04",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 50,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I165_Town07_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town07",
+    "inband_far_cells_21_30": 54,
+    "outband_far_cells_21_30": 87,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I140_Town06_junction_approach",
+    "tier": "junction_approach",
+    "town": "Town06",
+    "inband_far_cells_21_30": 139,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I003_Town03_mild_curve",
+    "tier": "mild_curve",
+    "town": "Town03",
+    "inband_far_cells_21_30": 132,
+    "outband_far_cells_21_30": 18,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I035_Town04_mild_curve",
+    "tier": "mild_curve",
+    "town": "Town04",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": false
+   },
+   {
+    "route": "I117_Town06_straight",
+    "tier": "straight",
+    "town": "Town06",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": true
+   },
+   {
+    "route": "I116_Town06_straight",
+    "tier": "straight",
+    "town": "Town06",
+    "inband_far_cells_21_30": 150,
+    "outband_far_cells_21_30": 0,
+    "disc_cells_25": 0,
+    "near_m1v1_route": true
+   }
+  ],
+  "calibration": [
+   {
+    "route": "I032_Town04_mild_curve",
+    "tier": "mild_curve",
+    "town": "Town04"
+   },
+   {
+    "route": "I126_Town06_mild_curve",
+    "tier": "mild_curve",
+    "town": "Town06"
+   }
+  ],
+  "primary_analysis_routes": [
+   "I046_Town04_curve",
+   "I049_Town04_curve",
+   "I045_Town04_curve",
+   "I086_Town05_curve",
+   "I132_Town06_curve",
+   "I093_Town05_curve",
+   "I050_Town04_curve",
+   "I087_Town05_curve",
+   "I009_Town03_strong_curve",
+   "I052_Town04_strong_curve",
+   "I138_Town06_strong_curve",
+   "I174_Town10HD_strong_curve",
+   "I102_Town05_junction_approach",
+   "I018_Town03_junction_approach",
+   "I147_Town06_junction_approach",
+   "I072_Town04_junction_approach",
+   "I165_Town07_junction_approach",
+   "I140_Town06_junction_approach",
+   "I003_Town03_mild_curve",
+   "I035_Town04_mild_curve",
+   "I117_Town06_straight",
+   "I116_Town06_straight"
+  ],
+  "selection": "continuation/m1v2_r2/design_r2_lane.py (geometry only, seeded 20261121); G1 + reserve replacement: analyze_r2_lane.py",
+  "g1_screen": "done in r2 (results_continuation/m1v2_r2/analysis/lane_g1_*); adopted as the protocol G1"
+ },
+ "acquisition": {
+  "fogs": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90
+  ],
+  "poses_per_route": 50,
+  "pose_spacing_m": 1.0,
+  "session_A": "all fogs",
+  "session_B_repeat_fogs": [
+   0,
+   60
+  ],
+  "render": "P1 (settle 60, warm-up 60, wind 0, ClearNoon + fog) + role_name=hero",
+  "gpu_policy": "only GPUs idle for 3 checks (util < 10 %, > 20 GB free); sessions A/B on opposite GPUs; never preempt other users"
+ },
+ "models": [
+  "UFLD-v2 (L1 decode)",
+  "CLRNet R18",
+  "LaneATT R18"
+ ],
+ "labels": {
+  "rows": "per-pose GT rows at 9/15/21/25/30/35 m (r1 fix)",
+  "eligibility": "E1-E4 (r1)",
+  "error": "curve-aware perpendicular lateral error on the local sloped road plane (primary); frozen row-scaled label = sensitivity",
+  "tau_m": {
+   "primary": 0.3,
+   "sensitivity": [
+    0.15,
+    0.5
+   ]
+  },
+  "cell_strata": "in-band |heading_rel| <= 10 deg vs out-of-band (GT geometry); GT-B3 fail at 25 m (positivity)"
+ },
+ "hypotheses": {
+  "H-L1 (per model, 3 tests, Holm)": "on in-band eligible cells at 21/25/30 m, route-level correctness at fog 0 exceeds the mean over fog 60/75/90 (fog-induced far-lane loss generalises beyond the single \u00a75 route)",
+  "H-L2 (2 tests, Holm)": "the H-L1 fog loss of UFLD-v2 exceeds that of CLRNet and of LaneATT (model-specific loss seen on the \u00a75 straight route)",
+  "unit": "route (n = primary_analysis_routes); test: one-sided exact sign-flip permutation test on route-level differences; alpha 0.05 after Holm within each family",
+  "effect_sizes": "mean route-level difference with route-cluster bootstrap 95 % CI (B = 10,000) and town-cluster bootstrap 95 % CI; leave-one-town-out direction check reported"
+ },
+ "secondary_descriptive": [
+  "per-tier results (curve, strong curve, junction, mild, straight)",
+  "out-of-band curvature floor (clear-weather correctness on |heading| > 10 deg cells; pilot: 0-14 %)",
+  "discriminative cells (in-band AND GT-B3 fails) - only 4 evaluation routes have >= 10; descriptive",
+  "Q2 junction phantom outputs",
+  "Q3 monitoring within fog x distance x band strata (exploratory; support >= 30/30)"
+ ],
+ "gates": {
+  "L-G0 freeze": "this file + code sha256 frozen before acquisition",
+  "L-G1 stability screen": "done in r2 (pixel); result recorded",
+  "L-G2 completeness": "every batch decoded, frame count and camera pose verified (< 1 cm)",
+  "L-G3 per-route repeat stability": "session B at fog 0/60: pixel p95 <= 1e-3 AND per model label flips <= 1 % of eligible cells and <= 5 % of failure cells; failing route excluded by rule",
+  "L-G4 inference reproducibility": "two passes byte-identical per model",
+  "L-G5 model sanity": "PG6r criteria on calibration routes (clear, offset-free); a failing model is excluded from H-L1/H-L2",
+  "L-G6 support": "confirmatory analysis only if >= 12 primary routes from >= 4 towns remain after L-G3",
+  "L-G7 leakage": "monitor normalisation / thresholds from calibration routes' clear frames only"
+ },
+ "stopping_rules": [
+  "L-G2 or L-G4 failure: stop, fix pipeline, never overwrite",
+  "> 25 % of routes fail L-G3: stop; all lane results descriptive",
+  "L-G6 not met: no confirmatory claim; descriptive report only",
+  "no interim looks at correctness before all renders and both inference passes complete"
+ ],
+ "power_statement": "route-level sign-flip test with n = 22 routes: smallest attainable one-sided p = 2^-22; only consistent directions across routes can be confirmed; town-level uncertainty uses 6 towns (wide intervals)",
+ "budget": {
+  "routes": 28,
+  "renders": 12600,
+  "storage_gb": 11.0,
+  "measured_s_per_frame_small_maps": 3.02,
+  "gpu_hours": 10.6,
+  "wall_hours_2_gpus": 5.3,
+  "cpu_inference": "3 models x 2 passes on CPU"
+ }
+}

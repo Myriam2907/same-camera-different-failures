@@ -1,0 +1,1056 @@
+{
+ "utc": "2026-11-22T21:20:21+00:00",
+ "analysis_plan_sha256": "54daab10373b4cb61727b1ec2d9d52ee923f260525b7e7d31eb22a52e093b828",
+ "code_sha_ok": {
+  "analyze_stop_v21a.py": true
+ },
+ "thresholds": {
+  "yolo": {
+   "original": 0.041,
+   "fpb_0.05": 0.034
+  },
+  "rfdetr": {
+   "original": 0.043,
+   "fpb_0.05": 0.292
+  }
+ },
+ "inference_identity": {
+  "yolo": {
+   "pass1_pass2_identical": true
+  },
+  "rfdetr": {
+   "pass1_pass2_identical": true
+  },
+  "hsv": {
+   "pass1_pass2_identical": true
+  }
+ },
+ "SG2": {
+  "per_unit_pass": {
+   "ALT_Town05_j1930_s533": true,
+   "D2_Town05_j359": true,
+   "D2_Town07_j260": true,
+   "D2_Town07_j402": true,
+   "LM_Town12_j15186": false,
+   "LM_Town12_j15988": true,
+   "LM_Town12_j5463": true,
+   "LM_Town12_j7847": true,
+   "LM_Town12_j7964": true,
+   "LM_Town12_j8125": true,
+   "LM_Town13_j11100": true,
+   "LM_Town13_j12673": true,
+   "LM_Town13_j14758": false,
+   "LM_Town13_j16147": true,
+   "LM_Town13_j19359": true,
+   "LM_Town15_j1052": true
+  },
+  "failing_units": [
+   "LM_Town12_j15186",
+   "LM_Town13_j14758"
+  ],
+  "fail_share_of_16": 0.125,
+  "stopping_rule_gt25pct_triggered": false,
+  "sensitivity_r1_code_failing_units": [
+   "D2_Town05_j359",
+   "LM_Town12_j15186",
+   "LM_Town12_j5463",
+   "LM_Town13_j11100",
+   "LM_Town13_j12673",
+   "LM_Town13_j14758",
+   "LM_Town13_j16147",
+   "LM_Town13_j19359"
+  ],
+  "hsv_flips_descriptive": [
+   {
+    "unit": "ALT_Town05_j1930_s533",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "ALT_Town05_j1930_s533",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "ALT_Town05_j1930_s533",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "ALT_Town05_j1930_s533",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town05_j359",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town05_j359",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town05_j359",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town05_j359",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j260",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j260",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j260",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j260",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j402",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j402",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j402",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "D2_Town07_j402",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j15186",
+    "fog": 0,
+    "label": "miss",
+    "flips": 1
+   },
+   {
+    "unit": "LM_Town12_j15186",
+    "fog": 0,
+    "label": "spur",
+    "flips": 8
+   },
+   {
+    "unit": "LM_Town12_j15186",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j15186",
+    "fog": 60,
+    "label": "spur",
+    "flips": 1
+   },
+   {
+    "unit": "LM_Town12_j15988",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j15988",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j15988",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j15988",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j5463",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j5463",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j5463",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j5463",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7847",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7847",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7847",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7847",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7964",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7964",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7964",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j7964",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j8125",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j8125",
+    "fog": 0,
+    "label": "spur",
+    "flips": 1
+   },
+   {
+    "unit": "LM_Town12_j8125",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town12_j8125",
+    "fog": 60,
+    "label": "spur",
+    "flips": 1
+   },
+   {
+    "unit": "LM_Town13_j11100",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j11100",
+    "fog": 0,
+    "label": "spur",
+    "flips": 4
+   },
+   {
+    "unit": "LM_Town13_j11100",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j11100",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j12673",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j12673",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j12673",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j12673",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j14758",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j14758",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j14758",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j14758",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j16147",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j16147",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j16147",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j16147",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j19359",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j19359",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j19359",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town13_j19359",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town15_j1052",
+    "fog": 0,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town15_j1052",
+    "fog": 0,
+    "label": "spur",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town15_j1052",
+    "fog": 60,
+    "label": "miss",
+    "flips": 0
+   },
+   {
+    "unit": "LM_Town15_j1052",
+    "fog": 60,
+    "label": "spur",
+    "flips": 0
+   }
+  ],
+  "units_evaluated": 16,
+  "units_expected": 16
+ },
+ "after_SG2": {
+  "encounters": [
+   "ALT_Town05_j1930_s533",
+   "D2_Town05_j359",
+   "D2_Town07_j260",
+   "D2_Town07_j402",
+   "LM_Town12_j15988",
+   "LM_Town12_j5463",
+   "LM_Town12_j7847",
+   "LM_Town12_j7964",
+   "LM_Town12_j8125",
+   "LM_Town13_j11100",
+   "LM_Town13_j12673",
+   "LM_Town13_j16147",
+   "LM_Town13_j19359",
+   "LM_Town15_j1052"
+  ],
+  "n": 14,
+  "n_primary": 11,
+  "n_roi_only": 3,
+  "towns": [
+   "Town05",
+   "Town07",
+   "Town12",
+   "Town13",
+   "Town15"
+  ],
+  "n_towns": 5
+ },
+ "confirmatory_allowed": true,
+ "hypotheses_primary_op": "fpb_0.05",
+ "hypotheses": {
+  "H-S1": {
+   "statistic": "per encounter RF-DETR minus YOLO 25-40 m miss rate (mean over 7 fogs); positive = YOLO lower",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.7143
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.2024
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.1429
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0714
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.5179
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.4107
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.4643
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "encounters_without_25_40m_poses": [],
+   "n_nonzero": 11,
+   "n_positive": 10,
+   "n_negative": 1,
+   "n_ties": 3,
+   "p_two_sided": 0.01171875,
+   "mean_diff": 0.19217687074829934,
+   "median_diff": 0.1111111111111111,
+   "boot_ci95_mean_diff": [
+    0.09565972222222222,
+    0.2970556972789115
+   ],
+   "p_holm": 0.046875,
+   "reject_at_0.05": true
+  },
+  "H-S2_yolo": {
+   "statistic": "per encounter mean(fog 60/75/90) minus fog-0 25-40 m miss rate; positive = more misses in fog",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.5417
+    },
+    "D2_Town05_j359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.25
+    },
+    "D2_Town07_j260": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0741
+    },
+    "D2_Town07_j402": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.037
+    },
+    "LM_Town12_j15988": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j5463": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7847": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7964": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j8125": {
+     "fog0": 0.125,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j11100": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j12673": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j16147": {
+     "fog0": 0.125,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j19359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town15_j1052": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    }
+   },
+   "n_nonzero": 6,
+   "n_positive": 4,
+   "n_negative": 2,
+   "n_ties": 8,
+   "p_two_sided": 0.6875,
+   "mean_diff": 0.04662698412698412,
+   "median_diff": 0.0,
+   "boot_ci95_mean_diff": [
+    -0.02414021164021164,
+    0.14186507936507936
+   ],
+   "p_holm": 1.0,
+   "reject_at_0.05": false
+  },
+  "H-S2_rfdetr": {
+   "statistic": "per encounter mean(fog 60/75/90) minus fog-0 25-40 m miss rate; positive = more misses in fog",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "fog0": 0.375,
+     "fog_hi_mean": 0.9167
+    },
+    "D2_Town05_j359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.4722
+    },
+    "D2_Town07_j260": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.5185
+    },
+    "D2_Town07_j402": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.3333
+    },
+    "LM_Town12_j15988": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.125
+    },
+    "LM_Town12_j5463": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7847": {
+     "fog0": 0.125,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7964": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j8125": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j11100": {
+     "fog0": 0.75,
+     "fog_hi_mean": 0.375
+    },
+    "LM_Town13_j12673": {
+     "fog0": 0.5,
+     "fog_hi_mean": 0.125
+    },
+    "LM_Town13_j16147": {
+     "fog0": 0.75,
+     "fog_hi_mean": 0.2917
+    },
+    "LM_Town13_j19359": {
+     "fog0": 0.25,
+     "fog_hi_mean": 0.5417
+    },
+    "LM_Town15_j1052": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    }
+   },
+   "n_nonzero": 10,
+   "n_positive": 6,
+   "n_negative": 4,
+   "n_ties": 4,
+   "p_two_sided": 0.75390625,
+   "mean_diff": 0.06779100529100529,
+   "median_diff": 0.0,
+   "boot_ci95_mean_diff": [
+    -0.10416666666666666,
+    0.23379629629629625
+   ],
+   "p_holm": 1.0,
+   "reject_at_0.05": false
+  },
+  "H-S3": {
+   "statistic": "per PRIMARY encounter with >= 5 spurious detector-frames: share of spurious boxes on ego-irrelevant signage minus 0.5",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "spur_frames": 0.0,
+     "n_spur": 0.0,
+     "n_sig": 0.0,
+     "share_signage": NaN
+    },
+    "D2_Town05_j359": {
+     "spur_frames": 3.0,
+     "n_spur": 3.0,
+     "n_sig": 0.0,
+     "share_signage": 0.0
+    },
+    "D2_Town07_j260": {
+     "spur_frames": 73.0,
+     "n_spur": 85.0,
+     "n_sig": 84.0,
+     "share_signage": 0.9882
+    },
+    "D2_Town07_j402": {
+     "spur_frames": 94.0,
+     "n_spur": 102.0,
+     "n_sig": 101.0,
+     "share_signage": 0.9902
+    },
+    "LM_Town12_j15988": {
+     "spur_frames": 187.0,
+     "n_spur": 321.0,
+     "n_sig": 54.0,
+     "share_signage": 0.1682
+    },
+    "LM_Town12_j5463": {
+     "spur_frames": 103.0,
+     "n_spur": 137.0,
+     "n_sig": 113.0,
+     "share_signage": 0.8248
+    },
+    "LM_Town12_j7847": {
+     "spur_frames": 68.0,
+     "n_spur": 111.0,
+     "n_sig": 111.0,
+     "share_signage": 1.0
+    },
+    "LM_Town12_j7964": {
+     "spur_frames": 85.0,
+     "n_spur": 152.0,
+     "n_sig": 129.0,
+     "share_signage": 0.8487
+    },
+    "LM_Town12_j8125": {
+     "spur_frames": 127.0,
+     "n_spur": 187.0,
+     "n_sig": 180.0,
+     "share_signage": 0.9626
+    },
+    "LM_Town13_j11100": {
+     "spur_frames": 66.0,
+     "n_spur": 80.0,
+     "n_sig": 80.0,
+     "share_signage": 1.0
+    },
+    "LM_Town13_j16147": {
+     "spur_frames": 49.0,
+     "n_spur": 103.0,
+     "n_sig": 69.0,
+     "share_signage": 0.6699
+    }
+   },
+   "qualifying_encounters": [
+    "D2_Town07_j260",
+    "D2_Town07_j402",
+    "LM_Town12_j15988",
+    "LM_Town12_j5463",
+    "LM_Town12_j7847",
+    "LM_Town12_j7964",
+    "LM_Town12_j8125",
+    "LM_Town13_j11100",
+    "LM_Town13_j16147"
+   ],
+   "n_nonzero": 9,
+   "n_positive": 8,
+   "n_negative": 1,
+   "n_ties": 0,
+   "p_two_sided": 0.0390625,
+   "median_share": 0.9625668449197861,
+   "boot_ci95_mean_share": [
+    0.6399596513610938,
+    0.9613302978391479
+   ],
+   "p_holm": 0.1171875,
+   "reject_at_0.05": false
+  }
+ },
+ "secondary_original_op_descriptive": {
+  "H-S1": {
+   "statistic": "per encounter RF-DETR minus YOLO 25-40 m miss rate (mean over 7 fogs); positive = YOLO lower",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.3036
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1111
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.0357
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.0536
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0893
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "encounters_without_25_40m_poses": [],
+   "n_nonzero": 8,
+   "n_positive": 6,
+   "n_negative": 2,
+   "n_ties": 6,
+   "p_two_sided": 0.2890625,
+   "mean_diff": 0.008219954648526075,
+   "median_diff": 0.0,
+   "boot_ci95_mean_diff": [
+    -0.014172335600907027,
+    0.027069160997732416
+   ],
+   "p_holm": 1.0,
+   "reject_at_0.05": false
+  },
+  "H-S2_yolo": {
+   "statistic": "per encounter mean(fog 60/75/90) minus fog-0 25-40 m miss rate; positive = more misses in fog",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.5417
+    },
+    "D2_Town05_j359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.25
+    },
+    "D2_Town07_j260": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.1111
+    },
+    "D2_Town07_j402": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.037
+    },
+    "LM_Town12_j15988": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j5463": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7847": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7964": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j8125": {
+     "fog0": 0.125,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j11100": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j12673": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j16147": {
+     "fog0": 0.5,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j19359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town15_j1052": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    }
+   },
+   "n_nonzero": 6,
+   "n_positive": 4,
+   "n_negative": 2,
+   "n_ties": 8,
+   "p_two_sided": 0.6875,
+   "mean_diff": 0.022486772486772482,
+   "median_diff": 0.0,
+   "boot_ci95_mean_diff": [
+    -0.09027777777777778,
+    0.13955853174603164
+   ],
+   "p_holm": 1.0,
+   "reject_at_0.05": false
+  },
+  "H-S2_rfdetr": {
+   "statistic": "per encounter mean(fog 60/75/90) minus fog-0 25-40 m miss rate; positive = more misses in fog",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.7083
+    },
+    "D2_Town05_j359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "D2_Town07_j260": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.2593
+    },
+    "D2_Town07_j402": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0741
+    },
+    "LM_Town12_j15988": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j5463": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7847": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j7964": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town12_j8125": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j11100": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j12673": {
+     "fog0": 0.125,
+     "fog_hi_mean": 0.0417
+    },
+    "LM_Town13_j16147": {
+     "fog0": 0.5,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town13_j19359": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    },
+    "LM_Town15_j1052": {
+     "fog0": 0.0,
+     "fog_hi_mean": 0.0
+    }
+   },
+   "n_nonzero": 5,
+   "n_positive": 3,
+   "n_negative": 2,
+   "n_ties": 9,
+   "p_two_sided": 1.0,
+   "mean_diff": 0.03273809523809524,
+   "median_diff": 0.0,
+   "boot_ci95_mean_diff": [
+    -0.08862433862433862,
+    0.16964285714285715
+   ],
+   "p_holm": 1.0,
+   "reject_at_0.05": false
+  },
+  "H-S3": {
+   "statistic": "per PRIMARY encounter with >= 5 spurious detector-frames: share of spurious boxes on ego-irrelevant signage minus 0.5",
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "spur_frames": 8,
+     "n_spur": 14,
+     "n_sig": 2,
+     "share_signage": 0.1429
+    },
+    "D2_Town05_j359": {
+     "spur_frames": 77,
+     "n_spur": 176,
+     "n_sig": 1,
+     "share_signage": 0.0057
+    },
+    "D2_Town07_j260": {
+     "spur_frames": 152,
+     "n_spur": 459,
+     "n_sig": 216,
+     "share_signage": 0.4706
+    },
+    "D2_Town07_j402": {
+     "spur_frames": 209,
+     "n_spur": 541,
+     "n_sig": 357,
+     "share_signage": 0.6599
+    },
+    "LM_Town12_j15988": {
+     "spur_frames": 336,
+     "n_spur": 982,
+     "n_si

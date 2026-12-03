@@ -1,0 +1,7 @@
+/home/user1/Do_with_collected_data/scdf/continuation/lane_baselines/diag_lane.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, "bool"):      # numpy 1.24-1.26 removed np.bool; numpy >= 2 has it again (do not override)
+No CUDA runtime is found, using CUDA_HOME='/usr'
+/home/user1/miniconda3/envs/scdf-laneatt/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+clrnet nms frames 3045
+rc=0

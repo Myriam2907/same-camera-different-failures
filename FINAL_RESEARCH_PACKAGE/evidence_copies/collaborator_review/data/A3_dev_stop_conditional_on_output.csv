@@ -1,0 +1,5 @@
+detector,scope,n,spur_frames,miss_frames_with_box,auroc_spur_maxconf_neg,auprc_spur_maxconf_neg,auroc_spur_nacc,auprc_spur_nacc,auroc_spur_unsupported,auprc_spur_unsupported,auroc_spur_img_contrast_full
+yolo,frames with >=1 accepted box,2190,211,4.0,0.13567817534347618,0.05507094155031615,0.9897921062147813,0.9693958814454823,0.689338767964097,0.33437510061655185,
+yolo,"accepted boxes (hit vs spurious), box-level",2676,341,,0.9024038129446709,0.4509115191833959,,,,,
+rfdetr,frames with >=1 accepted box,1943,266,0.0,0.21953138660605,0.08395559019340158,1.0,1.0,0.6548650248160652,0.32082131897221533,
+rfdetr,"accepted boxes (hit vs spurious), box-level",2428,347,,0.8993113208984264,0.5073215640736208,,,,,

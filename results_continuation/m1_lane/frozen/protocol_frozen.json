@@ -1,0 +1,2079 @@
+{
+ "frozen_utc": "2026-11-18T02:25:29+00:00",
+ "config_name": "full",
+ "config": {
+  "root": "m1_lane",
+  "fogs": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90
+  ],
+  "n_poses": 100,
+  "n_cal": 4,
+  "n_eval": 12,
+  "min_elig_25": 30,
+  "repeat_frac": 0.2,
+  "max_per_town": 5,
+  "min_towns": 3,
+  "seed": 20261118,
+  "enforce_gates": true,
+  "bootstrap": 2000,
+  "ports": {
+   "0": 2000,
+   "1": 2010
+  }
+ },
+ "status": "frozen before acquisition",
+ "P1": {
+  "exposure": "histogram (CARLA defaults: exposure_speed_up 3, exposure_speed_down 1, bloom 0.675, lens flare 0.1)",
+  "motion_blur_intensity": 0.0,
+  "sensor_tick": 0.0,
+  "image": [
+   1280,
+   720
+  ],
+  "fov": 90.0,
+  "camera_xyz_on_vehicle": [
+   1.5,
+   0.0,
+   1.7
+  ],
+  "vehicle": "vehicle.tesla.model3, physics off, z = waypoint z + 0.25",
+  "weather": "ClearNoon; fog_density = severity, fog_distance 0, fog_falloff 0.2 (collector make_weather); wind_intensity 0",
+  "settle_ticks": 60,
+  "warmup_ticks_first_pose": 60,
+  "fixed_delta_s": 0.05,
+  "synchronous": true,
+  "order": "far-to-near along the route = driving direction, pose 0 -> 99",
+  "session": "fresh CARLA server per (route, fog, session) batch",
+  "repeat": "2 independent sessions for every batch",
+  "pose": "lane centre (waypoint transform), no lateral offset",
+  "n_poses": 100
+ },
+ "fogs": [
+  0,
+  15,
+  30,
+  45,
+  60,
+  75,
+  90
+ ],
+ "n_poses": 100,
+ "pose_step_m": 0.5,
+ "route_length_m": 95.0,
+ "distance_targets_m": [
+  9,
+  15,
+  21,
+  25
+ ],
+ "band_half_m": 0.5,
+ "rows_rule": "per route and target, the integer image row in 380-529 whose median camera range over poses 0, 6, 12, ... is closest to the target (geometry only)",
+ "eligibility": "E1 crossing inside image, E2 target segment non-junction, E3 both markings present at target (map), E4 |camera range - target| <= 0.5 m",
+ "route_selection": {
+  "calibration": "the 4 pilot routes (one per Town03-06), pilot data never enter evaluation",
+  "candidates": "tier straight10 of m1_inventory lane_routes_selected.csv minus pilot routes minus Town10HD (development town); routes rebuilt from the CARLA map (geometry only, no rendering)",
+  "evaluation_draw": "candidates with >= 30 eligible 25 m cells; seeded (seed 20261118) town order and per-town candidate order; round robin over towns, distinct roads within a town, <= 5 per town, until 12 routes",
+  "repeats": "ceil(0.2 x session-1 batches) repeat batches (seed 20261119): one per route, the rest drawn uniformly; rendered in an independent fresh session on the other GPU"
+ },
+ "F1_route_gate": {
+  "eligible_candidates": 21,
+  "candidates_screened": 25,
+  "eligible_by_town": {
+   "Town03": 2,
+   "Town04": 5,
+   "Town05": 2,
+   "Town06": 11,
+   "Town07": 1
+  },
+  "chosen": [
+   "cand_13",
+   "cand_25",
+   "cand_07",
+   "cand_28",
+   "cand_01",
+   "cand_12",
+   "cand_20",
+   "cand_05",
+   "cand_02",
+   "cand_17",
+   "cand_09",
+   "cand_15"
+  ],
+  "chosen_by_town": {
+   "Town03": 2,
+   "Town04": 3,
+   "Town05": 2,
+   "Town06": 4,
+   "Town07": 1
+  },
+  "n_towns": 5,
+  "town_order": [
+   "Town05",
+   "Town06",
+   "Town04",
+   "Town07",
+   "Town03"
+  ],
+  "PASS": true
+ },
+ "routes": [
+  {
+   "route": "C1_Town03",
+   "pilot_route": "R1_Town03",
+   "town": "Town03",
+   "road_id": 3,
+   "lane_id": -2,
+   "x": -88.70565795898438,
+   "y": -124.90894317626952,
+   "role": "calibration",
+   "source_id": "R1_Town03",
+   "rows": {
+    "9": 502,
+    "15": 442,
+    "21": 415,
+    "25": 404
+   },
+   "median_range_at_rows": {
+    "9": 8.978283525067509,
+    "15": 14.922468603705635,
+    "21": 21.032593524985277,
+    "25": 24.991750483092186
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 25,
+    "21": 11,
+    "25": 8
+   },
+   "route_csv_sha256": "0176e222ba9905484c27068bf56c2194dcf47b1ad8d2c9ceab9ee08ad9331630"
+  },
+  {
+   "route": "C2_Town04",
+   "pilot_route": "R2_Town04",
+   "town": "Town04",
+   "road_id": 38,
+   "lane_id": -4,
+   "x": 224.29335021972656,
+   "y": 8.63691234588623,
+   "role": "calibration",
+   "source_id": "R2_Town04",
+   "rows": {
+    "9": 504,
+    "15": 446,
+    "21": 423,
+    "25": 414
+   },
+   "median_range_at_rows": {
+    "9": 8.986791386706162,
+    "15": 15.051622397404406,
+    "21": 20.930887350833526,
+    "25": 24.842223397399643
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 80,
+    "25": 75
+   },
+   "route_csv_sha256": "6453809b1e5c88552d02e0565c246a728e18cc55ec0769e9b72ca586cb592744"
+  },
+  {
+   "route": "C3_Town05",
+   "pilot_route": "R3_Town05",
+   "town": "Town05",
+   "road_id": 37,
+   "lane_id": -3,
+   "x": -139.6561737060547,
+   "y": 208.6295166015625,
+   "role": "calibration",
+   "source_id": "R3_Town05",
+   "rows": {
+    "9": 502,
+    "15": 445,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009185393955724,
+    "15": 14.986235698094408,
+    "21": 20.89385845924154,
+    "25": 25.036552686057814
+   },
+   "eligible_cells": {
+    "9": 68,
+    "15": 54,
+    "21": 39,
+    "25": 29
+   },
+   "route_csv_sha256": "042a4373d48460e3876a83ce75013a8789562e8ecf6a18e4e2397e2bdf3b9799"
+  },
+  {
+   "route": "C4_Town06",
+   "pilot_route": "R4_Town06",
+   "town": "Town06",
+   "road_id": 13,
+   "lane_id": -6,
+   "x": -129.2350616455078,
+   "y": 52.451507568359375,
+   "role": "calibration",
+   "source_id": "R4_Town06",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237760557344,
+    "15": 14.98797007854247,
+    "21": 20.89407831669934,
+    "25": 25.036790975735656
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "39053e3e621a3bb7cbd82bc798c117546698599200d14217be0eff92bc4558ae"
+  },
+  {
+   "route": "E01_Town03",
+   "source_id": "cand_01",
+   "town": "Town03",
+   "road_id": 65,
+   "lane_id": -2,
+   "x": 234.3841094970703,
+   "y": -113.73922729492188,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237633089604,
+    "15": 14.987970117875795,
+    "21": 20.894078325851314,
+    "25": 25.03679091548276
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "8ecd549209324a67f3d61d42de321192c3c56d3e1c26a2123e968c37d2234749"
+  },
+  {
+   "route": "E02_Town03",
+   "source_id": "cand_02",
+   "town": "Town03",
+   "road_id": 67,
+   "lane_id": -2,
+   "x": 112.65104675292967,
+   "y": 193.24996948242188,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.008847161303263,
+    "15": 14.98717933965877,
+    "21": 20.892593739709586,
+    "25": 25.034980046738795
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 90,
+    "25": 83
+   },
+   "route_csv_sha256": "f862cedaacc5a2adfed3bb03c27aeb10dcd22344b5d65e6a19a09115356ce347"
+  },
+  {
+   "route": "E03_Town04",
+   "source_id": "cand_05",
+   "town": "Town04",
+   "road_id": 40,
+   "lane_id": -4,
+   "x": -250.80462646484372,
+   "y": 5.610713005065918,
+   "role": "evaluation",
+   "rows": {
+    "9": 501,
+    "15": 442,
+    "21": 417,
+    "25": 407
+   },
+   "median_range_at_rows": {
+    "9": 8.979965730608674,
+    "15": 14.9625103767881,
+    "21": 20.95155445687914,
+    "25": 24.8957798890472
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "966003754a66bd16b4d6800b5d2bce3a136d9322cd69144d0bf6f73d1927f981"
+  },
+  {
+   "route": "E04_Town04",
+   "source_id": "cand_07",
+   "town": "Town04",
+   "road_id": 6,
+   "lane_id": 3,
+   "x": -493.3511352539063,
+   "y": 192.70660400390625,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009238031839029,
+    "15": 14.987970160626489,
+    "21": 20.894078378400383,
+    "25": 25.036791008686958
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "717077b4c87d687e81de0b65b327586dc3dc37199a931a157232290e7a65901b"
+  },
+  {
+   "route": "E05_Town04",
+   "source_id": "cand_09",
+   "town": "Town04",
+   "road_id": 46,
+   "lane_id": -4,
+   "x": 15.544500350952148,
+   "y": 241.4569091796875,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237512277593,
+    "15": 14.987970287233681,
+    "21": 20.894078425065032,
+    "25": 25.036790978394663
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "e8b37eb236cfe2a72e281f4ea7f8ae396342fbd59d6adda4e549fa33e1e868ff"
+  },
+  {
+   "route": "E06_Town05",
+   "source_id": "cand_12",
+   "town": "Town05",
+   "road_id": 37,
+   "lane_id": -3,
+   "x": -247.82342529296875,
+   "y": -97.36489868164062,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237761169357,
+    "15": 14.987970081721611,
+    "21": 20.894078314412624,
+    "25": 25.036790981329933
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "a070eb83e187c66a357350e8a40f4ad5e60fe1d0bce0b37158987a6c57aa1290"
+  },
+  {
+   "route": "E07_Town05",
+   "source_id": "cand_13",
+   "town": "Town05",
+   "road_id": 34,
+   "lane_id": 2,
+   "x": 195.74774169921875,
+   "y": -96.10289001464844,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.00923777091113,
+    "15": 14.987970036365704,
+    "21": 20.894078307031215,
+    "25": 25.03679092562322
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "d36488b7b2de0f742f8e1a2c92e0afd349213e4e1abaef90d9a9ff0a81d0aad1"
+  },
+  {
+   "route": "E08_Town06",
+   "source_id": "cand_15",
+   "town": "Town06",
+   "road_id": 15,
+   "lane_id": -7,
+   "x": 26.251510620117188,
+   "y": 52.37368392944336,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237764711315,
+    "15": 14.987970056566427,
+    "21": 20.894078320861315,
+    "25": 25.036790944966704
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "7e8c8f99fd23d483b06c17bbc955f49af250149d9fb500801ff5d319e1ac6679"
+  },
+  {
+   "route": "E09_Town06",
+   "source_id": "cand_17",
+   "town": "Town06",
+   "road_id": 37,
+   "lane_id": -7,
+   "x": 253.05780029296875,
+   "y": 150.9663848876953,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237820691158,
+    "15": 14.987969898254075,
+    "21": 20.89407837490189,
+    "25": 25.036791094208105
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "dff46340b54b8119e5638fed26bf6bef71f268d03102f032c0cfd2dca3f24076"
+  },
+  {
+   "route": "E10_Town06",
+   "source_id": "cand_20",
+   "town": "Town06",
+   "road_id": 40,
+   "lane_id": -7,
+   "x": 288.5157775878906,
+   "y": 251.62403869628903,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237758155768,
+    "15": 14.987970072913631,
+    "21": 20.894078314061158,
+    "25": 25.03679096536585
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "9bba444d0aeebb65129f6b3b9cb1d00d2d80e633d24d0e6afd9c29eb4b259216"
+  },
+  {
+   "route": "E11_Town06",
+   "source_id": "cand_25",
+   "town": "Town06",
+   "road_id": 48,
+   "lane_id": -7,
+   "x": 466.81829833984375,
+   "y": -24.519472122192383,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237904208998,
+    "15": 14.987970346430595,
+    "21": 20.894078469400196,
+    "25": 25.036791333655785
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "a2f939d99d0b4cf651c97f4d09b80f12b1d83fadb868eaddaafa0ef0003025cf"
+  },
+  {
+   "route": "E12_Town07",
+   "source_id": "cand_28",
+   "town": "Town07",
+   "road_id": 58,
+   "lane_id": -1,
+   "x": -201.53326416015625,
+   "y": -151.54493713378906,
+   "role": "evaluation",
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410
+   },
+   "median_range_at_rows": {
+    "9": 9.009237759847473,
+    "15": 14.987970076686734,
+    "21": 20.894078279404486,
+    "25": 25.036790844460388
+   },
+   "eligible_cells": {
+    "9": 100,
+    "15": 100,
+    "21": 100,
+    "25": 100
+   },
+   "route_csv_sha256": "5ec07812de589039548cb1179c741a6e6d9dfaa784394b66e55a14b3e580e13d"
+  }
+ ],
+ "n_batches": 135,
+ "n_renders": 13500,
+ "batches": [
+  {
+   "batch": "C1_Town03__fog00__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 0
+  },
+  {
+   "batch": "C1_Town03__fog15__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 1
+  },
+  {
+   "batch": "C1_Town03__fog30__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 2
+  },
+  {
+   "batch": "C1_Town03__fog45__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 3
+  },
+  {
+   "batch": "C1_Town03__fog60__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 4
+  },
+  {
+   "batch": "C1_Town03__fog75__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 5
+  },
+  {
+   "batch": "C1_Town03__fog90__s1",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 6
+  },
+  {
+   "batch": "C2_Town04__fog00__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 7
+  },
+  {
+   "batch": "C2_Town04__fog15__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 8
+  },
+  {
+   "batch": "C2_Town04__fog30__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 9
+  },
+  {
+   "batch": "C2_Town04__fog45__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 10
+  },
+  {
+   "batch": "C2_Town04__fog60__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 11
+  },
+  {
+   "batch": "C2_Town04__fog75__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 12
+  },
+  {
+   "batch": "C2_Town04__fog90__s1",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 13
+  },
+  {
+   "batch": "C3_Town05__fog00__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 14
+  },
+  {
+   "batch": "C3_Town05__fog15__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 15
+  },
+  {
+   "batch": "C3_Town05__fog30__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 16
+  },
+  {
+   "batch": "C3_Town05__fog45__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 17
+  },
+  {
+   "batch": "C3_Town05__fog60__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 18
+  },
+  {
+   "batch": "C3_Town05__fog75__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 19
+  },
+  {
+   "batch": "C3_Town05__fog90__s1",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 20
+  },
+  {
+   "batch": "C4_Town06__fog00__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 21
+  },
+  {
+   "batch": "C4_Town06__fog15__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 22
+  },
+  {
+   "batch": "C4_Town06__fog30__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 23
+  },
+  {
+   "batch": "C4_Town06__fog45__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 24
+  },
+  {
+   "batch": "C4_Town06__fog60__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 25
+  },
+  {
+   "batch": "C4_Town06__fog75__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 26
+  },
+  {
+   "batch": "C4_Town06__fog90__s1",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 27
+  },
+  {
+   "batch": "E01_Town03__fog00__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 28
+  },
+  {
+   "batch": "E01_Town03__fog15__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 29
+  },
+  {
+   "batch": "E01_Town03__fog30__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 30
+  },
+  {
+   "batch": "E01_Town03__fog45__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 31
+  },
+  {
+   "batch": "E01_Town03__fog60__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 32
+  },
+  {
+   "batch": "E01_Town03__fog75__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 33
+  },
+  {
+   "batch": "E01_Town03__fog90__s1",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 34
+  },
+  {
+   "batch": "E02_Town03__fog00__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 35
+  },
+  {
+   "batch": "E02_Town03__fog15__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 36
+  },
+  {
+   "batch": "E02_Town03__fog30__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 37
+  },
+  {
+   "batch": "E02_Town03__fog45__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 38
+  },
+  {
+   "batch": "E02_Town03__fog60__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 39
+  },
+  {
+   "batch": "E02_Town03__fog75__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 40
+  },
+  {
+   "batch": "E02_Town03__fog90__s1",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 41
+  },
+  {
+   "batch": "E03_Town04__fog00__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 42
+  },
+  {
+   "batch": "E03_Town04__fog15__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 43
+  },
+  {
+   "batch": "E03_Town04__fog30__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 44
+  },
+  {
+   "batch": "E03_Town04__fog45__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 45
+  },
+  {
+   "batch": "E03_Town04__fog60__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 46
+  },
+  {
+   "batch": "E03_Town04__fog75__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 47
+  },
+  {
+   "batch": "E03_Town04__fog90__s1",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 48
+  },
+  {
+   "batch": "E04_Town04__fog00__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 49
+  },
+  {
+   "batch": "E04_Town04__fog15__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 50
+  },
+  {
+   "batch": "E04_Town04__fog30__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 51
+  },
+  {
+   "batch": "E04_Town04__fog45__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 52
+  },
+  {
+   "batch": "E04_Town04__fog60__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 53
+  },
+  {
+   "batch": "E04_Town04__fog75__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 54
+  },
+  {
+   "batch": "E04_Town04__fog90__s1",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 55
+  },
+  {
+   "batch": "E05_Town04__fog00__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 56
+  },
+  {
+   "batch": "E05_Town04__fog15__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 57
+  },
+  {
+   "batch": "E05_Town04__fog30__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 58
+  },
+  {
+   "batch": "E05_Town04__fog45__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 59
+  },
+  {
+   "batch": "E05_Town04__fog60__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 60
+  },
+  {
+   "batch": "E05_Town04__fog75__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 61
+  },
+  {
+   "batch": "E05_Town04__fog90__s1",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 62
+  },
+  {
+   "batch": "E06_Town05__fog00__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 63
+  },
+  {
+   "batch": "E06_Town05__fog15__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 64
+  },
+  {
+   "batch": "E06_Town05__fog30__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 65
+  },
+  {
+   "batch": "E06_Town05__fog45__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 66
+  },
+  {
+   "batch": "E06_Town05__fog60__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 67
+  },
+  {
+   "batch": "E06_Town05__fog75__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 68
+  },
+  {
+   "batch": "E06_Town05__fog90__s1",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 69
+  },
+  {
+   "batch": "E07_Town05__fog00__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 70
+  },
+  {
+   "batch": "E07_Town05__fog15__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 71
+  },
+  {
+   "batch": "E07_Town05__fog30__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 72
+  },
+  {
+   "batch": "E07_Town05__fog45__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 73
+  },
+  {
+   "batch": "E07_Town05__fog60__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 74
+  },
+  {
+   "batch": "E07_Town05__fog75__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 75
+  },
+  {
+   "batch": "E07_Town05__fog90__s1",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 76
+  },
+  {
+   "batch": "E08_Town06__fog00__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 77
+  },
+  {
+   "batch": "E08_Town06__fog15__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 78
+  },
+  {
+   "batch": "E08_Town06__fog30__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 79
+  },
+  {
+   "batch": "E08_Town06__fog45__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 80
+  },
+  {
+   "batch": "E08_Town06__fog60__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 81
+  },
+  {
+   "batch": "E08_Town06__fog75__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 82
+  },
+  {
+   "batch": "E08_Town06__fog90__s1",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 83
+  },
+  {
+   "batch": "E09_Town06__fog00__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 84
+  },
+  {
+   "batch": "E09_Town06__fog15__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 85
+  },
+  {
+   "batch": "E09_Town06__fog30__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 86
+  },
+  {
+   "batch": "E09_Town06__fog45__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 87
+  },
+  {
+   "batch": "E09_Town06__fog60__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 88
+  },
+  {
+   "batch": "E09_Town06__fog75__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 89
+  },
+  {
+   "batch": "E09_Town06__fog90__s1",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 90
+  },
+  {
+   "batch": "E10_Town06__fog00__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 91
+  },
+  {
+   "batch": "E10_Town06__fog15__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 92
+  },
+  {
+   "batch": "E10_Town06__fog30__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 93
+  },
+  {
+   "batch": "E10_Town06__fog45__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 94
+  },
+  {
+   "batch": "E10_Town06__fog60__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 95
+  },
+  {
+   "batch": "E10_Town06__fog75__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 96
+  },
+  {
+   "batch": "E10_Town06__fog90__s1",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 97
+  },
+  {
+   "batch": "E11_Town06__fog00__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 0,
+   "session": 1,
+   "gpu": 0,
+   "order": 98
+  },
+  {
+   "batch": "E11_Town06__fog15__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 15,
+   "session": 1,
+   "gpu": 1,
+   "order": 99
+  },
+  {
+   "batch": "E11_Town06__fog30__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 1,
+   "gpu": 0,
+   "order": 100
+  },
+  {
+   "batch": "E11_Town06__fog45__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 1,
+   "gpu": 1,
+   "order": 101
+  },
+  {
+   "batch": "E11_Town06__fog60__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 1,
+   "gpu": 0,
+   "order": 102
+  },
+  {
+   "batch": "E11_Town06__fog75__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 1,
+   "gpu": 1,
+   "order": 103
+  },
+  {
+   "batch": "E11_Town06__fog90__s1",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 1,
+   "gpu": 0,
+   "order": 104
+  },
+  {
+   "batch": "E12_Town07__fog00__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 0,
+   "session": 1,
+   "gpu": 1,
+   "order": 105
+  },
+  {
+   "batch": "E12_Town07__fog15__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 15,
+   "session": 1,
+   "gpu": 0,
+   "order": 106
+  },
+  {
+   "batch": "E12_Town07__fog30__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 30,
+   "session": 1,
+   "gpu": 1,
+   "order": 107
+  },
+  {
+   "batch": "E12_Town07__fog45__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 45,
+   "session": 1,
+   "gpu": 0,
+   "order": 108
+  },
+  {
+   "batch": "E12_Town07__fog60__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 60,
+   "session": 1,
+   "gpu": 1,
+   "order": 109
+  },
+  {
+   "batch": "E12_Town07__fog75__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 75,
+   "session": 1,
+   "gpu": 0,
+   "order": 110
+  },
+  {
+   "batch": "E12_Town07__fog90__s1",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 90,
+   "session": 1,
+   "gpu": 1,
+   "order": 111
+  },
+  {
+   "batch": "C1_Town03__fog15___s2",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 15,
+   "session": 2,
+   "gpu": 0,
+   "order": 112
+  },
+  {
+   "batch": "C1_Town03__fog45___s2",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 45,
+   "session": 2,
+   "gpu": 0,
+   "order": 113
+  },
+  {
+   "batch": "C1_Town03__fog60___s2",
+   "route": "C1_Town03",
+   "town": "Town03",
+   "fog": 60,
+   "session": 2,
+   "gpu": 1,
+   "order": 114
+  },
+  {
+   "batch": "C2_Town04__fog00___s2",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 0,
+   "session": 2,
+   "gpu": 0,
+   "order": 115
+  },
+  {
+   "batch": "C2_Town04__fog30___s2",
+   "route": "C2_Town04",
+   "town": "Town04",
+   "fog": 30,
+   "session": 2,
+   "gpu": 0,
+   "order": 116
+  },
+  {
+   "batch": "C3_Town05__fog45___s2",
+   "route": "C3_Town05",
+   "town": "Town05",
+   "fog": 45,
+   "session": 2,
+   "gpu": 0,
+   "order": 117
+  },
+  {
+   "batch": "C4_Town06__fog30___s2",
+   "route": "C4_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 2,
+   "gpu": 0,
+   "order": 118
+  },
+  {
+   "batch": "E01_Town03__fog30___s2",
+   "route": "E01_Town03",
+   "town": "Town03",
+   "fog": 30,
+   "session": 2,
+   "gpu": 1,
+   "order": 119
+  },
+  {
+   "batch": "E02_Town03__fog45___s2",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 45,
+   "session": 2,
+   "gpu": 1,
+   "order": 120
+  },
+  {
+   "batch": "E02_Town03__fog75___s2",
+   "route": "E02_Town03",
+   "town": "Town03",
+   "fog": 75,
+   "session": 2,
+   "gpu": 1,
+   "order": 121
+  },
+  {
+   "batch": "E03_Town04__fog15___s2",
+   "route": "E03_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 2,
+   "gpu": 0,
+   "order": 122
+  },
+  {
+   "batch": "E04_Town04__fog15___s2",
+   "route": "E04_Town04",
+   "town": "Town04",
+   "fog": 15,
+   "session": 2,
+   "gpu": 1,
+   "order": 123
+  },
+  {
+   "batch": "E05_Town04__fog75___s2",
+   "route": "E05_Town04",
+   "town": "Town04",
+   "fog": 75,
+   "session": 2,
+   "gpu": 0,
+   "order": 124
+  },
+  {
+   "batch": "E06_Town05__fog30___s2",
+   "route": "E06_Town05",
+   "town": "Town05",
+   "fog": 30,
+   "session": 2,
+   "gpu": 0,
+   "order": 125
+  },
+  {
+   "batch": "E07_Town05__fog30___s2",
+   "route": "E07_Town05",
+   "town": "Town05",
+   "fog": 30,
+   "session": 2,
+   "gpu": 1,
+   "order": 126
+  },
+  {
+   "batch": "E08_Town06__fog45___s2",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 45,
+   "session": 2,
+   "gpu": 1,
+   "order": 127
+  },
+  {
+   "batch": "E08_Town06__fog60___s2",
+   "route": "E08_Town06",
+   "town": "Town06",
+   "fog": 60,
+   "session": 2,
+   "gpu": 0,
+   "order": 128
+  },
+  {
+   "batch": "E09_Town06__fog75___s2",
+   "route": "E09_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 2,
+   "gpu": 0,
+   "order": 129
+  },
+  {
+   "batch": "E10_Town06__fog90___s2",
+   "route": "E10_Town06",
+   "town": "Town06",
+   "fog": 90,
+   "session": 2,
+   "gpu": 0,
+   "order": 130
+  },
+  {
+   "batch": "E11_Town06__fog30___s2",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 30,
+   "session": 2,
+   "gpu": 1,
+   "order": 131
+  },
+  {
+   "batch": "E11_Town06__fog75___s2",
+   "route": "E11_Town06",
+   "town": "Town06",
+   "fog": 75,
+   "session": 2,
+   "gpu": 0,
+   "order": 132
+  },
+  {
+   "batch": "E12_Town07__fog00___s2",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 0,
+   "session": 2,
+   "gpu": 0,
+   "order": 133
+  },
+  {
+   "batch": "E12_Town07__fog60___s2",
+   "route": "E12_Town07",
+   "town": "Town07",
+   "fog": 60,
+   "session": 2,
+   "gpu": 0,
+   "order": 134
+  }
+ ],
+ "gt_eligibility_sha256": "c3cbe97defe4bba1effd2154dfc5e1d0b25d1fab0a8544580d5ca64d57b1b1b6",
+ "route_screen_sha256": "db473752edf7a685aa6d5cc23e5ee9abfcf81601ce057e38c236751d2e6ee53e",
+ "eligible_cells_per_route_target": {
+  "C1_Town03": {
+   "9": 100,
+   "15": 25,
+   "21": 11,
+   "25": 8
+  },
+  "C2_Town04": {
+   "9": 100,
+   "15": 100,
+   "21": 80,
+   "25": 75
+  },
+  "C3_Town05": {
+   "9": 68,
+   "15": 54,
+   "21": 39,
+   "25": 29
+  },
+  "C4_Town06": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E01_Town03": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E02_Town03": {
+   "9": 100,
+   "15": 100,
+   "21": 90,
+   "25": 83
+  },
+  "E03_Town04": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E04_Town04": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E05_Town04": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E06_Town05": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E07_Town05": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E08_Town06": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E09_Town06": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E10_Town06": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E11_Town06": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  },
+  "E12_Town07": {
+   "9": 100,
+   "15": 100,
+   "21": 100,
+   "25": 100
+  }
+ },
+ "gates": {
+  "F1_routes": "the seeded draw yields n_eval evaluation routes, each with >= min_elig_25 eligible frames in the 25 m band, <= max_per_town per town, distinct roads within a town, from >= min_towns towns; otherwise STOP before acquisition",
+  "VA1_completeness": "every planned batch has a manifest and n_poses PNGs that decode at 1280x720; every PNG SHA-256 re-computed on disk equals the manifest",
+  "VA2_geometry": "frozen route CSV and GT hashes unchanged; camera position of every rendered frame within 1e-3 m of the pose computed from the frozen route (vehicle pose x camera mount)",
+  "VA3_render_stability_images": {
+   "rule": "repeat batches, session 2 vs session 1: P95 over poses of |s1 - s2| / |s_fog0 - s_fog90| (session 1, same route and pose) <= 0.05",
+   "scores": [
+    "contrast",
+    "darkchannel",
+    "spectrum"
+   ],
+   "max_p95": 0.05
+  },
+  "VB1_render_stability_labels": {
+   "rule": "repeat batches, eligible cells: label flips <= 1 % of cells and <= 5 % of failures (<= 1 flip if mean failures < 20); UFLD success flips <= 1 % of cells",
+   "max_frac_cells": 0.01,
+   "max_frac_failures": 0.05,
+   "ufld_success_max_frac": 0.01
+  },
+  "VB2_sanity": {
+   "rule": "clear-weather availability at the 9 m row >= 0.9 on every route (session 1)",
+   "min": 0.9
+  },
+  "VB3_inference": "UFLD checkpoint SHA-256 and strict load (S1) pass; inference re-run on a fixed subset of 64 images reproduces lane x positions, p_exist and margins exactly",
+  "VB4_leakage": "score tables carry no GT / label / geometry column; normalisation and alert thresholds use calibration routes only; calibration and evaluation route sets disjoint (checked inside evaluate; STOP if violated)",
+  "on_failure": "STATUS = STOPPED_GATE_FAIL naming the gate; all data kept; later stages not run"
+ },
+ "monitors": {
+  "img_contrast": {
+   "family": "image_only",
+   "deployable": true,
+   "primary": true
+  },
+  "img_darkchannel": {
+   "family": "image_only",
+   "deployable": true,
+   "primary": true
+  },
+  "img_specdist": {
+   "family": "image_only",
+   "deployable": true,
+   "primary": true
+  },
+  "img_brightness_absz": {
+   "family": "image_only",
+   "deployable": true,
+   "primary": true
+  },
+  "lane_pexist_far": {
+   "family": "decision_coupled",
+   "deployable": true,
+   "primary": true
+  },
+  "lane_margin_far": {
+   "family": "decision_coupled",
+   "deployable": true,
+   "primary": true
+  },
+  "lane_width_instability": {
+   "family": "output_consistency",
+   "deployable": true,
+   "primary": true
+  },
+  "lane_reach": {
+   "family": "output_derived",
+   "deployable": true,
+   "primary": false
+  },
+  "fog_oracle": {
+   "family": "oracle",
+   "deployable": false,
+   "primary": true
+  },
+  "distance_oracle": {
+   "family": "oracle",
+   "deployable": false,
+   "primary": true
+  },
+  "random": {
+   "family": "random_baseline",
+   "deployable": true,
+   "primary": true
+  }
+ },
+ "analysis_plan": {
+  "units": "cell = (route, fog, pose, distance target); frame = (route, fog, pose); session 1 renders are primary; session 2 (repeat batches) is used only for render-stability gates and render-unstable sensitivity",
+  "labels": "eligible cells only (E1 crossing inside image, E2 target segment non-junction, E3 both map markings present at target, E4 |camera range - target| <= 0.5 m); fail = NOT(available AND geometrically valid AND |centre error| <= 0.30 m); available = both ego boundaries decoded, inside image, left < right; valid = width 0.5-1.5 x GT width and left < GT centre < right (L1 rule)",
+  "split": "calibration routes (= the 4 pilot routes) used only for monitor normalisation and alert thresholds; all reported performance / monitoring metrics on the 12 held-out evaluation routes; never pooled with M0/L1",
+  "lane_metrics": {
+   "availability": "share of eligible cells with available output",
+   "conditional_geometric_error": "median and P90 of |centre error| (m) among available and valid cells",
+   "failure_prevalence": "per fog x distance (pooled evaluation routes, route-bootstrap 95 % CI), per route, per town",
+   "missing_share_H1": "share of failures with no available output",
+   "reliable_range": "per route x fog: largest distance target d such that every assessable target <= d (>= 10 eligible cells) has failure rate <= 0.10; '<9' if the 9 m target fails; targets with < 10 eligible cells are skipped"
+  },
+  "monitors": {
+   "img_contrast": "- grey-level std (full image)",
+   "img_darkchannel": "mean dark channel (15x15)",
+   "img_specdist": "L1 distance of the normalised radial log-power spectrum to the mean spectrum of calibration-route clear frames",
+   "img_brightness_absz": "|z| of mean grey level vs calibration-route clear frames",
+   "lane_pexist_far": "1 - mean UFLD p_exist over row anchors 17-24, ego lanes 1,2 (decision-coupled)",
+   "lane_margin_far": "- mean loc_row top1-top2 logit margin, same anchors (decision-coupled)",
+   "lane_width_instability": "|w_i - median(w_{i-4..i-1})| / median at the route's 21 m row along the pose sequence (1 if no output at i, 0 if no previous output) (output-consistency)",
+   "lane_reach": "secondary: furthest valid anchor index (larger = shorter reach)",
+   "fog_oracle": "fog severity (oracle, not deployable)",
+   "distance_oracle": "camera range of the cell (oracle)",
+   "random": "numpy default_rng(seed) uniform per cell"
+  },
+  "families": "image_only (independent of the lane model) / decision_coupled (lane-model internals) / output_consistency / oracle / random are reported in separate tables, never ranked together",
+  "normalisation": "z = (s - mean) / sd over calibration-route clear session-1 frames (sd floor 1e-12)",
+  "strata": "primary: fog x distance target; secondary: distance pooled over fogs, fog pooled over distances, all pooled",
+  "support_rule": ">= 30 failures and >= 30 non-failures pooled over evaluation routes AND failures in >= 3 evaluation routes from >= 2 towns; otherwise UNSUPPORTED (counts reported, no metric claims)",
+  "metrics": "AUROC (ties averaged), AUPRC (average precision, ties grouped) with prevalence, risk-coverage (AURC, oracle AURC, excess AURC, selective risk at 80/90/95 % coverage), realised alert rates",
+  "uncertainty": "route-level cluster bootstrap over evaluation routes (B = bootstrap, seed + stratum index), percentile 95 % CI; paired differences vs fog oracle, distance oracle and random on the same replicates",
+  "alerts": "threshold = (1 - alpha) quantile ('higher') of calibration clear z; alpha 0.01/0.05/0.10; frame-level realised alert rate per fog on evaluation routes (clear = H3 budget inflation, route-bootstrap CI); cell-level recall, false-alert rate, precision per fog x distance",
+  "sensitivity": [
+   "leave-one-town-out (evaluation towns)",
+   "per-route AUROC where a route has >= 5 of each class",
+   "near-tie cells excluded",
+   "render-unstable cells (label differs across repeat sessions) excluded"
+  ],
+  "hypotheses": {
+   "H1": "lane failures are predominantly missing outputs",
+   "H2": "image-only monitors vs fog / distance oracles within supported strata",
+   "H3": "clear-weather alert budget is preserved on new routes",
+   "H6": "failures concentrate at far rows in fog"
+  },
+  "determinism": "evaluate is run twice in separate processes; every output file must be byte-identical"
+ },
+ "support_rule": {
+  "min_fail": 30,
+  "min_ok": 30,
+  "min_routes_with_fail": 3,
+  "min_towns_with_fail": 2
+ },
+ "code_sha256": {
+  "continuation/m1lane/pipeline.py": "d28be533e992437b26b3668b5fe210456b9922427386d740b52bb19a2eb86e68",
+  "continuation/m1lane/report.py": "300e4014a13a1a7f8c27e79e3384841159a4cf4f96d89e2466d4428e78bb9688",
+  "continuation/m1/lane_pilot.py": "f33fea703346a8bd50a9adf2821930019ffec263dbd3e06b5b05d94ea42542de",
+  "continuation/m1/lane_pilot_analyze.py": "f8a9638ce8e69e9a5487d9ea06142df90790501ba325523134abbfc42674adf7",
+  "continuation/m1/render.py": "b67126e94f66ac818074e093e7125d042126aee663fc6770317c2966a83e355f",
+  "carla/collect_data.py": "5291f25aa850efb4bd0e90478164dff3eea5e72ffd1a56fb0bc9b6c41ae3e5b4",
+  "continuation/lane_eval/geometry.py": "8591b85a8273e4c498f2a5a96c1dd6aac0c0a4ba7e2d136dc72d1f390b202f52",
+  "continuation/lane_eval/run_ufld_l1.py": "615386d20e3127199f2da2fb5cf90d3da3cefa6c62236ef5087094a49b21b362",
+  "continuation/monitoring/m0.py": "dcdc9d5659d3ca0c598e8e9b490569348165104f6a473fc4cf7be424dd565ba1"
+ },
+ "env_pip_freeze_sha256": {
+  "scdf-carla": "dd0cd6145fb085d17ee8b6ad8c4ae0d898373db91edf173e2042c0e552ff7b7e",
+  "scdf-ufld": "d878ef693e99bccdc27288de6cf4054e85da71400a49412f84daa68d24da25f5",
+  "scdf": "a3b3d95dcc705c738f4bd405ba2108126ecd3d8ccbd99f7ba06e97e4e4d82e80"
+ },
+ "inputs_sha256": {
+  "results_continuation/m1_inventory/lanes/lane_routes_selected.csv": "81fd4dec9407d69299a0ce4ce4efcbace0d1ec767efb153629e13779c2ad0746",
+  "results_continuation/m1_lane_pilot/protocol_frozen.json": "8e16333305484bb6e6e3ce1860804f2d824bb0ff25b5f13771847f3649b896e8"
+ },
+ "carla": {
+  "version": "0.9.16",
+  "server_version": "0.9.16",
+  "archives_sha256": {
+   "CARLA_0.9.16.tar.gz.sha256": "09e3ebb28df17962f0c997e66f4b914ad5ea6f1d6a6dbbf13c9f87eb38346d57",
+   "AdditionalMaps_0.9.16.tar.gz.sha256": "70420896be66b454ebc97e4c80c3d90d80c9bfcfef78b6e23dd7b7cdf4f5649c"
+  }
+ },
+ "ufld_checkpoint_sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967",
+ "not_done": "no training, no STOP experiments, no threshold changes after freezing, no pooling with M0/L1"
+}

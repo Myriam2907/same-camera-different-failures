@@ -1,0 +1,18 @@
+{
+ "frozen_utc": "2026-11-18T22:12:28.489574+00:00",
+ "status": "POST-HOC additional baseline; development scene",
+ "model": "LaneATT official @2f8583ba14ec, cfgs/laneatt_culane_resnet18.yml (S=72, topk_anchors=1000 CULane anchor frequencies)",
+ "checkpoint": {
+  "archive": "laneatt_experiments.zip (Google Drive id 1R638ou1AMncTCRvrkQY6I-11CPwZy23T)",
+  "file": "experiments/laneatt_r18_culane/models/model_0015.pt",
+  "sha256": "fada2fde1d07a76fd06cce8f1e8d16283126bb4b1760b6b8d5c5088198606c2d"
+ },
+ "input": "full 1280x720 frame, LaneATT LaneDataset preprocessing (imgaug Resize 360x640, /255, no normalisation)",
+ "fallback_if_clear_gate_fails": "one clear-only alternative: bottom crop to the CULane aspect ratio 1640:590 (rows 260-719), chosen only by clear-gate pass; fog recordings never used for selection; reported as post-hoc",
+ "test_parameters": "conf_threshold 0.5, nms_thres 50, nms_topk 4 (config)",
+ "ego_rule": "identical to run_clrnet.select_ego (lanes covering y=503; nearest left/right of x=640); x_at_y identical to L1",
+ "code_sha256": {
+  "run_laneatt.py": "e83b6da755779be01adedda09c267d5db252d1848afb2aba5cf920f50b86b0f3",
+  "run_clrnet.py": "407ef1f25e7218d757c9eef2e95bff849d55a010f6421df3db02925d556d667f"
+ }
+}

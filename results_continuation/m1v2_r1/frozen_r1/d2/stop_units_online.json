@@ -1,0 +1,139 @@
+{
+ "utc": "2026-11-19T15:34:14+00:00",
+ "units": [
+  {
+   "unit": "D2_Town05_j359",
+   "kind": "stop",
+   "town": "Town05",
+   "junction_id": 359,
+   "stop_id": 531,
+   "stop_xy": [
+    142.19,
+    1.48
+   ],
+   "offline_free_approach_m": 28.0,
+   "offline_marked_frac": 1.0,
+   "stop_actor_match_m": 4.5687442746100855,
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "poses": 124,
+   "eligible_poses": 65,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 51.0
+  },
+  {
+   "unit": "D2_Town05_j1930",
+   "kind": "stop",
+   "town": "Town05",
+   "junction_id": 1930,
+   "stop_id": 530,
+   "stop_xy": [
+    -275.07,
+    -15.11
+   ],
+   "offline_free_approach_m": 60.0,
+   "offline_marked_frac": 1.0,
+   "stop_actor_match_m": 2.8784528540136285,
+   "ego_bbox_to_actor_m": 7.798210144042969,
+   "poses": 112,
+   "eligible_poses": 102,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5
+  },
+  {
+   "unit": "D2_Town07_j146",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 146,
+   "stop_id": 761,
+   "stop_xy": [
+    -203.22,
+    39.06
+   ],
+   "offline_free_approach_m": 60.0,
+   "offline_marked_frac": 1.0,
+   "stop_actor_match_m": 3.3401199117856217,
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "poses": 105,
+   "eligible_poses": 105,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 65.5
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 260,
+   "stop_id": 754,
+   "stop_xy": [
+    -15.41,
+    61.38
+   ],
+   "offline_free_approach_m": 60.0,
+   "offline_marked_frac": 1.0,
+   "stop_actor_match_m": 4.567664824418175,
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "poses": 107,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 402,
+   "stop_id": 750,
+   "stop_xy": [
+    -14.3,
+    -62.76
+   ],
+   "offline_free_approach_m": 60.0,
+   "offline_marked_frac": 0.0,
+   "stop_actor_match_m": 5.969403998702434,
+   "ego_bbox_to_actor_m": 2.1608333587646484,
+   "poses": 108,
+   "eligible_poses": 107,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5
+  },
+  {
+   "unit": "D2_Town07_j430",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 430,
+   "stop_id": 759,
+   "stop_xy": [
+    -201.59,
+    -47.34
+   ],
+   "offline_free_approach_m": 60.0,
+   "offline_marked_frac": 1.0,
+   "stop_actor_match_m": 2.858702465715701,
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "poses": 104,
+   "eligible_poses": 104,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 70.5
+  },
+  {
+   "unit": "D2_Town07_j907",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 907,
+   "stop_id": 747,
+   "stop_xy": [
+    -111.2,
+    -33.04
+   ],
+   "offline_free_approach_m": 30.0,
+   "offline_marked_frac": 0.0,
+   "stop_actor_match_m": 2.7893533631000356,
+   "ego_bbox_to_actor_m": 2.1608331203460693,
+   "poses": 123,
+   "eligible_poses": 60,
+   "selected_poses": 20,
+   "approach_junction_free_m_online": 56.5
+  }
+ ],
+ "stop_gt_sha256": "1cec6b92b634f40d01f527041fd2d6bd6caa98b3f72e528aa9b7ae4af1b90933"
+}

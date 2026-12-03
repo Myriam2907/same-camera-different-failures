@@ -1,0 +1,26 @@
+{
+ "name": "M1 v2.1-STOP detector-stage analysis plan",
+ "status": "FROZEN",
+ "utc": "2026-11-21T17:37:03+00:00",
+ "preregistration_note": "frozen before any detector-stage render was complete and before any detector was run on them; code smoke-tested on synthetic GT-derived boxes only",
+ "protocol_sha256": "db17531ce6464b783860db18a05f973fd584c4e94f515cd1d120f8739012681e",
+ "amendment_sha256": "3920b4e7ee53334ecc2982bd53e0f7ce0e29c5b9c4f8b1f63f0a4ed6b03186dc",
+ "acq_frames_sha256": "e0941573b751fcfb68578d8240f28005d5499e816b154d48479a8c0dfbe1cd4e",
+ "acq_other_signs_sha256": "41c3db7b7a807f9d7e08b83bbb8df0de4d8d3da6cafddbe1ccb2e8bd3bb124ca",
+ "implementation_choices": {
+  "primary_operating_point": "fpb_0.05 (YOLO 0.034, RF-DETR 0.292): the operating point of the protocol's development figures (miss 25-40 m 0.09 vs 0.24; docs/monitoring_m0_design.md); 'original' (0.041 / 0.043) reported as secondary",
+  "SG2_rule": "protocol text: flips <= 1 (or <= 1 % if >= 100 poses) per encounter x detector (YOLO, RF-DETR) x fog (0, 60) x op (both) x label (miss, spur); r1 code variant g1_ok (0 flips if < 100 poses) reported as sensitivity only",
+  "SG2_detectors": "YOLO26s and RF-DETR-L (as in r1); HSV flips reported descriptively",
+  "H-S1_H-S2_rate": "per encounter: per-fog miss rate over poses at 25-40 m (frozen GT distance), session A; H-S1 mean over 7 fogs; H-S2 mean over fogs 60/75/90 vs fog 0",
+  "H-S3": "PRIMARY encounters after SG2; YOLO + RF-DETR spurious boxes pooled, session A, all fogs; qualifies with >= 5 spurious detector-frames; share of spurious boxes with IoU >= 0.1 to a projected ego-irrelevant sign; test share > 0.5",
+  "tests": "exact two-sided binomial sign tests, ties dropped; Holm across the tests run (<= 4)",
+  "template_baseline": "not run: frozen template image (results/sign_template_iou/stop_template.png) is a Git-LFS pointer on the server and locally; needs user approval to fetch",
+  "effect_sizes": "encounter bootstrap 95 % CI of mean difference, B = 10,000, seed 20261121"
+ },
+ "code_sha256": {
+  "analyze_stop_v21a.py": "a314e75e86967665fc61fec193d9b7b1df993ff1c4994570d9cb188b7040a4ee"
+ },
+ "inference_code_sha256": {
+  "infer_stop_v21a.py": "c209c1ff5d091cea1a7a3737dc2b60519a4a003e5da494efb38a3a37997c0a46"
+ }
+}

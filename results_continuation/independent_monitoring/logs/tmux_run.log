@@ -1,0 +1,65 @@
+start 2026-11-26T16:44:35Z
+{
+ "started": "2026-11-26T16:44:35+00:00",
+ "pilot": false,
+ "n_frames": 10290,
+ "image_seconds": 17.92934775352478,
+ "image_seconds_per_frame_parallel": 0.0017424050294970633,
+ "finished": "2026-11-26T16:44:54+00:00",
+ "total_seconds": 18.461138486862183
+}
+{
+ "started": "2026-11-26T16:44:54+00:00",
+ "pilot": false,
+ "n_frames": 10290,
+ "image_seconds": 17.145180702209473,
+ "image_seconds_per_frame_parallel": 0.0016661983189707942,
+ "finished": "2026-11-26T16:45:12+00:00",
+ "total_seconds": 17.653554677963257
+}
+image_features.csv identical
+image_profiles.npy identical
+stop_output_scores.csv identical
+{
+ "leakage_columns_ok": true,
+ "n_frames": 10290,
+ "profile_shape": [
+  10290,
+  360
+ ],
+ "finite_features": true,
+ "finite_profiles": true,
+ "profile_sums_to_1": true,
+ "lane_label_cells": 38724,
+ "lane_label_keys_missing_in_scores": 0,
+ "lane_cells_without_gt_range": 0,
+ "stop_label_rows": 5880,
+ "stop_label_keys_missing_in_scores": 0,
+ "stop_label_keys_missing_in_image_scores": 0,
+ "stop_frames_per_unit_fog": [
+  30
+ ],
+ "lane_frames_per_unit_fog": [
+  50
+ ],
+ "lane_fog0_frames_per_unit": [
+  50
+ ],
+ "PASS": true
+}
+{
+ "utc": "2026-11-26T16:45:13+00:00",
+ "sha256": {
+  "alignment.json": "efe071420fee3e44c82a8723c70cbd02f6a07df415112d30acb5e310f7acda32",
+  "image_features.csv": "44d15c10edbd44464a9f2eaa0c198e2980b2363db6affbb7c9f804a4c6a3fcff",
+  "image_profiles.npy": "b6265c7a72a3e38a34805eb13dd9777e8402d8c95f8b5bee0b27455108319446",
+  "run_log.json": "f527a71fcd19008dc33b21bb229c1a8627c43cbdf90734ce995c277e42a504f4",
+  "stop_output_scores.csv": "7655134057c528abefbacf89d1508e28cf8dc96017462a9bd6c575df7334e747"
+ }
+}
+{"started": "2026-11-26T16:45:14+00:00", "smoke": true, "scores_dir": "/home/user1/Do_with_collected_data/scdf/results_continuation/independent_monitoring/scores", "finished": "2026-11-26T16:46:20+00:00"}
+smoke ok 2026-11-26T16:46:20Z
+{"started": "2026-11-26T16:46:20+00:00", "smoke": false, "scores_dir": "/home/user1/Do_with_collected_data/scdf/results_continuation/independent_monitoring/scores", "finished": "2026-11-26T16:47:23+00:00"}
+figures written
+done 2026-11-26T16:47:25Z elapsed_s=170
+EXIT=0

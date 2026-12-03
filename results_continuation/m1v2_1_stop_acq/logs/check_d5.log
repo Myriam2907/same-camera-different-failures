@@ -1,0 +1,1 @@
+[2026-11-22T21:09:51+00:00] {'utc': '2026-11-22T21:09:51+00:00', 'batches_done': 144, 'batches_total': 144, 'complete_pass': True, 'failures': [], 'SINIT': {'batches': 144, 'max_abs_diff_s': 0.05000000074505806, 'elapsed_by_town': {}, 'pass': True}, 'note': 'SG1 here is informational (screening already applied); SG2 (label flips) is evaluated blind in the detector stage'}

@@ -1,0 +1,12 @@
+{
+ "inputs_sha256": {
+  "labels.csv": "fd37fd609bbd4068ca7e9eb50ab54edb0b689327fd8f5eac3df97b9df4e2d990",
+  "scores_image.csv": "5d5f705efb25b9aef470f727ff324948b3036c66253843cbd09c006cf27b3996",
+  "scores_lane_model.csv": "08652bfd74027defd0c2d5ada79e2f386aaf904c52b2dad9e1391a514d520ef1",
+  "scores_stop_model.csv": "67ba1159cd5ceeae77019b9494e68819ead9a1a71a9e8a143900e7219a72dfbd",
+  "alerts.csv": "05a01c38de2853b80962a4aee520946e13bd1f8324721de556d279baf2cf6dbf",
+  "m0.py": "dcdc9d5659d3ca0c598e8e9b490569348165104f6a473fc4cf7be424dd565ba1",
+  "per_frame_grid_predictions.csv": "3b756f2bc144ce91516a0d7c19fe16bba8d8f42f4046405499fae10d9437e9e6"
+ },
+ "recompute_equals_frozen_alerts": true
+}

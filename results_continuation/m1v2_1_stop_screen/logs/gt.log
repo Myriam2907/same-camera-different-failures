@@ -1,0 +1,67 @@
+[2026-11-20T05:18:20+00:00] STATUS gt LM_Town12_j15094 on gpu 0
+[2026-11-20T05:19:27+00:00] LM_Town12_j15094 GT seconds 66.5
+[2026-11-20T05:19:27+00:00] LM_Town12_j15094 {'error': None, 'trigger_to_approach_end_m': 2.500870559781535, 'ego_bbox_to_actor_m': 1.9046968221664429, 'eligible_poses': 106, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:19:27+00:00] STATUS gt LM_Town12_j15186 on gpu 0
+[2026-11-20T05:21:02+00:00] LM_Town12_j15186 GT seconds 95.0
+[2026-11-20T05:21:02+00:00] LM_Town12_j15186 {'error': None, 'trigger_to_approach_end_m': 2.508068165455105, 'ego_bbox_to_actor_m': 1.9047038555145264, 'eligible_poses': 108, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:21:02+00:00] STATUS gt LM_Town12_j15988 on gpu 0
+[2026-11-20T05:23:26+00:00] LM_Town12_j15988 GT seconds 144.0
+[2026-11-20T05:23:26+00:00] LM_Town12_j15988 {'error': None, 'trigger_to_approach_end_m': 2.500004303451649, 'ego_bbox_to_actor_m': 1.9046924114227295, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:23:26+00:00] STATUS gt LM_Town12_j7847 on gpu 0
+[2026-11-20T05:27:11+00:00] LM_Town12_j7847 GT seconds 225.6
+[2026-11-20T05:27:11+00:00] LM_Town12_j7847 {'error': None, 'trigger_to_approach_end_m': 2.7500515954639426, 'ego_bbox_to_actor_m': 1.904695987701416, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:27:11+00:00] STATUS gt LM_Town12_j7964 on gpu 0
+[2026-11-20T05:28:18+00:00] LM_Town12_j7964 GT seconds 66.4
+[2026-11-20T05:28:18+00:00] LM_Town12_j7964 {'error': None, 'trigger_to_approach_end_m': 2.510009765625, 'ego_bbox_to_actor_m': 1.9047012329101562, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:28:18+00:00] STATUS gt LM_Town12_j8125 on gpu 0
+[2026-11-20T05:29:34+00:00] LM_Town12_j8125 GT seconds 75.8
+[2026-11-20T05:29:34+00:00] LM_Town12_j8125 {'error': None, 'trigger_to_approach_end_m': 2.5601301057741916, 'ego_bbox_to_actor_m': 1.9047012329101562, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:29:34+00:00] STATUS gt LM_Town13_j11100 on gpu 0
+[2026-11-20T05:31:10+00:00] LM_Town13_j11100 GT seconds 96.3
+[2026-11-20T05:31:10+00:00] LM_Town13_j11100 {'error': None, 'trigger_to_approach_end_m': 2.49405945760269, 'ego_bbox_to_actor_m': 1.90473210811615, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:31:10+00:00] STATUS gt LM_Town13_j12673 on gpu 0
+[2026-11-20T05:32:44+00:00] LM_Town13_j12673 GT seconds 94.0
+[2026-11-20T05:32:44+00:00] LM_Town13_j12673 {'error': None, 'trigger_to_approach_end_m': 2.5002102763435397, 'ego_bbox_to_actor_m': 1.9047261476516724, 'eligible_poses': 106, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:32:44+00:00] STATUS gt LM_Town13_j14111 on gpu 0
+[2026-11-20T05:34:46+00:00] LM_Town13_j14111 GT seconds 122.6
+[2026-11-20T05:34:46+00:00] LM_Town13_j14111 {'error': None, 'trigger_to_approach_end_m': 2.501466559357942, 'ego_bbox_to_actor_m': 1.904729962348938, 'eligible_poses': 105, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:34:46+00:00] STATUS gt LM_Town13_j3939 on gpu 0
+[2026-11-20T05:36:26+00:00] LM_Town13_j3939 GT seconds 99.3
+[2026-11-20T05:36:26+00:00] LM_Town13_j3939 {'error': None, 'trigger_to_approach_end_m': 2.505575114871885, 'ego_bbox_to_actor_m': 1.9047276973724365, 'eligible_poses': 106, 'selected_poses': 20, 'SG4b_lane': True}
+[2026-11-20T05:36:26+00:00] STATUS gt LM_Town13_j4277 on gpu 0
+[2026-11-20T05:37:59+00:00] LM_Town13_j4277 GT seconds 93.5
+Traceback (most recent call last):
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_1/stop_screen_v21.py", line 217, in cmd_gt
+    rec, route, urows, orows = gt_one(c, u)
+                               ^^^^^^^^^^^^
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_1/stop_screen_v21.py", line 153, in gt_one
+    CR.stream_at(w, veh, qs, u["approach_end_xyz"], u["approach_end_yaw"], CR.STREAM_TICKS)
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_r2/carla_r2.py", line 91, in stream_at
+    RN.grab(q, f)
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1/render.py", line 85, in grab
+    img = q.get(timeout=60)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/user1/miniconda3/envs/scdf-carla/lib/python3.12/queue.py", line 179, in get
+    raise Empty
+_queue.Empty
+[2026-11-20T05:38:13+00:00] LM_Town13_j4277 {'error': 'Empty: ', 'trigger_to_approach_end_m': None, 'ego_bbox_to_actor_m': None, 'eligible_poses': None, 'selected_poses': None, 'SG4b_lane': None}
+[2026-11-20T05:38:13+00:00] STATUS gt LM_Town13_j6174 on gpu 0
+terminate called after throwing an instance of 'carla::client::TimeoutException'
+  what():  time-out of 1200000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2370
+[2026-11-20T17:41:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:43:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:45:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:47:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:49:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:51:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:53:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:55:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:57:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T17:59:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T18:01:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T18:03:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T18:05:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T18:07:32+00:00] STATUS waiting_for_gpu_lock stop-gt: gpu 0 held by another scdf job; retry in 120 s
+[2026-11-20T18:11:45+00:00] STATUS gt LM_Town13_j6174 on gpu 0
+[2026-11-20T18:13:32+00:00] LM_Town13_j6174 GT seconds 107.4
+[2026-11-20T18:13:32+00:00] LM_Town13_j6174 {'error': None, 'trigger_to_approach_end_m': 2.501734191702016, 'ego_bbox_to_actor_m': 1.904729962348938, 'eligible_poses': 106, 'selected_poses': 20, 'SG4b_lane': True}

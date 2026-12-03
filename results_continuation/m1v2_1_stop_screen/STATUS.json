@@ -1,0 +1,8 @@
+{
+ "utc": "2026-11-20T20:27:28+00:00",
+ "stage": "COMPLETED",
+ "detail": "target_reached: 16 encounters (12 PRIMARY) in 5 towns; 11 expansion attempts",
+ "pid": 2169773,
+ "n_encounters": 16,
+ "expansion_attempts": 11
+}

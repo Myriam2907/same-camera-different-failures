@@ -1,0 +1,1051 @@
+% Same Camera, Different Failures -- manuscript V4.2 (collaborator-audit corrections C1-C20 and the independent-scene monitoring
+% results IMON-1 applied to V4.1, which is preserved unchanged).
+% Official CVPR 2027 author kit. Every number is traceable to the frozen reports on the server repository
+% (~/Do_with_collected_data/scdf): results_continuation/paper_preparation/FINAL_CONSOLIDATION_V2.md,
+% section8_validation/SECTION8_INDEPENDENT_SCENE_REPORT.md, section8_followup/SECTION8_FOLLOWUP_REPORT.md,
+% collaborator_review/COLLABORATOR_REVIEW_AUDIT.md, independent_monitoring/SUMMARY.md,
+% stop_monitoring/SECTION7_COMPLETION_REPORT.md, monitoring/m0/report/M0_REPORT.md. See FINAL_RESEARCH_PACKAGE/FINAL_CHANGE_LOG.md.
+% Build: main.tex and supp.tex compile independently, in any order (cross-document numbers live in xrefs.tex).
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{iftex}
+\ifXeTeX\usepackage[T1]{fontenc}\fi   % tectonic/XeTeX only: lets the kit's Times (ptm) load; no-op under pdfLaTeX
+\usepackage[pagenumbers]{cvpr}   % camera-ready layout with page numbers (course submission)
+\newcommand{\conf}{\textsc{conf}}
+\newcommand{\expl}{\textsc{expl}}
+\newcommand{\dev}{\textsc{dev}}
+
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\input{xrefs}
+
+\def\confName{CVPR}
+\def\confYear{2027}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{2}
+
+\graphicspath{{figures/}}
+\newcommand{\paperfig}[2]{\includegraphics[width=#2]{#1}}
+\newcommand{\fpb}{fpb\_0.05}
+
+\title{Same Camera, Different Failures:\\
+Task-Specific Robustness in Autonomous Driving Vision}
+
+\author{
+Myriam Ladhari\\
+The University of Texas at Arlington\\
+{\tt\small mxl9085@mavs.uta.edu}
+\and
+Luan Trinh\\
+The University of Texas at Arlington\\
+{\tt\small cxt1906@mavs.uta.edu}
+}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+When several perception tasks read the same camera, can an image-level monitor tell which outputs to distrust,
+or are model-dependent and task-specific signals needed? We study lane detection and STOP-sign detection on one
+RGB stream in CARLA under a pose-matched seven-level fog sweep, keeping output availability separate from
+correctness and reporting every detector at a documented operating point. On a development route (35
+recordings), the failure point belongs to the detector, its operating point and the evaluated range rather than to
+the camera: at their original thresholds, classical STOP detectors fail at Fog15--30 while two deep detectors do
+not, and UFLD-v2's far-lane loss is a withdrawal of output that CLRNet and LaneATT do not show there. On the same
+route, image-only monitors detect fog rather than task failure, and for missed detections detector confidence and
+energy add nothing beyond the accept/reject decision they re-read. We then test the task-level findings on
+independent CARLA scenes under frozen protocols with stability gates and Holm correction. On eligible in-band far
+cells of 21 routes in six towns, UFLD-v2's lane correctness drops under fog (route-level mean $+0.35$, Holm
+$p=0.003$) and drops more than CLRNet's and LaneATT's (Holm $p\le6.4\times10^{-4}$); an exploratory split
+attributes the loss to missing output rather than wrong geometry. On 14 STOP encounters in five towns, YOLO26s
+misses fewer 25--40\,m signs than RF-DETR-L at the primary pre-specified thresholds (Holm $p=0.047$) but not at
+the secondary ones; the primary thresholds give YOLO 3.4 times RF-DETR's spurious-box rate on the new scenes, and
+an exploratory comparison at empirically matched rates is budget-dependent and not significant. Finally, a
+CPU-only, frozen re-examination of the cheapest monitor families on the same independent scenes agrees with the
+development route: image-only scores do not beat a distance oracle within a fog level and their alarms follow fog,
+and for STOP misses confidence equals the no-box baseline (RF-DETR) or exceeds it by 0.03 AUROC (YOLO). Box-level
+confidence, however, does separate correct from spurious accepted boxes (confirmatory, AUROC 0.84--0.85). Monitors
+that need re-inference (UFLD existence probability, energy, Mahalanobis, CLRNet/LaneATT confidence) were not
+re-evaluated and remain development-route findings.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A camera on an automated vehicle rarely serves a single model. The same frames feed lane keeping, traffic-sign
+recognition, object detection and more. When the weather worsens, a tempting engineering response is a single
+image-level health monitor: if the image looks degraded, distrust whatever consumes it. That design rests on two
+assumptions: that image degradation and task failure move together, and that they move together \emph{for every
+consumer} of the image. Neither is guaranteed. Different tasks use different visual evidence: lane detection relies
+on marking edges and road geometry, while STOP-sign detection relies on the colour, shape and contrast of a small,
+often distant object. Different models for the same task also make different output decisions, such as declining
+to report a lane or emitting a low-confidence box. A monitor that is right for one consumer may therefore be
+uninformative or misleading for another.
+
+This paper asks: \emph{when several perception tasks share one camera, can image-level monitoring identify which
+outputs are unreliable, or are model-dependent and task-specific signals necessary?} We split the question into
+three research questions:
+\begin{itemize}\setlength\itemsep{1pt}
+\item[\textbf{RQ1}] Under a controlled fog sweep, do lane and STOP perception on the same frames fail at the same
+point, and does that point depend on the task, the model, the operating point and the evaluated range?
+\item[\textbf{RQ2}] Which monitor families (image-only, model-dependent, task-specific) predict the failures of
+each task, at what false-alert cost, and for what reason?
+\item[\textbf{RQ3}] Do the task-level findings of RQ1 hold on independent scenes under a protocol frozen before
+outcomes are seen?
+\end{itemize}
+Fog is the only stressor; rain and low light are out of scope. We use CARLA~\cite{dosovitskiy2017carla} with
+frozen camera poses, so that every fog level is rendered at exactly the same positions and the only difference
+between paired frames is the weather setting and the camera pipeline's response to it.
+
+\paragraph{Contributions.}
+(i)~A pose-matched fog benchmark in which lane and STOP perception are scored on identical frames, with output
+\emph{availability} separated from \emph{conditional correctness} and STOP detectors compared at documented,
+frozen operating points.
+(ii)~On a development route, a comparison of label-free (not trained on failure labels) image-only,
+model-dependent and task-specific monitors as per-task failure predictors, stratified by fog and distance, with oracle
+baselines and a fixed false-alert budget; we identify \emph{decision coupling} as the reason confidence-type monitors
+look strong for missed outputs.
+(iii)~A confirmatory test of the task-level findings on independent CARLA scenes (21 lane routes in six towns, 14
+STOP encounters in five towns) under frozen protocols, with pre-specified stability gates, documented amendments
+and family-wise error control, followed by a CPU-only frozen re-examination of image-only and confidence monitors on
+the same scenes.
+(iv)~Corrections of the original evaluation (operating points, lane gate, Fourier description) that change how
+several earlier claims must be read.
+
+\paragraph{Evidence classes.} Every result carries one of three labels. \conf{}: a pre-specified hypothesis tested on independent scenes with a frozen protocol and analysis plan, Holm-corrected. ``Pre-specified'' means frozen and hashed in a private repository before the outputs were read, not registered with an external registry. \expl{}: a post-hoc analysis of
+frozen outputs; effect sizes and unadjusted $p$-values are descriptive. \dev{}: the development route, which shaped
+the hypotheses and is never independent evidence. We report perception reliability only; nothing here demonstrates
+driving safety.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Adverse-weather perception.} Fog and other adverse conditions degrade camera perception and motivate
+dedicated datasets and sensor fusion~\cite{bijelic2020seeing,sakaridis2021acdc,sakaridis2018foggy}. Systematic
+image transformations expose failures of driving models~\cite{tian2018deeptest}, and frequency-domain adaptation
+has been used for traffic-light detection in bad weather~\cite{gakhar2025fourier}. Closest to our task-level
+question, Jeon \etal measured lane-detection accuracy in CARLA under heavy-rain sensor
+blockage~\cite{jeon2022carla}, and Belaroussi and Gruyer measured how fog shortens the working range of a
+traffic-sign detector~\cite{belaroussi2014fog}. These studies treat one task at a time, with different scenes,
+models and failure definitions, so their numbers cannot be compared across tasks. Our benchmark scores two tasks on
+the same frames and the same fog sweep.
+
+\paragraph{Failure prediction and runtime monitoring.} Sun \etal predict per-task failures of several dense
+prediction tasks from one image, including Foggy Cityscapes, with a monitor \emph{trained} on error
+maps~\cite{sun2022seeyourself}; this is the closest multi-task work, but its monitor is learned and its tasks are
+dense predictions. Keser \etal compare model-agnostic input monitors built on foundation-model features with
+model-dependent scores for a segmentation pipeline, scored against out-of-distribution labels rather than per-frame
+task failure~\cite{keser2025benchmarking}; Becker \etal take a related degradation-embedding view for
+detection~\cite{becker2026selfaware}. In autonomous-driving testing, SelfOracle~\cite{stocco2020misbehaviour},
+ThirdEye~\cite{stocco2022thirdeye} and Grewal \etal~\cite{grewal2024predicting} compare input-level and
+model-level misbehaviour predictors for a single end-to-end steering model, the last finding uncertainty monitors
+stronger. Rahman \etal predict missed traffic signs from detector internals with a trained alarm~\cite{rahman2019did},
+and Guerin \etal argue that monitors must be judged on whether they flag wrong predictions rather than distribution
+shift~\cite{guerin2023ood}. We adopt that criterion: every monitor is scored against task-specific failure labels.
+The model-dependent baselines we use are maximum softmax probability~\cite{hendrycks2017baseline}, the energy
+score~\cite{liu2020energy} and the Mahalanobis feature distance~\cite{lee2018simple}.
+
+\paragraph{Image quality for detection.} Learned image-quality predictors of detection performance are trained on
+specific detectors' labels~\cite{venkataramanan2022assessing,kong2019noreference,zhang2023quality}; Kong \etal find
+that generic no-reference measures such as BRISQUE and BLIINDS-II correlate poorly with detection
+accuracy~\cite{kong2019noreference}. We evaluate pretrained generic no-reference measures and label-free image statistics (NIQE~\cite{mittal2013niqe},
+BRISQUE~\cite{mittal2012brisque}, the dark channel~\cite{he2011darkchannel}, contrast and spectral scores) as
+monitors for two tasks at once.
+
+\paragraph{Our position.} To our knowledge no prior work compares label-free image-level, model-dependent and
+task-consistency monitors as per-task failure predictors for heterogeneous driving tasks that share one camera. The
+contribution is therefore narrower than ``monitoring under fog'': it is the per-task, pose-matched comparison on a
+development route, plus an independent-scene test of the \emph{task-level} findings. Only the monitor families that need no
+re-inference were re-examined on independent scenes (\cref{sec:indepmon}).
+
+% =====================================================================
+\section{Study Design}
+\label{sec:design}
+
+The study has three stages (\cref{tab:design}). The development route was used to build the benchmark, select
+models and operating points, and evaluate monitors; its findings then motivated pre-specified hypotheses that were
+tested on independent scenes. The ordering matters: development-route results shaped the hypotheses, so they cannot
+also confirm them.
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The three stages of the study. ``Unit'' is the statistical unit; poses, fog levels and repeat renders are
+never treated as independent. A session-B repeat renders the same poses again on another GPU and simulator server
+to measure render stability.}
+\label{tab:design}
+\begin{tabular}{@{}L{2.4cm}L{3.5cm}L{3.4cm}L{4.0cm}L{2.9cm}@{}}
+\toprule
+Stage & Scenes (unit) & Renders & Models evaluated & Role (evidence class)\\
+\midrule
+Development route & Town10HD, one route and one STOP sign; 5 lateral variants, not independent & 35 recordings
+$\times$ 181 poses; 7 fogs & Lane: UFLD-v2, CLRNet, LaneATT (+3 classical candidates). STOP: HSV, template, YOLO26s,
+RF-DETR-L & benchmark, gates, operating points, monitors (\dev)\\
+Independent lane & 21 confirmatory routes in Town03/04/05/06/07/10HD (route) & 12{,}600 (28 routes $\times$ 450; 7{,}350 session-A frames in the 21 retained routes); 50 poses per route; 7 fogs
++ session-B repeat at fogs 0/60 & UFLD-v2, CLRNet, LaneATT & H-L1, H-L2 (\conf); failure types, monitors (\expl)\\
+Independent STOP & 14 encounters in Town05/07/12/13/15 (encounter) & 4{,}320 RGB (3{,}360 session A + 960 session B; 16 encounters, 14 retained $=$ 2{,}940 evaluated frames per detector); 30 poses per encounter over 8--60\,m;
+same session design & YOLO26s, RF-DETR-L (HSV, template descriptive) & H-S1--H-S3 and box-level confidence M-H2 (\conf); matched spurious boxes, other monitors (\expl)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Failure is defined per task.} A lane failure is a far-lane cell that is not correctly reported; a STOP
+failure is either a \emph{miss} (no correct box on the ego sign) or a \emph{spurious} box (an accepted box away from
+it). These are different events with different causes, and we never pool them into one ``perception failure''
+label. For lanes we further separate two ways of failing: not reporting a lane (\emph{missing}) and reporting a
+wrong one (\emph{wrong}). The distinction matters for monitoring, because a missing output is visible to the
+consumer while a wrong one is not.
+
+\paragraph{From questions to evidence.} RQ1 is answered on the development route (\dev) and RQ3 re-tests its
+task-level claims under frozen protocols (\conf); RQ2 is answered on the development route and, for the monitor
+families that need no re-inference, re-examined on the independent scenes (\cref{sec:indepmon}).
+
+% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Rendering and the pose-matched fog sweep}
+\label{sec:render}
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=0.80\textwidth,trim=0 0 0 26,clip]{fig_carla_fog_progression.pdf}
+\caption{The same frozen camera pose under Clear, Fog30, Fog45 and Fog90 (\dev). Fog45 is visibly darker than
+Fog30: with histogram exposure the rendered appearance is not monotonic in fog density.}
+\label{fig:fog}
+\end{figure*}
+
+
+All renders use CARLA 0.9.16 with an RGB camera at $1280\times720$, $90^\circ$ field of view and CARLA's histogram
+auto-exposure. Only \texttt{fog\_density} varies ($0,15,30,45,60,75,90$; \texttt{fog\_distance}$\,=0$ and
+\texttt{fog\_falloff}$\,=0.2$ fixed) on a ClearNoon base with wind 0. Camera poses are frozen and replayed for
+every fog level. Because exposure is automatic, a ``fog effect'' here includes the camera pipeline's response to
+fog, not only reduced visibility (\cref{fig:fog}).
+
+\paragraph{Development route (\dev).} Town10HD\_Opt, one route approaching one STOP sign: 181 frozen poses at
+0.5\,m spacing (a 90\,m stretch of the approach). Five deterministic lateral-phase variants ($\pm0.75$\,m) give 35
+recordings. The variants share one road, one sign and one junction, so they are repeated measurements of one scene.
+
+\paragraph{Independent scenes (\conf).} Routes and encounters were selected from map geometry alone, before any
+image was rendered, with fixed random seeds. Lane: 28 routes (22 confirmatory, 4 descriptive with no in-band far
+cells by design, 2 calibration) in six towns, in tiers of curves, strong curves, junction approaches, mild curves
+and straight roads, 50 poses at 1\,m. One lane route lies in the development town. STOP: candidate junctions were
+screened on pixel stability (fog 0 and 60), ground-truth validity, sign identity (the sign governs the ego lane) and
+visibility; a seeded expansion over the large maps Town12/13/15 stopped at the pre-set target of 16 encounters
+(one approach per junction) after 11 attempts. Each encounter has 30 evenly spaced poses between 8 and 60\,m.
+Session A renders all seven fogs; session B repeats fogs 0 and 60 on the other GPU and simulator server.
+
+\subsection{Lane perception and labels}
+\label{sec:lanemethods}
+
+\paragraph{Models.} UFLD-v2~\cite{qin2024ufldv2}, CLRNet R18~\cite{zheng2022clrnet} and LaneATT
+R18~\cite{tabelini2021laneatt}, all trained on CULane and used unmodified; no model was trained or tuned on CARLA
+data.
+
+\paragraph{Cells, availability and correctness.} A \emph{cell} is one pose at one ground-truth distance row (9, 15,
+21, 25, 30, 35\,m on the independent routes; a dense 9--25\,m grid on the development route). For model $m$ and
+cell $c$,
+\begin{align}
+A_m(c)&=\mathbf{1}[\text{both ego boundaries reported at the row of }c],\label{eq:avail}\\
+C_m(c)&=A_m(c)\,V_m(c)\,\mathbf{1}\!\left[e_m(c)\le\tau\right],\label{eq:correct}
+\end{align}
+where $V_m(c)$ is a geometric validity check (corridor width and straddle of the true centre) and $e_m(c)$ is the
+perpendicular lateral error of the predicted lane centre on the local road plane, computed along the curve. The
+primary tolerance is $\tau=0.30$\,m; $\tau=0.15$ and $0.50$\,m and a row-scaled label are sensitivities. A failed
+cell is \emph{missing} if $A_m(c)=0$ and \emph{wrong} otherwise. Missing outputs are never converted into an error
+penalty, so that ``returns nothing'' and ``returns something wrong'' stay distinguishable.
+
+\paragraph{Eligible in-band cells.} On curved roads the far ground truth can leave the region a front camera's lane
+model is designed to cover. We call a cell \emph{in-band} if the ground-truth lane heading relative to the camera is
+within $10^\circ$. Out-of-band far cells were excluded from the lane hypotheses before any outcome was seen, because
+in the design pilot all three models largely failed on them even in clear weather (clear-weather correctness 0--14\% in the pilot; 1--11\% on the
+independent routes, descriptive). Lane hypotheses therefore use \emph{eligible in-band far cells}: eligible cells with
+$|\text{heading}|\le10^\circ$ at 21, 25 and 30\,m.
+
+\paragraph{Clear-weather lane gate (\dev).} A robustness curve is only meaningful if the model is correct in clear
+weather. Every lane candidate was scored on the same 88 map-eligible clear pilot frames with three checks:
+\emph{detection} (both boundaries on $\ge90\%$ of frames), \emph{accuracy} (conditional centre error below a trivial
+predictor that always guesses the image centre, on the same frames) and \emph{geometry} (signed bias within 10\% of
+lane width, both boundaries positively correlated with ground truth, straddle on $\ge95\%$ of frames, width error
+$\le15\%$ and width variation CV$\,\le0.10$). \Cref{tab:lanegate} replaces the original gate, which applied a
+missing-output penalty to some methods but not others; the outcome is unchanged but the reasons differ. CLRNet and
+LaneATT, added later, pass the same gate (conditional error 4.9 and 3.7\,px against a trivial 43.0\,px). On the
+independent scenes a separate sanity gate (L-G5) is applied on two calibration routes.
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Clear-weather lane gate with one rule for every method (\dev, 88 eligible pilot frames). The polynomial
+fitter answered on 6.8\% of frames; its error is on the 6 frames it answered, with the trivial baseline on those
+frames in parentheses.}
+\label{tab:lanegate}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Method & Avail. & Cond.\ MAE px (trivial) & Geometry & Gate\\
+\midrule
+UFLD-v2 & 1.000 & 4.57 (43.09) & pass & pass\\
+LSD & 1.000 & 16.7 (43.09) & width err.\ 135\,px & fail\\
+Hough+Canny & 1.000 & 45.7 (43.09) & right $r=-0.21$ & fail\\
+Polynomial & 0.068 & 119.8 (10.6) & n/a & fail\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{STOP perception, operating points and false positives}
+\label{sec:stopmethods}
+
+\paragraph{Detectors.} HSV colour thresholding (two red ranges, morphology, contour and shape filters); masked
+multi-scale template matching against a template cut from a clear frame; YOLO26s~\cite{jocher2026yolo26}; and
+RF-DETR-L~\cite{robinson2026rfdetr}, both pretrained and unmodified (COCO STOP-sign class). A detection is
+\emph{correct} if its IoU with the projected ground-truth box of the ego sign is at least 0.5.
+
+\paragraph{Operating points.} A deep detector's behaviour is defined only together with its confidence threshold.
+The original thresholds (YOLO 0.041, RF-DETR 0.043) were chosen on a clear pilot recording on which every threshold
+up to these values gives frame-level F1$\,=1$; because frame-level precision ignores extra boxes, this criterion
+does not constrain false positives, and the large false-positive gap at these thresholds is partly an
+operating-point choice. We therefore add a common budget of \emph{nominally} 0.05 false-positive boxes per frame,
+calibrated on the same clear pilot (\emph{\fpb}: YOLO 0.034, RF-DETR 0.292; 119 frames, 5 boxes). The calibration
+counted \emph{one-to-one} false positives, i.e.\ accepted boxes minus one if any box hits the ego sign, so duplicate
+boxes and boxes with IoU 0.1--0.5 count as false positives. The pilot uses the poses of one development variant, so
+the budget is calibrated in-sample: it realises 0.083 one-to-one false positives per frame on all development
+recordings and, measured as spurious boxes (below), 0.43 (YOLO) and 0.13 (RF-DETR) per frame on the independent
+scenes (\cref{tab:fptransfer}). All four thresholds were then frozen. On the independent scenes, \fpb{} is the primary
+and the original thresholds the secondary operating point; this was fixed in the analysis plan before any detector
+ran on those renders.
+
+\paragraph{Failure labels and spurious boxes.} A \emph{miss} is a frame with no correct box on the ego sign. A
+\emph{spurious box} (SPUR) is an accepted box with IoU$\,<0.1$ to the ego sign's box; a \emph{spurious frame}
+contains at least one. We call this quantity ``spurious'', never ``false positive'', because it is an
+ego-relevance metric, not a conventional detection false-positive rate: duplicates (a second box with IoU$\,\ge0.5$)
+and boxes with IoU 0.1--0.5 are neither hits nor SPUR, and a box on a real cross-street STOP sign counts as SPUR
+although a conventional evaluation would score it as a true positive. At the primary operating point the
+definitions agree closely over the 2{,}940 independent frames (YOLO: 3 duplicates, 1 box with IoU 0.1--0.5; RF-DETR: 0
+and 3; one-to-one counts 1{,}265 vs.\ SPUR 1{,}261 and 376 vs.\ 373); at RF-DETR's original threshold they differ by
+13\% (8{,}981 vs.\ 7{,}929). A spurious box is \emph{signage} if it overlaps (IoU$\,\ge0.1$) the projection of any
+traffic-sign box taken from the CARLA level other than the ego sign; the sign type was not recorded, so signage may
+include yield or speed signs and is not necessarily a STOP sign (the back of a cross-street STOP sign is the typical
+case). We report two units: spurious boxes per frame (FPB, which therefore names SPUR per frame and differs from the
+one-to-one quantity used for calibration) and the spurious-frame rate (SFR). ``Spurious'' does not mean
+``hallucinated'': many spurious boxes are real but irrelevant signs.
+
+\paragraph{Retained range (\dev).} On the development route each detector's first-detection distance $D(s)$ at fog
+$s$ (0 if never detected) is normalised to clear weather,
+\begin{equation}
+R_{\text{sign}}(s)=\min\!\left(1,\;D(s)/D(0)\right),
+\label{eq:rsign}
+\end{equation}
+and a detector fails at the first fog level where the mean $R_{\text{sign}}<0.50$ (sensitivity 0.40 and 0.60), a
+rule fixed in the project specification. Because $R_{\text{sign}}$ has no precision term, we also report frame
+\emph{coverage} (share of approach frames with a correct box), a \emph{sustained range} (the farthest distance from
+which at least 80\% of frames in every 2\,m window of travel are correct, down to the nearest evaluable frame) and
+false positives per trial. Frames whose ground-truth box touches the image border are excluded.
+
+\subsection{Monitors (development route)}
+\label{sec:monmethods}
+
+\paragraph{Joint frame set and targets.} We join detector outputs, image measurements and ground truth on the 3,045
+development frames for which images and all outputs exist (10.5--51.7\,m from the sign, all fogs and variants).
+Each frame has separate binary failure targets: UFLD-v2 lane failure at 21 and 25\,m; missed STOP sign and spurious
+STOP box for YOLO26s and RF-DETR-L at \fpb. Lane failure targets exist only for UFLD-v2, because CLRNet and LaneATT
+have no far failures on this straight route; every UFLD-v2 failure there is a missing output (0 wrong outputs among
+191, 43, 43 and 2 failures at 25, 23, 21 and 19\,m), so monitoring of \emph{wrong} lane outputs cannot be tested on
+this route.
+
+\paragraph{Monitor families.} No monitor is trained on failure labels. Several use pretrained components (the
+detectors' own outputs, NIQE, BRISQUE) or reference statistics fitted on clear development frames (z-normalisation,
+the pooled spectral reference, the Mahalanobis Gaussian).
+\emph{Image-only} (reference-free): RMS contrast, gradient energy, Laplacian, saturation, dark
+channel~\cite{he2011darkchannel}, spectral slope, NIQE~\cite{mittal2013niqe} and BRISQUE~\cite{mittal2012brisque},
+plus a Fourier distance. \emph{Model-dependent}: maximum STOP confidence (the detector analogue of maximum softmax
+probability~\cite{hendrycks2017baseline}), UFLD's lane-existence probability, the energy score~\cite{liu2020energy}
+computed from all class logits of the top STOP-scoring anchor or query (an adaptation to sigmoid detection heads),
+and a Mahalanobis distance~\cite{lee2018simple} on global-average-pooled backbone features with Ledoit--Wolf
+shrinkage~\cite{ledoit2004wellconditioned}. \emph{Task-specific}: lane-width instability, STOP track loss, and
+STOP boxes without support in the preceding 2\,m of travel. Two non-deployable \emph{oracles} serve as baselines:
+the fog level and the true distance to the target. The detectors were re-run to expose logits and features; the
+re-runs reproduce the frozen detections (YOLO 3,045/3,045 frames; RF-DETR misses 3,045/3,045, spurious
+3,041/3,045). MC-Dropout and learned introspection were not evaluated: the detectors are not validated for
+stochastic inference, and a learned monitor trained on one route would learn route position. The full list is in
+supplementary Table~\suppref{tab:monfamilies}.
+
+\paragraph{Fourier distance.} For each frame we convert to grayscale, compute the shifted 2-D power spectrum, apply
+$\log(1+\cdot)$, keep the bins inside the largest complete circle (including DC), normalise this 2-D log-power to
+unit total and average it radially; no further normalisation follows. The original text described normalising the
+radial profile instead; that order changes the score ranking only marginally (Spearman 0.994). The score is the
+$L_1$ distance to a clear profile (pooled clear frames, or the clear frame at the same pose); the same-pose variant
+needs a clear reference image and is a diagnostic, not a deployable monitor.
+
+\paragraph{Calibration, alert budgets and score orientation.} Every score is oriented so that higher means riskier;
+the orientation was fixed in code before any output was computed and never flipped, so scores below chance (BRISQUE,
+spurious-box maximum confidence, candidate count) are genuine results. Scores are z-normalised on the clear frames of
+the \emph{other four} variants of the same route (leave-one-variant-out); lane: the ground-truth-eligible frames at the
+target row; STOP: within the \emph{true-distance band} of the target frame, so the STOP calibration uses the oracle
+distance and the STOP budgets are not deployable as stated. The alert threshold at budget $\alpha$ is the $(1-\alpha)$
+quantile (``higher'' interpolation) of the calibration scores; a frame alerts if its score is strictly larger. Failure
+frames among the clear calibration frames are \emph{not} removed, so $\alpha$ is a budget on all clear frames, and for
+discrete scores ties make the realised clear-weather rate differ from $\alpha$ (0--10\% over the evaluated monitors at
+$\alpha=0.05$). The false-alert rate is false alerts over non-failure frames, summed over all distances and fog levels.
+The calibration is same-scene (the other variants share road, sign and poses), so the budgets are optimistic by
+construction. The distance oracle is oriented towards farther frames for misses and towards nearer frames for spurious
+boxes; the rationale for the latter sign is documented in the frozen code but was not recorded in writing, so it favours
+the oracle for ``oracle beats monitor'' comparisons only. We report AUROC and AUPRC (whose random value is the
+prevalence) pooled, by distance band and by fog$\times$distance stratum, only where both classes have at least 30
+frames; realised false-alert rates at $\alpha=0.05$; and risk--coverage curves. We call a score
+\emph{decision-coupled} for a target when the target is (almost) a deterministic function of thresholding that
+score: a STOP miss with no accepted box is, by construction, a frame whose maximum STOP confidence is below the
+detector threshold, and a lane failure that is a missing output is, by construction, a frame whose lane-existence
+decision is negative. A decision-coupled score can rank failures perfectly without carrying any information beyond
+the detector's own decision, which is why we always report a \emph{missing-output baseline} (lane: no lane reported at
+the row; STOP: no accepted box) next to the confidence scores.
+
+\subsection{Independent-scene protocol}
+\label{sec:protocolmethods}
+
+The lane and STOP protocols, the encounter list and the acquisition amendments were frozen before the outputs they govern
+existed. The STOP analysis plan (with \fpb{} primary) was frozen before any detector ran on the new renders. The lane
+analysis plan was frozen on 2026-11-21 at 17:32:41 UTC, after the CLRNet and LaneATT pass-1 inference had been written (17:25)
+but before any inference output was opened (UFLD pass 1 was written at 17:34:05); for lanes the accurate statement is
+therefore ``frozen before any output was read'', not ``before the outputs existed''.
+
+\paragraph{Stability gates.} CARLA renders are not guaranteed to be identical across sessions, so a model's label
+could change between two renders of the same pose for reasons unrelated to fog. Session B measures this. Lane
+routes must pass a pixel gate (95th percentile of the mean absolute grey-level difference between sessions at most
+$10^{-3}$, fogs 0 and 60) and a label gate (L-G3: for every model and fog, label flips between sessions on at most
+1\% of eligible cells and 5\% of failure cells; any failure excludes the whole route). STOP encounters must pass SG2:
+for every detector, fog (0, 60), operating point and label (miss, spurious), at most one flip in 30 poses; any
+failure excludes the encounter. Stopping rules: if more than 25\% of routes or encounters fail, that task becomes
+descriptive only. Support rules require at least 12 lane routes from at least 4 towns and at least 10 STOP
+encounters from at least 2 towns.
+
+\paragraph{Acquisition history.} The first lane attempt failed its repeat-stability gate (33 label flips $=5.85\%$
+of failures, limit 5\%; the underlying Town07 render instability is unexplained) and is reported only as history.
+A second attempt failed the pixel gate on 15 of 28 routes: CARLA's sky state depends on simulated time since the
+world was loaded, and the two sessions reached fog 0 at different elapsed times. The final acquisition reloads the
+world before every batch and checks the elapsed simulated time (S-INIT, tolerance 0.10\,s); this amendment and its
+STOP counterpart were frozen before any model saw the new renders. All amendments and deviations are listed in
+supplementary Table~\suppref{tab:amend}. One screening fix for STOP (D-3, the lane-membership walk) was made after a
+screening output existed, before any detector run, and is disclosed as outcome-aware.
+
+\subsection{Hypotheses and statistics}
+\label{sec:stats}
+
+\paragraph{Lane.} For route $r$ and model $m$, let $\bar C_{m,r}(f)$ be the correctness rate over the route's
+eligible in-band far cells at fog $f$ (session A). The fog loss is
+\begin{equation}
+d_{m,r}=\bar C_{m,r}(0)-\tfrac13\!\sum_{f\in\{60,75,90\}}\!\bar C_{m,r}(f),
+\label{eq:d}
+\end{equation}
+positive for a loss. \textbf{H-L1} (per model): the route values $d_{m,r}$ are shifted above zero.
+\textbf{H-L2}: $d_{\text{UFLD},r}-d_{m,r}>0$ for $m\in\{$CLRNet, LaneATT$\}$. Both use one-sided exact sign-flip
+permutation tests of the mean over all $2^{21}$ sign assignments, with Holm correction within each family (three
+H-L1 tests, two H-L2 tests). Confidence intervals are percentile route-bootstrap and town-cluster bootstrap intervals
+($B=10{,}000$); a leave-one-town-out check reports whether the sign survives removing any town.
+
+\paragraph{STOP.} For encounter $i$, let $M_{k,i}(f)$ be detector $k$'s miss rate over poses at 25--40\,m at fog $f$.
+\textbf{H-S1} compares detectors through
+\begin{equation}
+\Delta_i=\tfrac17\sum_{f}\bigl[M_{\text{RF},i}(f)-M_{\text{YOLO},i}(f)\bigr],
+\label{eq:delta}
+\end{equation}
+positive when YOLO misses less. The null is that, among encounters with $\Delta_i\neq0$, both signs are equally
+likely; the test is an exact two-sided sign test (ties dropped). The protocol named the expected direction (YOLO
+lower, from the development route) but froze a two-sided test. \textbf{H-S2} (per detector): the fog effect
+$\bar M_{k,i}(\{60,75,90\})-M_{k,i}(0)$ is symmetric about zero. \textbf{H-S3}: on primary encounters with at least
+5 spurious detector-frames, the signage share of spurious boxes (YOLO and RF-DETR pooled) minus 0.5 is symmetric
+about zero. Holm correction runs over the four tests at the primary operating point; results at the original
+thresholds are secondary and descriptive. Encounter-bootstrap CIs use $B=10{,}000$.
+
+\paragraph{What ``rejected'' means.} Rejecting H-S1 means that, on these encounters and at these thresholds, the
+per-encounter direction is too consistent for a symmetric null at family-wise $\alpha=0.05$. It does not establish a
+magnitude beyond the CI, a ranking at other thresholds, or transfer beyond these CARLA assets.
+
+\subsection{Independent-scene monitoring protocol (IMON-1)}
+\label{sec:imonmethods}
+
+After the collaborator audit we re-examined the monitor families that need no re-inference on the independent scenes
+(CPU only; no rendering, inference or retraining). The protocol, code and the hashes of every input and of all 10{,}290
+PNG renders were frozen on 2026-11-26 at 16:43 UTC before any score was computed and before any label was joined to a
+score; one technical amendment (a column collision in the STOP label merge, found by a permuted-label smoke test on pilot
+scores before any real outcome existed) changed no definition. Units are the 21 retained lane routes and 14 retained STOP
+encounters (session A, seven fogs). Monitors: RMS contrast, dark channel and pooled spectral distance (image-only);
+STOP maximum confidence over the saved boxes; the missing-output baseline (no accepted box); box-level confidence; the
+distance and fog oracles in both orientations; and a random score. Calibration is leave-one-town-out on fog-0 frames of
+the other towns, label-free and without distance conditioning, with the same quantile rule as above. Missing and wrong
+outputs are separate targets (lane: missing vs.\ wrong given an output; STOP: miss vs.\ spurious accepted box at box
+level). Only M-H2 (box-level confidence ranks correct above spurious accepted boxes; two one-sided exact sign-flip
+tests over encounters, Holm) is confirmatory; M-H1 (confidence minus no-box baseline), M-H3 (image monitors minus the
+better orientation of the distance oracle, within fog) and M-H4 (clear-weather alert rate) are estimation with
+pre-set criteria, and everything else is exploratory. The monitors were designed on the development route and never
+tuned on these scenes, but the scenes share the simulator, camera and render pipeline.
+
+% =====================================================================
+\section{Development-Route Results (RQ1)}
+\label{sec:dev}
+
+
+\paragraph{STOP: at the original thresholds, the failure point belongs to the detector.} With the failure rule
+$R_{\text{sign}}<0.50$, template matching fails at Fog15 and HSV at Fog30, whereas YOLO26s and RF-DETR-L at their
+original thresholds stay above 0.50 through Fog90 (\cref{tab:stop}, top); the ordering is the same for rules 0.40
+and 0.60. The detector with the best clear-weather coverage (template matching, 84.6\% of approach frames) is the
+first to fail, so clear-weather accuracy does not predict robustness. These numbers reproduce exactly from the saved
+outputs.
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{STOP on the development route (\dev). Top: normalised retained range $R_{\text{sign}}$ at the original
+thresholds (bold: $<0.50$). Middle: frame coverage (share of approach frames with a correct box). Bottom: sustained
+range in metres. Mean of five variants; frames with border-clipped ground truth excluded.}
+\label{tab:stop}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Fog & 0 & 15 & 30 & 45 & 60 & 75 & 90\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Retained range $R_{\text{sign}}$, original thresholds}}\\
+HSV & 1.00 & 0.99 & \textbf{.31} & \textbf{.37} & \textbf{.32} & \textbf{.29} & \textbf{.26}\\
+Template & 1.00 & \textbf{.38} & \textbf{.17} & \textbf{.24} & \textbf{.16} & \textbf{.15} & \textbf{.15}\\
+YOLO26s & 1.00 & .80 & .69 & .77 & .71 & .66 & .62\\
+RF-DETR-L & 1.00 & 1.00 & .63 & .99 & .77 & .66 & .62\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Coverage}}\\
+YOLO @0.041 & .625 & .567 & .537 & .604 & .554 & .519 & .468\\
+RF-DETR @0.043 & .675 & .657 & .544 & .823 & .660 & .582 & .539\\
+YOLO @0.034 & .641 & .584 & .539 & .609 & .561 & .522 & .470\\
+RF-DETR @0.292 & .532 & .517 & .500 & .529 & .507 & .481 & .438\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Sustained range (m)}}\\
+YOLO @0.034 & 42.4 & 39.9 & 38.1 & 41.2 & 39.3 & 37.4 & 34.0\\
+RF-DETR @0.292 & 37.6 & 37.1 & 35.4 & 37.2 & 33.0 & 31.8 & 28.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{STOP: the deep-detector ranking depends on the operating point.} At the original thresholds RF-DETR-L
+has higher coverage and longer sustained range in 6 of 7 fog levels, with 7--106 times YOLO's false-positive boxes.
+At the common \fpb{} budget, YOLO26s has higher coverage and longer sustained range in every fog level and in 35/35
+paired trials, and the result holds at budgets 0.01 and 0.1 (\cref{tab:stop}; supplementary
+Table~\suppref{tab:sustained}). RF-DETR's apparent Fog45 rebound (coverage 0.823) is a low-threshold effect and
+disappears at \fpb{} (0.529 vs.\ 0.532 in clear). A causal spatial persistence filter (two earlier hits within
+2\,m) removes 50--83\% of false positives at a cost of 2--5 true frames and leaves the ranking unchanged. A
+ground-truth audit shows that most spurious boxes are real but ego-irrelevant signs (the rear of a cross-street STOP
+sign and a yield sign): 91\% for YOLO at 0.041, 78\% for RF-DETR at 0.292, but only 21\% for RF-DETR at 0.043.
+
+\paragraph{Lane: the evaluated range changes the conclusion, but only for UFLD-v2.} At 8.9\,m UFLD-v2 returns a lane
+on every eligible frame at every fog level (conditional error 4.63$\to$4.90\,px). On a dense 9--25\,m grid its
+25\,m availability falls to 84.7\% at Fog30, 88.7\% at Fog75 and 57.8\% at Fog90 (\cref{fig:lanedev}); the reliable
+range (90\% correct at $\tau=0.30$\,m, continuous from near) drops from $\ge25$\,m to 23, 23 and 19\,m. Every failure
+at 25\,m is a missing boundary (139 right, 52 both, 0 wrong geometry), and conditional error stays at 3--7\,cm.
+Fog therefore changes whether UFLD-v2 returns a far lane, not how accurate a returned lane is. CLRNet and LaneATT
+keep both boundaries at every distance and fog level on this route. On this straight road, however, extending each
+model's own near output straight ahead is also 100\% correct at 25\,m, as is a map prior, so far correctness here
+cannot demonstrate far visibility; it shows each model's willingness to output. This limitation motivated the curved
+and junction routes of the independent stage.
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=0.72\textwidth,trim=0 0 0 27,clip]{fig_lane_availability_accuracy.pdf}
+\caption{UFLD-v2 on the development route (\dev): (a) availability and (b) conditional centre error at 8.9\,m and
+25.1\,m. Fog changes whether a far lane is returned, not how accurate a returned lane is.}
+\label{fig:lanedev}
+\end{figure*}
+
+\paragraph{Fourier distance and exposure.} In the 20--26\,m window the Fourier distance falls from Fog30 to Fog45 in
+5/5 variants while contrast and gradient detail keep decreasing; histogram exposure makes that window 47\% brighter
+than clear at Fog30. The Fog30$>$Fog45 ordering survives every ablation (mean subtraction, DC removal, no log, the
+originally described normalisation order; supplementary Table~\suppref{tab:ablation}). A per-frame gain matching
+Fog30 brightness alone produces about 22\% of the clear-to-Fog30 distance, enough to contribute to the Fog30 peak but
+not shown to cause it; a fixed-exposure diagnostic shifts HSV's clear operating point (coverage 72.1\%$\to$30.9\%)
+without being luminance-matched (supplementary Table~\suppref{tab:exposure}). The anomaly is in the rendered images,
+not in the score formulation, and its cause remains partly open. For monitoring, the lesson is that a spectral or
+contrast score measures the image produced by the whole camera pipeline, not the visibility of a task's evidence.
+
+% =====================================================================
+\section{Monitoring on the Development Route (RQ2)}
+\label{sec:monitor}
+
+All results in this section are \dev{}: one route, with about 35 scores evaluated against 8 targets after the frozen
+monitoring analysis was extended post hoc. \Cref{sec:indepmon} reports which of them replicate on the independent scenes.
+
+\paragraph{Failures are absences of output.} Every UFLD-v2 lane failure at 21 and 25\,m is a missing boundary (191
+at 25\,m, 43 at 21\,m); 855 of 859 YOLO misses and all 1,102 RF-DETR misses are frames with no accepted box. This
+single fact explains most of what follows, and it means that wrong-output lane monitoring is untestable on this route.
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Monitors as predictors of missed STOP signs on the development route (\dev; AUROC in the 25--40\,m band,
+prevalence 0.09 YOLO / 0.24 RF-DETR, detectors at \fpb). False alarms: share of non-failure frames flagged at a
+clear-calibrated $\alpha=0.05$ budget, over all distances (not only 25--40\,m); the range spans both detectors
+and both STOP failure targets (miss, spurious). At that budget, maximum confidence and energy still miss 63--98\% of
+failures. Oracles are not deployable.}
+\label{tab:monitor}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Family & Monitor & YOLO & RF-DETR & False alarms\\
+\midrule
+image-only & RMS contrast & 0.88 & 0.68 & 85--86\%\\
+  & Fourier (pooled) & 0.93 & 0.78 & 83--84\%\\
+  & NIQE & 0.75 & 0.63 & 56--58\%\\
+ & BRISQUE & 0.31 & 0.45 & 3--5\%\\
+model-dep. & max.\ confidence & 1.00 & 1.00 & 4--20\%\\
+ & energy & 0.95 & 0.99 & 4--20\%\\
+  & Mahalanobis & 0.89 & 0.66 & 85--86\%\\
+task & track loss & 0.57 & 0.60 & --\\
+oracle & distance & 0.91 & 0.92 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Confidence-type monitors are decision-coupled.} Maximum confidence and energy rank missed STOP
+signs almost perfectly (\cref{tab:monitor}). For misses they add nothing beyond the accept/reject decision they
+re-read: a plain no-accepted-box indicator reaches AUROC 0.998 (YOLO) and 1.000 (RF-DETR) pooled, against 1.000 for
+maximum confidence. UFLD's existence probability reaches AUPRC 0.91--0.99 for lane failures. Lane reach (the farthest
+row at which the worse ego boundary is still reported) reaches AUPRC 1.00 in every supported lane stratum, but only
+because it is a deterministic function of the output that defines the failure label: lane reach $>18$ is equivalent to
+``no lane at 25\,m'' (191/191 failures, 0 false positives), and a plain missing-output indicator scores identically
+(\cref{fig:strata}); it is a restatement of the label, not a monitor result. Two observations show that ranking well is
+not alerting well and not evidence of independent risk information. First, at the clear-calibrated budget, maximum
+confidence and energy still miss 63--98\% of STOP failures. Second, for the other STOP failure type they are
+uninformative at frame level: among frames that contain an accepted box, maximum confidence has AUROC 0.14 (YOLO) and
+0.22 (RF-DETR) for spurious frames, and for spurious boxes on signage 0.15 and 0.38 (energy 0.16 and 0.37), below
+chance, because a spurious box usually coexists with a confidently detected ego sign. Frame-level confidence therefore
+cannot flag a spurious box next to a correct one; box-level confidence can: among accepted boxes at \fpb{} it ranks
+correct above spurious boxes with AUROC 0.90 (0.902 YOLO, 0.899 RF-DETR) on this route (boxes within a frame are not
+independent, and most spurious boxes here are real but ego-irrelevant signs, which are weaker evidence of ``wrongness''
+than hallucinations). \Cref{sec:indepmon} tests the box-level statement on independent scenes.
+
+\paragraph{Image-only and novelty scores detect fog.} Image-only scores rise with fog for every consumer and, within
+a fog level, track route position (Spearman with true distance 0.5--0.9 for most image scores). Inside fog$\times$distance strata no
+deployable independent monitor beats the distance oracle for STOP misses (\cref{fig:strata}; \eg RF-DETR at Fog30,
+25--40\,m: best image score AUPRC 0.953 vs.\ distance oracle 0.976). For lane failures at 25\,m the best image score
+exceeds both oracles, but only weakly (AUPRC $+0.08$ to $+0.20$ over prevalence) and only after choosing the best of
+13 scores post hoc; the four pre-designated primary image monitors are \emph{below} prevalence at Fog30 (0.10--0.14
+vs.\ 0.153). The Mahalanobis score, although model-dependent, behaves like an image-level fog detector. Under a
+clear-calibrated $\alpha=0.05$ budget, contrast, Fourier and Mahalanobis scores alarm on 83--87\% of non-failure
+STOP frames, and for lane failures at 25\,m the contrast, dark-channel and pooled-spectrum monitors
+alarm on 100\% of non-failure frames at every fog level from 15 to 90 (5--7\% at fog 0; a brightness score on 25--100\%; supplementary
+Fig.~\suppref{fig:alerts}): the clear-weather budget does not transfer to fog. BRISQUE stays near budget only by
+missing at least 90\% of failures. At fog 0 the realised clear-weather alert rate over all monitors and targets lies
+between 0\% and 10\% rather than at the nominal 5\% (ties and same-scene calibration).
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=0.78\textwidth]{fig3_finest_strata_auprc_v41.pdf}
+\caption{Monitors in the finest supported strata (\dev): AUPRC of the best independent monitor (circle; best of
+13 image scores chosen \emph{post hoc} per stratum), the distance oracle (square) and the best decision-coupled score
+(diamond; lane: lane reach, which equals the missing-output indicator and restates the label; STOP: maximum confidence or confidence gap); bars mark prevalence (random). Within a fog
+level the fog oracle equals prevalence. Re-plotted from the frozen stratum table with readable labels; values
+unchanged.}
+\label{fig:strata}
+\end{figure*}
+
+\paragraph{The same warning means different things.} The Fourier score reaches AUROC 0.78 for RF-DETR misses in the
+25--40\,m band but 0.31--0.34 for RF-DETR spurious boxes. Spurious boxes are mostly real non-applicable signs at
+10--16\,m near the junction, where image scores are confounded by location (distance-oracle AUROC 0.91--0.97 in the
+15--25\,m band). Background false detections of RF-DETR ($n=60$) are predicted by no image-only score (AUROC
+$\le0.37$). Scores built from competing boxes (confidence gap, candidate count) detect signage boxes well (up to
+0.99) but are decision-coupled by construction, and the task-specific score for boxes without support in the
+preceding 2\,m reaches AUROC 0.65--0.66 while being partly coupled to the accepted outputs (supplementary
+Table~\suppref{tab:spurmon}). Risk--coverage curves give the same ordering (supplementary
+Fig.~\suppref{fig:riskcov}): for lane failures at 25\,m in Fog90, rejecting frames by the existence probability
+gives an area under the risk--coverage curve of 0.115 (perfect ranking 0.106), the four primary image scores 0.26--0.40,
+and random rejection 0.41.
+
+\paragraph{Why these findings do not establish generalisation.} Monitor scores were compared on one road, one sign
+and one junction, so position, scene content and fog are entangled: an image score that ``works'' may be tracking
+where the car is. The five variants are lateral shifts of the same drive, failure targets are specific to each
+detector and threshold, and about 35 scores were compared over 8 targets without multiplicity control. These results
+therefore describe how the monitor families behave on this route, and why; \cref{sec:indepmon} shows which of them
+survive on independent scenes.
+
+% =====================================================================
+\section{Independent-Scene Validation (RQ3)}
+\label{sec:indep}
+
+\paragraph{Gates (\conf).} Lane: acquisition completeness, simulated-time (252/252 batches) and pixel stability
+(56/56 route$\times$fog pairs) pass; label stability fails only for \texttt{I116\_Town06\_straight} (LaneATT, 2 flips
+in 12 failure cells at fog 0, $16.7\%>5\%$), which is excluded by rule; both inference passes are byte-identical; all
+three models pass the sanity gate on the two calibration routes. This leaves 21 routes in 6 towns ($\ge12$ in
+$\ge4$ required). STOP: SG2 excludes 2 of 16 encounters (12.5\%, below the 25\% stopping rule).
+\texttt{LM\_Town12\_j15186} fails on YOLO and RF-DETR flips at fog 0, coinciding with the only acquisition pixel
+anomaly (repeat difference 0.043 around the sign, cause unknown); \texttt{LM\_Town13\_j14758} fails on two RF-DETR
+spurious flips at the original threshold. This leaves 14 encounters (11 primary, 3 ROI-only) in 5 towns ($\ge10$ in
+$\ge2$ required). A pre-specified sensitivity rule allowing zero flips would exclude 8 of 16 encounters and make all
+STOP results descriptive (supplementary Tables~\suppref{tab:gates} and~\suppref{tab:sg2}).
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Confirmatory results on independent scenes (\conf). Lane $d$ (\cref{eq:d}): fog-0 minus mean
+fog-60/75/90 correctness on eligible in-band cells at 21--30\,m (positive = loss), 21 routes. STOP $\Delta$
+(\cref{eq:delta}): RF-DETR minus YOLO 25--40\,m miss rate (positive = YOLO misses less), 14 encounters. CI: route or
+encounter bootstrap 95\%. $+/0/-$: routes or encounters with positive, zero, negative values.}
+\label{tab:conf}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Test & Effect [95\% CI] & $+/0/-$ & Holm $p$ & Dec.\\
+\midrule
+H-L1 UFLD-v2 & $+.346$ [.164, .523] & 16/2/3 & .003 & rej.\\
+H-L1 CLRNet & $-.124$ [$-.212$, $-.047$] & 5/5/11 & .998 & --\\
+H-L1 LaneATT & $+.008$ [$-.106$, .116] & 9/3/9 & .887 & --\\
+H-L2 vs.\ CLRNet & $+.470$ [.287, .651] & 17/0/4 & $1.4\!\times\!10^{-4}$ & rej.\\
+H-L2 vs.\ LaneATT & $+.338$ [.165, .511] & 16/1/4 & $6.4\!\times\!10^{-4}$ & rej.\\
+\midrule
+H-S1 @\fpb{} & $+.192$ [.096, .297] & 10/3/1 & .047 & rej.\\
+H-S1 @original$^\dagger$ & $+.008$ [$-.014$, .027] & 6/6/2 & 1.0 & --\\
+H-S2 YOLO & $+.047$ [$-.024$, .142] & 4/8/2 & 1.0 & --\\
+H-S2 RF-DETR & $+.068$ [$-.104$, .234] & 6/4/4 & 1.0 & --\\
+H-S3 signage$>$50\% & median .963 & 8/0/1 & .117 & --\\
+\bottomrule
+\multicolumn{5}{@{}p{\columnwidth}@{}}{\footnotesize H-L2: UFLD-v2's $d$ minus the other model's. H-S tests at
+\fpb{} unless marked; $^\dagger$secondary, descriptive, Holm-adjusted within the four secondary tests (all 1.0). H-S2: fog 60/75/90 minus fog
+0, 25--40\,m. H-S3: 9 qualifying encounters.}
+\end{tabular}
+\end{table}
+
+\subsection{Lane}
+\label{sec:indeplane}
+
+\paragraph{Confirmatory result (\conf).} On eligible in-band far cells, UFLD-v2's correctness falls under fog on 16
+of 21 routes (H-L1, Holm $p=0.003$; town-cluster CI [0.21, 0.48]; same sign when any town is left out, range
+0.30--0.39), and its loss exceeds CLRNet's and LaneATT's (H-L2; town-cluster CIs [0.30, 0.60] and [0.18, 0.52]). The
+development-route finding that the far-lane fog loss is model-specific therefore extends to the in-band far cells
+($|$heading$|\le10^\circ$, 21--30\,m) of curved, junction and straight routes in six towns (\cref{fig:p1},
+\cref{tab:conf}). It does not cover far cells on sharper curvature, which no model handles in clear weather. H-L1 is
+not rejected for CLRNet or LaneATT. The direction of every model's effect is unchanged for $\tau=0.15/0.50$\,m and
+the row-scaled label (descriptive; supplementary Table~\suppref{tab:sens}).
+
+\begin{figure*}[tb]
+\centering
+\paperfig{P1_lane_route_effects_v3.pdf}{\textwidth}
+\caption{Route-level fog loss $d$ on eligible in-band cells (21--30\,m) of 21 independent routes (\conf{} statistic;
+H-L1 rejected for UFLD-v2 only). Line: mean; band: route-bootstrap 95\% CI; routes ordered by UFLD-v2. Panel titles
+give mean $d$ [95\% CI] and the Holm-adjusted $p$.}
+\label{fig:p1}
+\end{figure*}
+
+\paragraph{Descriptive context.} The effect is large in absolute terms: UFLD-v2's in-band correctness at 30\,m falls
+from 0.594 in clear weather to 0.050 at fog 90, while CLRNet's rises from 0.715 to 0.793 (supplementary
+Table~\suppref{tab:dist}). UFLD-v2 is not monotonic in fog: at 21 and 25\,m its minimum is at fog 30. CLRNet's
+negative $d$ lies outside the one-sided hypothesis; descriptively both of its CIs lie below zero. LaneATT's
+$d\approx0$ averages a gain at moderate fog and short range with a loss at 30--35\,m in heavy fog. Per-tier means are
+in supplementary Table~\suppref{tab:tier}; the strong-curve tier is floor-limited (UFLD-v2 mean $d=0.03$).
+
+\paragraph{What the lane loss consists of (\expl).} Splitting failed cells into missing and wrong outputs
+(\cref{fig:p2}; the split satisfies $d=\Delta_{\text{missing}}+\Delta_{\text{wrong}}$ exactly per route, with $\Delta$
+taken as fog-hi minus fog 0):
+\begin{itemize}\setlength\itemsep{1pt}
+\item \emph{UFLD-v2 withdraws output.} Its missing-cell rate rises by 0.39 [0.20, 0.58] while its wrong-output rate
+slightly falls; outputs that survive fog are 99--100\% correct; of 3,852 pose-matched pairs of a clear-weather
+correct cell with the same cell at fog 60, 75 or 90, only one becomes wrong, and every clear-weather wrong cell
+becomes missing.
+\item \emph{CLRNet's apparent gain is mostly more output.} About 83\% of its negative $d$ comes from fewer missing
+cells; it reports both boundaries on 100\% of in-band far cells at fog 75--90. On the 181 cells where straight
+continuation of the near lane would be wrong (25\,m only; 150 of them from three routes), its correctness
+\emph{falls} from 0.85 to 0.77 in fog, while it rises from 0.94 to 0.99 where continuation suffices
+(supplementary Fig.~\suppref{fig:p3}(c)).
+\item \emph{LaneATT's null result hides opposing effects}: fewer missing outputs at moderate fog, more wrong outputs
+($+0.07$), and 22--25\% availability at 30--35\,m in heavy fog.
+\end{itemize}
+Why CLRNet's clear-weather outputs are missing or wrong on some curves, and why UFLD-v2 withholds (an existence-head
+decision or a loss of visible evidence), is not established by these outputs.
+
+\begin{figure*}[tb]
+\centering
+\paperfig{P2_failure_type_decomposition_notitle.pdf}{0.82\textwidth}
+\caption{Failure types of eligible in-band cells at 21--30\,m by fog, independent routes (\expl; 1,844 cells per model
+and fog). For UFLD-v2, fog converts correct outputs into missing ones, not into wrong ones.}
+\label{fig:p2}
+\end{figure*}
+
+\subsection{STOP}
+\label{sec:indepstop}
+
+\paragraph{Confirmatory results (\conf).} H-S1 tests whether, per encounter, one detector misses 25--40\,m signs more
+often than the other. It is rejected in favour of YOLO26s at the primary \fpb{} thresholds (10 of 11 non-tied
+encounters; mean $\Delta=+0.19$), but not at the secondary original thresholds (mean $+0.008$). The difference is
+driven by RF-DETR: its \fpb{} threshold is about seven times its original one, while YOLO's barely changes. The
+margin is small: had one YOLO-favouring encounter been a tie, Holm $p$ would be 0.086 (exact 0.0859, not significant). Within 25--40\,m, H-S2 (more misses
+in fog) is not rejected for either detector, but its CIs ([$-0.02$, 0.14] for YOLO, [$-0.10$, 0.23] for RF-DETR)
+do not exclude moderate increases: 8 of 14 encounters have no 25--40\,m YOLO misses in clear
+or fog, but only 4 of 14 for RF-DETR, whose fog effects go both ways; fog-related misses concentrate in a few
+encounters. The signage share of spurious boxes, though high at \fpb{} (median 0.96; 7 of 9 encounters $\ge0.82$),
+is not confirmed after correction (H-S3, Holm $p=0.117$), and at the original thresholds it is about one half.
+
+\paragraph{Descriptive context.} Below 25\,m neither deep detector misses the sign at its original threshold; at
+\fpb{} RF-DETR misses up to 4\% of 15--25\,m frames. At 40--60\,m the operating point reverses the ranking: YOLO
+misses 0.50--0.64 at either threshold, RF-DETR 0.25--0.37 at its original threshold and 0.74--0.81 at \fpb{}
+(supplementary Table~\suppref{tab:stopband}). HSV and template matching tuned on the development route do not
+transfer (HSV misses 39--61\% at 8--15\,m and $\ge94\%$ beyond; template $\ge88\%$ at every distance); these are
+functional failures on the new assets, not fog comparisons.
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{False positives of the frozen thresholds on the 14 independent encounters (descriptive; session A, all fogs,
+2,940 frames per detector). FPB: spurious (SPUR) boxes per frame, i.e.\ accepted boxes with IoU$\,<0.1$ to the ego sign; SFR:
+spurious-frame rate; non-sig.: FPB excluding boxes that overlap any other traffic-sign box (type not recorded). One-to-one
+false-positive counts, the quantity used for calibration, differ from SPUR by $<1$\% at the \fpb{} thresholds and by 13\%
+for RF-DETR original (8{,}981 vs.\ 7{,}929 boxes).}
+\label{tab:fptransfer}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Threshold & FPB & SFR & non-sig.\\
+\midrule
+YOLO \fpb{} (0.034) & 0.429 & 0.263 & 0.175\\
+RF-DETR \fpb{} (0.292) & 0.127 & 0.111 & 0.011\\
+YOLO original (0.041) & 0.391 & 0.249 & 0.150\\
+RF-DETR original (0.043) & 2.697 & 0.660 & 1.620\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why H-S1 must be read narrowly (\expl).} The \fpb{} thresholds were calibrated to a nominal 0.05
+one-to-one false positives per frame on a 119-frame development pilot (5 boxes) and do not equalise spurious boxes on the new
+scenes: YOLO produces 3.4 times RF-DETR's spurious boxes per frame (approximately 16 times for non-signage boxes;
+\cref{tab:fptransfer}). In an exploratory sweep that chooses thresholds on the evaluation scenes to match the
+false-positive rate (\cref{fig:p4}), the point estimates favour RF-DETR at low budgets ($\le0.1$ boxes per frame; mean
+difference $-0.08$ to $-0.20$, 10--11 of 14 encounters) and YOLO at high budgets ($\ge0.3$; $+0.07$ to $+0.08$), but no
+matched comparison reaches unadjusted $p<0.05$ and only two of the threshold-recalibrated bootstrap intervals exclude zero
+(one in each direction). At RF-DETR's frozen threshold, the YOLO threshold with the same false-positive rate has a slightly
+higher miss rate ($\Delta=-0.04$ [$-0.17$, 0.09]; 4 vs.\ 10 encounters); the four encounters favouring YOLO at that anchor
+are all in Town13. Leave-one-encounter-out and fog-0-only calibration give the same budget-dependent pattern, but the
+crossover depends on what counts as a false positive: with spurious boxes it lies between budgets 0.1 and 0.2, whereas
+counting only non-signage boxes (closer to a conventional definition) the sign changes between 0.02 and 0.05, and
+YOLO then misses less at every budget $\ge0.05$ (mean difference $+0.055$ to $+0.071$; fixed-threshold intervals exclude
+zero, unadjusted and in-sample; recalibrated intervals were not computed). These are brackets of the budget grid, not
+fitted crossover points (supplementary Table~\suppref{tab:matched}). H-S1 is therefore a statement about two pre-specified
+thresholds, not a ranking of the detectors, and the matched comparison is too uncertain to rank them either.
+
+\begin{figure*}[tb]
+\centering
+\paperfig{P4_stop_miss_vs_fp_tradeoff_v3.pdf}{\textwidth}
+\caption{STOP on 14 independent encounters. (a, b) Miss rate vs.\ spurious boxes per frame as the threshold is
+swept (\expl); markers are the frozen operating points used by H-S1 (circles: original, squares: \fpb;
+thresholds YOLO 0.041/0.034, RF-DETR 0.043/0.292). (c) Difference in 25--40\,m miss rate at empirically matched
+false-positive rates (\expl, thresholds chosen in-sample; unadjusted); thick bars: bootstrap 95\% CI with thresholds
+fixed; thin bars: with thresholds re-calibrated in each resample.}
+\label{fig:p4}
+\end{figure*}
+
+\subsection{Monitors on independent scenes}
+\label{sec:indepmon}
+
+This subsection reports IMON-1 (\cref{sec:imonmethods}); numbers are in \cref{tab:imon} and supplementary
+Section~\suppref{sec:imonsupp}. Evidence class: only M-H2 is \conf; the rest is estimation or \expl.
+
+\paragraph{Missing and wrong outputs both exist here.} Unlike the development route, the independent lane routes contain
+wrong outputs in volume. Of 12{,}908 eligible in-band cells per model, 7{,}501 (UFLD-v2), 5{,}799 (LaneATT) and 382
+(CLRNet) have no reported lane, while CLRNet reports a wrong lane on 1{,}265 of its 12{,}526 reported cells and LaneATT on
+535 of 7{,}109; UFLD-v2 has only 86 wrong cells among 5{,}407 reported (one to three eligible routes), so its wrong-output
+monitoring is untestable. STOP at \fpb{}: YOLO has 658 misses (626 with no accepted box) and RF-DETR 1{,}034 (1{,}032).
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Monitors on independent scenes (IMON-1; 21 lane routes, 14 STOP encounters; session A). Only M-H2 is confirmatory;
+CIs are unit-bootstrap 95\%; $\Delta$ is AUROC(max.\ confidence) minus AUROC(no-box indicator). Within-fog values are
+image-monitor AUROC minus the better orientation of the distance oracle (fog 15--90, per unit).}
+\label{tab:imon}
+\begin{tabular}{@{}L{2.9cm}L{4.65cm}@{}}
+\toprule
+Question & Result\\
+\midrule
+M-H2 box-level confidence, spurious vs.\ correct accepted boxes (\conf) & mean per-encounter AUROC RF-DETR 0.852 (11/11
+encounters $>0.5$), YOLO 0.841 (12/12); Holm $p=0.0005$ for both; pooled 0.849 [0.809, 0.889] and 0.828 [0.769, 0.871]\\
+M-H1 confidence vs.\ no-box baseline, STOP misses at \fpb{} & $\Delta=+0.001$ [0.000, 0.002] RF-DETR (criterion $<0.02$
+met); $+0.027$ [0.005, 0.060] YOLO (not met; 32 box-present misses)\\
+M-H3 image monitors vs.\ distance oracle within fog & $-0.26$ to $-0.64$ for all image monitors and targets with $\ge3$
+units; every CI below 0 (e.g.\ STOP RF-DETR contrast $-0.435$ [$-0.58$, $-0.31$], 12 encounters; UFLD-v2 contrast $-0.280$
+[$-0.38$, $-0.16$], 16 routes)\\
+M-H4 clear-weather alert rate at $\alpha=0.05$ & lane 5.9--9.5\% (met); STOP contrast 7.6\% (met), dark channel 11.4\% and
+spectral 18.6\% (not met)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Box-level confidence is informative (M-H2, \conf).} Among accepted boxes at \fpb{}, confidence ranks correct
+above spurious boxes in every eligible encounter (RF-DETR 11/11, YOLO 12/12; exact sign-flip $p=4.9\times10^{-4}$ and
+$2.4\times10^{-4}$, both Holm 0.0005). The result also holds at the original thresholds (0.859, 0.840; descriptive) and
+increases when spurious boxes that overlap another traffic sign are removed (0.949 for RF-DETR, from only 33 boxes, and
+0.917 for YOLO). The distance oracle is below 0.5 here: boxes nearer the sign are more often spurious. Together with the
+frame-level result (AUROC 0.21--0.24 for a spurious frame given an accepted box, as on the development route) this
+replaces the development-route statement that confidence is ``blind'' to wrong boxes: confidence is informative at box
+level and uninformative at frame level, where a confident correct detection masks the spurious box.
+
+\paragraph{Decision coupling replicates for misses (M-H1).} Where misses are absences of output, maximum confidence adds
+essentially nothing to the no-box indicator: pooled AUROC 1.000 vs.\ 0.999 for RF-DETR ($\Delta=+0.001$), and 0.993 vs.\
+0.976 for YOLO ($\Delta=+0.027$), whose few box-present misses (32 of 658) leave a little room. At the original thresholds
+the gap is larger for RF-DETR ($+0.122$ [0.041, 0.233], 8 encounters; 77 box-present misses). The claim that confidence
+adds nothing beyond the decision is therefore exact for RF-DETR at \fpb{} and approximate for YOLO.
+
+\paragraph{Image-only monitors do not beat the distance oracle within fog (M-H3).} Pooled over fogs, image scores are near
+chance for STOP misses (AUROC 0.48--0.54) and weak for lane missing outputs (UFLD-v2: 0.56--0.63; supplementary
+Table~\suppref{tab:imonpooled}), while the distance oracle reaches 0.93--0.94 for STOP misses. Within a fog level every
+image monitor is below the better orientation of the distance oracle (\cref{tab:imon}). Image scores carry some signal for
+UFLD-v2 only through fog, because its missing-output rate rises with fog (per-route mean AUROC 0.75 [0.66, 0.83] for
+contrast, pooled over fogs). For STOP, fog barely changes failures on these encounters (YOLO misses at \fpb{}: 89 of 420
+at fog 0 vs.\ 115 at fog 90), so an image-level fog detector cannot predict them. This agrees with H-S2 not being
+rejected.
+
+\paragraph{Wrong lane outputs (\expl).} No image monitor is reliable when an output exists: CLRNet pooled AUROC 0.43--0.59
+(dark channel 0.587 [0.47, 0.68]); LaneATT dark channel 0.723 [0.58, 0.83] pooled but 0.528 within fog (3 routes). The
+UFLD-v2 existence probability, CLRNet and LaneATT confidences were not saved and were not re-extracted, so confidence-based
+monitoring of wrong lane outputs remains untested.
+
+\paragraph{Alert budgets transfer poorly.} Calibrated on clear frames of other towns, the realised clear-weather alert rate
+at nominal $\alpha=0.05$ is 5.9--9.5\% for lane frames and 7.6--18.6\% for STOP frames; the dark-channel and spectral STOP
+monitors miss the pre-set 2--10\% band. False-alert rates among non-failure cells rise with fog: UFLD-v2 missing output,
+contrast 0.07 at fog 0 and 1.00 from fog 45; STOP misses, contrast 0.05--0.08 at fog 0 and 0.70--0.78 from fog 45 (dark
+channel 0.22--0.29 and spectral distance 0.50--0.58 at fog $\ge45$; supplementary Fig.~\suppref{fig:imonfog}). The
+development-route statement ``near-constant alarms in fog'' therefore holds for lane monitors but is weaker for STOP.
+
+\paragraph{Scope.} Not re-evaluated: UFLD existence probability, CLRNet/LaneATT confidence, STOP energy and Mahalanobis (they
+need re-inference), NIQE/BRISQUE, and the track-loss, unsupported-box and width-instability scores (pose spacing differs).
+The oracle comparison uses the better of two orientations, which favours the oracle; units are few (14 encounters, 21 routes,
+single-unit towns); pooled AUROCs treat cells of a route as exchangeable (the unit bootstrap accounts for route clustering,
+not for within-route pose correlation). Nothing here concerns driving safety or real fog.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\Cref{tab:claims} separates what the evidence supports from what it only suggests; all statements refer to these CARLA
+scenes.
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Main conclusions, their evidence class and their scope.}
+\label{tab:claims}
+\begin{tabular}{@{}L{7.0cm}L{1.6cm}L{8.3cm}@{}}
+\toprule
+Conclusion & Class & Scope and qualification\\
+\midrule
+UFLD-v2 loses far-lane correctness under fog, and more than CLRNet and LaneATT & \conf & eligible in-band far cells
+(21--30\,m, $|$heading$|\le10^\circ$) of 21 routes in 6 towns; not sharp curves\\
+UFLD-v2's loss is withdrawal of output; its surviving outputs stay correct & \expl{} (+\dev) & post-hoc split on the
+same routes; also seen on the development route\\
+CLRNet's higher in-band correctness in fog is mostly more output, and it is less accurate in fog where curvature
+matters & \expl & 181 curve-dependent cells, three routes dominate; cause unknown\\
+YOLO26s misses fewer 25--40\,m STOP signs than RF-DETR-L & \conf & only at the primary \fpb{} thresholds, which give
+YOLO 3.4$\times$ RF-DETR's spurious boxes on the new scenes; not at the original thresholds; Holm margin 0.003\\
+At empirically matched false-positive rates the detector ranking is budget-dependent & \expl & in-sample thresholds;
+no comparison significant\\
+Fog raises 25--40\,m STOP misses; most spurious boxes are real signs & not confirmed & H-S2 and H-S3 not rejected;
+signage share high only at \fpb{}\\
+Classical STOP detectors fail early, deep detectors do not; clear accuracy does not predict robustness & \dev &
+original thresholds, one route; HSV and template do not transfer to new scenes\\
+Image-only monitors detect fog, not task failure; for STOP misses confidence equals the no-box decision (RF-DETR) or
+nearly (YOLO) & \dev{} + \expl & development route (about 35 scores $\times$ 8 targets); independent scenes replicate it
+for contrast, dark channel, spectral distance, maximum confidence only; energy, Mahalanobis, UFLD existence probability
+not re-tested\\
+Box-level confidence separates correct from spurious accepted boxes (AUROC 0.84--0.85) & \conf & 14 STOP encounters,
+\fpb{}; frame-level confidence does not (0.21--0.24); spurious boxes are mostly real but irrelevant signs\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Reliability belongs to the task, model, operating point and range.} In these CARLA scenes, one RGB stream
+yields different failure points for different consumers. At their original thresholds, classical STOP detectors fail
+early and deep detectors do not; the far-lane fog loss on eligible in-band cells is a property of UFLD-v2 (confirmed on
+independent routes) rather than of fogged lane perception in general; and the STOP ranking changes with the threshold
+and the distance band. Clear-weather accuracy did not predict robustness: template matching had the best clear-weather
+coverage and failed first. A benchmark that reports one curve per task would hide all of this. Reporting
+availability and conditional correctness separately was essential: under a missing-output penalty, UFLD-v2's
+withdrawal, LaneATT's mixture and CLRNet's extra wrong outputs would all appear as the same kind of error.
+
+\paragraph{Detector comparisons are operating-point comparisons.} The original ``many-fold more false alarms'' for
+RF-DETR-L, the common-budget advantage of YOLO26s on the development route, and H-S1 on the new scenes are all
+statements about specific thresholds. Thresholds calibrated in clear weather on one route did not keep false
+positives matched on other scenes, and when false positives were matched in-sample (exploratory), neither detector
+was significantly better. A detector ranking under weather should therefore be reported as a curve over operating
+points, or at budgets calibrated on the evaluation distribution, with the calibration data named.
+
+\paragraph{What this means for monitoring.} In these scenes, image-level scores answer ``is there fog?'', which every
+consumer shares, but not ``is this output wrong?'', which differs by task and failure type: on the development route and
+again on independent scenes they did not separate failures within a fog level better than the distance oracle, and a
+clear-weather alert budget turned into frequent alarms in fog (near-constant for lane monitors, 22--78\% for STOP monitors
+at fog $\ge45$). Confidence-type scores add nothing beyond the accept/reject decision for failures that are absences of
+output (exactly for RF-DETR at \fpb{}, by 0.03 AUROC for YOLO), and a lane monitor built from the reported lane is a
+restatement of the label. Confidence is not useless, however: box-level confidence separates correct from spurious accepted
+boxes, while frame-level confidence cannot flag a spurious box beside a confident correct detection. A useful monitor must
+therefore be validated per task and per failure type, against the missing-output baseline, with oracle baselines and a fixed
+false-alert budget, at the operating point at which the detector is deployed. Monitors that need re-inference, and
+confidence-based monitoring of wrong lane outputs (which exist in volume for CLRNet and LaneATT), remain untested.
+
+\paragraph{Simulation studies need stability gates.} Two of three independent lane acquisitions failed
+repeat-stability gates, one because of simulated-time-dependent sky state that is invisible in any single render.
+Without session-B repeats, render nondeterminism would have entered the fog effects as noise or bias. Per-batch
+world re-initialisation with a simulated-time check removed the known cause; the remaining instance (j15186) was
+handled by the frozen exclusion rule, not explained. We recommend repeat-session gates for any CARLA benchmark that
+compares conditions.
+
+% =====================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{Simulation and stressor.} All results are CARLA renders with one weather factor, one sun position and
+histogram exposure; CARLA fog also changes global appearance. The models are trained on real data (CULane, COCO), so
+part of every effect may be a simulation-to-real gap. Nothing here addresses real fog.
+\item \emph{Operating points.} H-S1 depends on the operating point, passes Holm by 0.003, and compares unequal
+spurious-box rates on the new scenes. The development-route \fpb{} budget (nominally 0.05) was calibrated on one-to-one
+false positives of a 119-frame pilot that shares poses with the evaluation route, and spurious boxes are an
+ego-relevance metric, not conventional false positives; the crossover budget depends on that definition.
+\item \emph{STOP eligibility.} STOP confirmatory status depends on the frozen one-flip SG2 rule; a zero-flip rule
+would make STOP descriptive. One screening fix (D-3) was outcome-aware for screening, before any detector run.
+\item \emph{Monitoring scope.} About 35 monitors were compared post hoc on the development route, where position, scene
+and fog are entangled. On independent scenes only image-only scores, the missing-output baselines and detector confidence
+were re-examined (CPU, 14 encounters, 21 routes, single-unit towns); alert budgets are calibrated on clear frames
+(same-scene on the development route, other towns on the independent scenes, and the STOP development budgets use the
+oracle distance). Monitors that need re-inference were not re-examined, and confidence-based monitoring of wrong lane
+outputs is untested.
+\item \emph{Lane scope.} Lane hypotheses cover eligible in-band far cells at 21--30\,m; sharp curves are untestable
+because all models fail there in clear weather, and the curve-dependent subset is small (181 cells).
+\item \emph{Scene balance and power.} Independent STOP encounters are dominated by two large maps (9 of 14); lane
+towns are unbalanced (Town04 contributes 7 routes). STOP has $n=14$ encounters, lane $n=21$ routes.
+\item \emph{Provenance.} The original RF-DETR package version is unrecorded; the checkpoint and its behaviour were
+verified on all development frames. The sign type of the traffic-sign boxes behind ``signage'' was not recorded, and the
+rationale for the sign of the spurious-box distance oracle is not documented in writing (\cref{sec:monmethods}); both are
+unresolved.
+\item \emph{Verification status.} A read-only audit re-derived \cref{tab:conf}, the spurious-box table, the AUROCs of
+\cref{tab:monitor}, the coverage and sustained-range values of \cref{tab:stop} and the independent-scene monitoring statistics
+from frozen files. The retained-range block of \cref{tab:stop}, the lane-gate table, \cref{fig:fog,fig:lanedev}, \cref{fig:p1,fig:p2,fig:p4}
+(only the numbers quoted in the text were checked) and most supplementary tables are carried from earlier reports and were not
+re-derived (supplementary Section~\suppref{sec:repro}).
+\item \emph{Exploratory analyses} use thresholds or splits chosen after seeing frozen outputs and report unadjusted
+uncertainty.
+\end{enumerate}
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+In these CARLA scenes, a shared camera under fog does not have one reliability: it has one per task, model, operating
+point and range. On a development route, image-level monitors detect fog rather than task failure, and confidence-type
+monitors rank missed detections well only because a miss is an absence of output that they re-read. On independent
+scenes under frozen protocols, the model-specific fog loss of UFLD-v2 on eligible in-band far cells is confirmed, and
+exploratory analysis attributes it to output withdrawal; the STOP detector ranking holds only at the primary pre-specified
+operating point, and matching spurious-box rates (exploratory) did not resolve it. A frozen CPU re-examination of the
+cheapest monitors on the same scenes replicates the development-route conclusions for image-only scores and for
+confidence on misses, and shows that box-level confidence does separate correct from spurious boxes. The natural next
+steps are to re-extract the confidences that were not saved (UFLD-v2 existence probability, CLRNet and LaneATT scores,
+detector logits and features) and test monitors against wrong lane outputs, and to extend the stressors beyond fog.
+
+{
+\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+
+\AtEndDocument{\xrcheckall{M}}
+\end{document}

@@ -1,0 +1,7 @@
+  detector        op  threshold       FPB  miss_25-40  miss_40-60
+0     yolo  original      0.041  0.391497    0.036423    0.574675
+1     yolo  fpb_0.05      0.034  0.428912    0.031463    0.560142
+2   rfdetr  original      0.043  2.696939    0.044643    0.288652
+3   rfdetr  fpb_0.05      0.292  0.126871    0.223639    0.743352
+["P1_lane_route_effects.pdf", "P1_lane_route_effects.png", "P2_failure_type_decomposition.pdf", "P2_failure_type_decomposition.png", "P3_availability_vs_conditional_correctness.pdf", "P3_availability_vs_conditional_correctness.png", "P4_stop_miss_vs_fp_tradeoff.pdf", "P4_stop_miss_vs_fp_tradeoff.png"]
+rc=0

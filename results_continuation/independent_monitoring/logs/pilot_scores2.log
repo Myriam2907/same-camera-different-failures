@@ -1,0 +1,9 @@
+{
+ "started": "2026-11-26T16:43:42+00:00",
+ "pilot": true,
+ "n_frames": 1120,
+ "image_seconds": 2.692978620529175,
+ "image_seconds_per_frame_parallel": 0.002404445196901049,
+ "finished": "2026-11-26T16:43:45+00:00",
+ "total_seconds": 2.8146378993988037
+}

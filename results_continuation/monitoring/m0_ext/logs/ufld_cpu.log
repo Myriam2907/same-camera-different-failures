@@ -1,0 +1,19 @@
+done severity 0
+done severity 15
+done severity 30
+done severity 45
+done severity 60
+done severity 75
+done severity 90
+{
+ "frames": 3045,
+ "matched_to_m0": 3045,
+ "checkpoint": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967",
+ "S1_pass": true,
+ "pexist_far_cpu_vs_gpu_max_abs_diff": 0.0006835428486798301,
+ "pexist_far_cpu_vs_gpu_median_abs_diff": 3.5000701537463846e-05,
+ "torch": "2.11.0+cu128",
+ "device": "cpu",
+ "threads": 24
+}
+UFLD rc=0

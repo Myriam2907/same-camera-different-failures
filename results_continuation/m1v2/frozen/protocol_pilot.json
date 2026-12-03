@@ -1,0 +1,305 @@
+{
+ "frozen_utc": "2026-11-18T23:36:19+00:00",
+ "status": "M1 v2 VALIDATION PILOT (not the evaluation); pilot units excluded from the evaluation draw",
+ "seed": 20261119,
+ "lane_units": [
+  {
+   "unit": "P_straight_Town06",
+   "kind": "lane",
+   "tier": "straight",
+   "town": "Town06",
+   "road_id": 28,
+   "lane_id": -4,
+   "x": 264.1925354003906,
+   "y": 45.347900390625,
+   "yaw_span_95m": 0.0,
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410,
+    "30": 402,
+    "35": 396
+   },
+   "row_median_range_m": {
+    "9": 9.009237764330411,
+    "15": 14.98797008744364,
+    "21": 20.8940783208635,
+    "25": 25.036790992214026,
+    "30": 29.780257356778424,
+    "35": 34.72306711761538
+   },
+   "eligible_cells": 300,
+   "route_csv_sha256": "85a0c088722aea4fbb16f999cf6722eb834e913fd1834f7892afaf4b72d48d26"
+  },
+  {
+   "unit": "P_curve_Town04",
+   "kind": "lane",
+   "tier": "curve",
+   "town": "Town04",
+   "road_id": 22,
+   "lane_id": -3,
+   "x": 284.6331787109375,
+   "y": 164.95652770996094,
+   "yaw_span_95m": 21.39809799194336,
+   "rows": {
+    "9": 502,
+    "15": 444,
+    "21": 420,
+    "25": 410,
+    "30": 402,
+    "35": 396
+   },
+   "row_median_range_m": {
+    "9": 9.008712475601705,
+    "15": 14.994838831089327,
+    "21": 20.91674307677504,
+    "25": 25.075093311157868,
+    "30": 29.84241521066392,
+    "35": 34.81869887668939
+   },
+   "eligible_cells": 300,
+   "route_csv_sha256": "da9692fa43cbfdd9eb55db9faa158c2a73f0c57d244a5b73cabaa548fd55270c"
+  },
+  {
+   "unit": "P_strong_curve_Town05",
+   "kind": "lane",
+   "tier": "strong_curve",
+   "town": "Town05",
+   "road_id": 20,
+   "lane_id": -1,
+   "x": 145.474365234375,
+   "y": 110.3228530883789,
+   "yaw_span_95m": 62.72200012207031,
+   "rows": {
+    "9": 503,
+    "15": 445,
+    "21": 421,
+    "25": 411,
+    "30": 403,
+    "35": 397
+   },
+   "row_median_range_m": {
+    "9": 9.009505101116574,
+    "15": 14.988479269415617,
+    "21": 20.887233585057377,
+    "25": 25.027302335175047,
+    "30": 29.77477815130376,
+    "35": 34.73489423560206
+   },
+   "eligible_cells": 210,
+   "route_csv_sha256": "613b327ec8c58848ec758b317cc7bb32503d20ee400f347304f906ca5563782d"
+  },
+  {
+   "unit": "P_junction_approach_Town03",
+   "kind": "lane",
+   "tier": "junction_approach",
+   "town": "Town03",
+   "road_id": 20,
+   "lane_id": -1,
+   "x": -148.97085571289062,
+   "y": -71.76737213134766,
+   "yaw_span_95m": 0.0,
+   "rows": {
+    "9": 501,
+    "15": 442,
+    "21": 418,
+    "25": 408,
+    "30": 399,
+    "35": 392
+   },
+   "row_median_range_m": {
+    "9": 9.002627006607979,
+    "15": 15.060669878298294,
+    "21": 20.940927576882995,
+    "25": 24.874149900518642,
+    "30": 29.905402229043442,
+    "35": 35.30604264006404
+   },
+   "eligible_cells": 180,
+   "route_csv_sha256": "43b5dfd3f648325e152ef7a8b06cec487f1846c218ca7bacfb23ee31a26b96ba"
+  },
+  {
+   "unit": "P_curve_Town07",
+   "kind": "lane",
+   "tier": "curve",
+   "town": "Town07",
+   "road_id": 20,
+   "lane_id": -1,
+   "x": 54.61534881591797,
+   "y": -147.74871826171875,
+   "yaw_span_95m": 57.67609405517575,
+   "rows": {
+    "9": 504,
+    "15": 445,
+    "21": 421,
+    "25": 411,
+    "30": 402,
+    "35": 396
+   },
+   "row_median_range_m": {
+    "9": 9.00960740308795,
+    "15": 15.055764520950655,
+    "21": 20.88641026774463,
+    "25": 24.927406764098382,
+    "30": 30.1926700456095,
+    "35": 35.172767306965305
+   },
+   "eligible_cells": 135,
+   "route_csv_sha256": "da596fa4bc6af171be18594466a8340ef12411a708eadfe4df0b18cb9f975586"
+  }
+ ],
+ "stop_units": [
+  {
+   "unit": "S_Town05_j2062",
+   "kind": "stop",
+   "town": "Town05",
+   "junction_id": 2062,
+   "stop_xy": [
+    42.7,
+    141.27
+   ],
+   "offline_free_approach_m": 60.0
+  },
+  {
+   "unit": "S_Town07_j169",
+   "kind": "stop",
+   "town": "Town07",
+   "junction_id": 169,
+   "stop_xy": [
+    -148.66,
+    -23.87
+   ],
+   "offline_free_approach_m": 60.0
+  }
+ ],
+ "render": {
+  "protocol": "M1 P1 via continuation/m1/lane_pilot.run_batch (settle 60, warmup 60, wind 0, fixed_delta 0.05, histogram exposure)",
+  "lane_fogs": {
+   "A": [
+    0,
+    60,
+    90
+   ],
+   "B": [
+    0,
+    60
+   ]
+  },
+  "stop_fogs": {
+   "A": [
+    0,
+    60,
+    90
+   ],
+   "B": [
+    0,
+    60
+   ]
+  },
+  "lane_poses": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   32,
+   34,
+   36,
+   38,
+   40,
+   42,
+   44,
+   46,
+   48,
+   50,
+   52,
+   54,
+   56,
+   58,
+   60,
+   62,
+   64,
+   66,
+   68,
+   70,
+   72,
+   74,
+   76,
+   78,
+   80,
+   82,
+   84,
+   86,
+   88,
+   90,
+   92,
+   94,
+   96,
+   98
+  ],
+  "sessions": "A and B = fresh CARLA servers; opposite GPUs when two GPUs are idle, otherwise the same GPU (deviation recorded)",
+  "semantic": "session A, fog 0, STOP units: semantic segmentation camera with identical intrinsics/mount"
+ },
+ "lane_gt": "v1 gt_for_pose (route centreline +/- half lane width) and v1 eligibility E1-E4 (pipeline.gt_table); targets [9, 15, 21, 25, 30, 35]",
+ "stop_gt": {
+  "ego_sign": "TrafficSigns level bounding box nearest the matched STOP actor (<= 5 m; original collector rule), 8 corners projected with lane_eval.geometry (same camera model as lane GT)",
+  "eligible": "all 8 corners in front of camera, box inside image and not touching the border (STOP v2 rule), range 8-60 m",
+  "ego_irrelevant_signs": "every other TrafficSigns level box within 80 m, projected the same way",
+  "occlusion_check": "fraction of the projected ego box covered by TrafficSigns semantic pixels (session A, fog 0)",
+  "labels": "miss = no accepted box with IoU >= 0.5 to the ego box; spurious = accepted box IoU < 0.1 to ego box; spurious_signage if that box has IoU >= 0.1 with an ego-irrelevant sign box, else spurious_background"
+ },
+ "models": {
+  "lane": [
+   "UFLD-v2 (L1 decode, culane_res18, SHA 9566...f967)",
+   "CLRNet R18 (protocol lane_baselines/clrnet, ckpt 042f0a1e...)",
+   "LaneATT R18 (protocol lane_baselines/laneatt, ckpt fada2fde...)"
+  ],
+  "stop": [
+   "YOLO26s (yolo26s.pt; imgsz 1280, conf 0.001, iou 0.7, class 11, max_det 50)",
+   "RF-DETR-L (rfdetr 1.12.1, rf-detr-large-2026.pth, resolution 704, threshold 0.001)"
+  ],
+  "stop_thresholds_frozen_from_dev": {
+   "yolo": {
+    "original": 0.041,
+    "fpb_0.05": 0.034
+   },
+   "rfdetr": {
+    "original": 0.043,
+    "fpb_0.05": 0.292
+   }
+  },
+  "no retraining or tuning": true
+ },
+ "pilot_gates": {
+  "PG1_freeze": "protocol + route/GT hashes written before any rendering or inference",
+  "PG2_render_complete": "all planned batches present, PNG count/decoding, camera pose error <= 1e-3 m",
+  "PG3_render_reproducibility": "per lane unit: p95 over poses of mean |dGrey| (sessions A vs B) <= 1e-3 at fog 0 and 60 (= G1 pixel rule)",
+  "PG4_lane_gt_consistency": "every lane unit has eligible cells at 9 and 15 m; GT width within 0.5-1.5x lane_width/m_per_px; GT recomputation identical",
+  "PG5_label_stability": "per lane unit and model: label flips A vs B <= G1 rule (0, or <= 1 if >= 100 eligible cells)",
+  "PG6_lane_model_sanity": "frozen lane_eval clear-weather GATE passes for all 3 models on the straight unit (9 m row)",
+  "PG7_positivity": "B3 near-continuation corridor-correct <= 50 % at 25 m on clear curve units (G5); informational in the pilot",
+  "PG8_stop_gt_quality": "median semantic coverage of eligible ego boxes >= 0.2 and >= 90 % of eligible boxes with coverage > 0; YOLO or RF-DETR best IoU >= 0.5 on >= 80 % of clear eligible frames at 10-30 m",
+  "PG9_inference": "all 5 models run on pilot renders; two passes byte-identical"
+ },
+ "full_run_stopping_rules": "as M1V2_DESIGN.md section 2 (G1-G7)",
+ "code_sha256": {
+  "analyze.py": "527840f38f7ccfb0d6daef88ae4573af8935f858fa36070cce6d40452ca3cc51",
+  "carla_stage.py": "ac41f183678d39e4a8d9989df5850210bc4bc82773efae1075bd7e660f34c695",
+  "freeze.py": "d9176170ab571fd4d004a3b1b5bad5b4ba6cd6df38759559b409ffd439cc53c6",
+  "infer_lane.py": "3d104a64e0e5231dc6d6972b9917a106f668e19d838fa650668b2fccc1d7b5ea",
+  "infer_stop.py": "8e1ec78c418b8cfba26708360832da7101118a0d593debf4780520cb429f8cf1",
+  "m1v2_common.py": "ea647e6930dea5eaa8e7b05e7e632e3f13b1ebcdcf4fe8d75054d136e2a12721"
+ }
+}

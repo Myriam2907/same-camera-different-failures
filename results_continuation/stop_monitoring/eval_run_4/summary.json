@@ -1,0 +1,52 @@
+{
+ "reproduction_gate": {
+  "yolo": {
+   "frames": 3045,
+   "miss_agree": 3045,
+   "spur_agree": 3045,
+   "agreement": 1.0,
+   "PASS": true,
+   "frozen_box_labels_reproduce_M0": {
+    "miss": 3045,
+    "spur": 3045,
+    "frames": 3045
+   }
+  },
+  "rfdetr": {
+   "frames": 3045,
+   "miss_agree": 3045,
+   "spur_agree": 3041,
+   "agreement": 0.9986863711001642,
+   "PASS": true,
+   "frozen_box_labels_reproduce_M0": {
+    "miss": 3045,
+    "spur": 3045,
+    "frames": 3045
+   }
+  }
+ },
+ "regression_vs_m0_run1": {
+  "rows_old": 966,
+  "matched": 966,
+  "max_abs_diff_auroc": 1.1102230246251565e-16,
+  "max_abs_diff_auprc": 1.1102230246251565e-16
+ },
+ "derived_label_counts": {
+  "stop_spurbg_rfdetr": {
+   "sum": 60,
+   "size": 3045
+  },
+  "stop_spurbg_yolo": {
+   "sum": 25,
+   "size": 3045
+  },
+  "stop_spursig_rfdetr": {
+   "sum": 213,
+   "size": 3045
+  },
+  "stop_spursig_yolo": {
+   "sum": 194,
+   "size": 3045
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"note": "features_rfdetr_INVALID_posenc_hook: RF-DETR feature hook captured the positional encoding (constant); logits/energy and boxes were valid. eval_run_1/2 superseded (RF-DETR Mahalanobis NaN); re-run as eval_run_3/4 after fixing the hook."}

@@ -1,0 +1,6 @@
+[2026-11-20T17:31:41Z] SIGTERM to pgid 793227
+[2026-11-20T17:32:12Z] still alive after 30 s -> SIGKILL
+[2026-11-20T17:32:15Z] remaining in group: 0
+ports 2370-2372 free
+0, 0 %, 0 MiB, 143771 MiB
+1, 0 %, 0 MiB, 143771 MiB

@@ -1,0 +1,79 @@
+{"rows": 11760, "n_spur_mismatch": 0, "n_spur_frozen_missing": 0}
+                                                0         1         2         3
+detector                                   rfdetr    rfdetr      yolo      yolo
+op                                       fpb_0.05  original  fpb_0.05  original
+frames                                       2940      2940      2940      2940
+accepted                                     2282     11552      3547      3415
+hit_boxes                                    1906      2980      2285      2263
+frames_with_hit                              1906      2571      2282      2261
+dup_extra_hits                                  0       409         3         2
+frames_with_dup                                 0       375         3         2
+partial_0p1_0p5                                 3       643         1         1
+spurious_lt0p1                                373      7929      1261      1151
+spurious_on_other_sign                        340      3167       746       710
+partial_on_other_sign                           1        95         0         0
+conv_fp                                       376      8981      1265      1154
+lenient_fp                                    376      8572      1262      1152
+spur_frames                                   327      1940       774       732
+conv_fp_frames                                330      2099       778       735
+accepted_per_frame                        0.77619  3.929252  1.206463  1.161565
+dup_extra_hits_per_frame                      0.0  0.139116   0.00102   0.00068
+partial_0p1_0p5_per_frame                 0.00102  0.218707   0.00034   0.00034
+spurious_lt0p1_per_frame                 0.126871  2.696939  0.428912  0.391497
+spurious_on_other_sign_per_frame         0.115646  1.077211  0.253741  0.241497
+conv_fp_per_frame                        0.127891  3.054762  0.430272  0.392517
+lenient_fp_per_frame                     0.127891  2.915646  0.429252  0.391837
+spur_frame_rate                          0.111224  0.659864  0.263265   0.24898
+spurious_nonsignage                            33      4762       515       441
+spurious_nonsignage_per_frame            0.011224  1.619728   0.17517      0.15
+conv_fp_excl_real_other_signs                  35      5719       519       444
+conv_fp_excl_real_other_signs_per_frame  0.011905  1.945238  0.176531   0.15102
+  detector        op  threshold  eligible_frames  accepted  hit_boxes  frames_with_hit  dup_extra_hits  partial_0.1_0.5  spurious_lt0.1  conv_fp  lenient_fp  spur_frames  conv_fp_per_frame  spurious_per_frame
+0     yolo  original      0.041             4158      2614       2303             2301               2                0             311      313         311          294           0.075277            0.074796
+1     yolo  fpb_0.05      0.034             4158      2676       2335             2332               3                0             341      344         341          315           0.082732            0.082011
+2   rfdetr  original      0.043             4158     11226       2665             2661               4               71            8490     8565        8561         2397           2.059885            2.041847
+3   rfdetr  fpb_0.05      0.292             4158      2428       2081             2081               0                0             347      347         347          330           0.083454            0.083454
+[
+{
+"detector": "yolo",
+"op_id": "original",
+"threshold": 0.041,
+"calib_recall": 0.6386554621848739,
+"calib_fp_per_frame": 0.03361344537815126
+},
+{
+"detector": "yolo",
+"op_id": "fpb_0.05",
+"threshold": 0.034,
+"calib_recall": 0.680672268907563,
+"calib_fp_per_frame": 0.04201680672268908
+},
+{
+"detector": "rfdetr",
+"op_id": "original",
+"threshold": 0.043,
+"calib_recall": 0.6722689075630253,
+"calib_fp_per_frame": 2.563025210084034
+},
+{
+"detector": "rfdetr",
+"op_id": "fpb_0.05",
+"threshold": 0.292,
+"calib_recall": 0.5294117647058824,
+"calib_fp_per_frame": 0.04201680672268908
+},
+{
+"detector": "hsv",
+"op_id": "original",
+"threshold": NaN,
+"calib_recall": NaN,
+"calib_fp_per_frame": NaN
+},
+{
+"detector": "template",
+"op_id": "original",
+"threshold": NaN,
+"calib_recall": NaN,
+"calib_fp_per_frame": NaN
+}
+]

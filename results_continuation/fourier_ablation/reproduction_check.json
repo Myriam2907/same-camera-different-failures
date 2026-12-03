@@ -1,0 +1,21 @@
+{
+ "position_subset": "samples 51-137 (M0 frame set); trial aggregates and threshold use 87 of 181 positions and therefore differ from the saved 181-position values (informational only)",
+ "n_compared": 3045,
+ "n_saved": 3045,
+ "max_abs_diff": 3.2356658585114273e-19,
+ "max_rel_diff": 1.0561528111048903e-13,
+ "trial_max_abs_diff": 1.3480388487247806e-06,
+ "window_ids": [
+  104,
+  115,
+  12
+ ],
+ "window_mean_max_abs_diff": 1.1858461261560205e-20,
+ "threshold_recomputed": 2.7712949661815003e-06,
+ "threshold_saved": 2.8073659065869326e-06,
+ "window_subset_of_m0_set": true,
+ "PASS_position_level": true,
+ "PASS_window_20_26m": true,
+ "m0_pooled_specdist_max_abs_diff": 9.8879238130678e-17,
+ "m0_pooled_specdist_rows": 3045
+}

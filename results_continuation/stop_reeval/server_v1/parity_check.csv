@@ -1,0 +1,17 @@
+detector,quantity,max_abs_diff,pass
+hsv,coverage,8.326672684688674e-17,True
+hsv,D_first,0.0,True
+hsv,fp_lenient,0.0,True
+hsv,fp_one_to_one_minus_lenient(total),0.0,True
+template,coverage,9.020562075079397e-17,True
+template,D_first,0.0,True
+template,fp_lenient,0.0,True
+template,fp_one_to_one_minus_lenient(total),0.0,True
+yolo,coverage,0.0,True
+yolo,D_first,0.0,True
+yolo,fp_lenient,0.0,True
+yolo,fp_one_to_one_minus_lenient(total),2.0,True
+rfdetr,coverage,0.0,True
+rfdetr,D_first,0.0,True
+rfdetr,fp_lenient,0.0,True
+rfdetr,fp_one_to_one_minus_lenient(total),4.0,True

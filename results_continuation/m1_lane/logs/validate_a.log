@@ -1,0 +1,7 @@
+
+[2026-11-18T08:45:36+00:00] $ scdf-carla: validate-a --config full
+[2026-11-18T08:45:36+00:00] validate_a: 13500 images, 0 missing batches
+[2026-11-18T08:46:04+00:00] {"utc": "2026-11-18T08:46:04+00:00", "VA1_completeness": true, "VA2_geometry": true, "VA3_render_stability_images": true, "PASS": true}
+[2026-11-18T08:46:04+00:00] GATE VA1_completeness: PASS
+[2026-11-18T08:46:04+00:00] GATE VA2_geometry: PASS
+[2026-11-18T08:46:04+00:00] GATE VA3_render_stability_images: PASS

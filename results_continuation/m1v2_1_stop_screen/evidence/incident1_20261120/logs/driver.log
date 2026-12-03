@@ -1,0 +1,4 @@
+[2026-11-19T22:54:53+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+[2026-11-19T23:17:47+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+[2026-11-20T05:16:12+00:00] STATUS round round 1 (expansion, 12 candidates, need 7): online GT for 12 candidates
+GT step failed rc=-6

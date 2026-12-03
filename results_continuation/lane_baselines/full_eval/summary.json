@@ -1,0 +1,50 @@
+{
+ "determinism": {
+  "all_identical": true,
+  "files": {
+   "clrnet:per_frame_grid_predictions.csv": true,
+   "clrnet:lanes_all.csv.gz": true,
+   "clrnet:eval/checks.json": true,
+   "clrnet:eval/clear_gate.csv": true,
+   "clrnet:eval/per_frame_cells.csv.gz": true,
+   "clrnet:eval/per_trial_common55.csv": true,
+   "clrnet:eval/reliable_range.csv": true,
+   "clrnet:eval/summary_common55.csv": true,
+   "laneatt:per_frame_grid_predictions.csv": true,
+   "laneatt:lanes_all.csv.gz": true,
+   "laneatt:eval/checks.json": true,
+   "laneatt:eval/clear_gate.csv": true,
+   "laneatt:eval/per_frame_cells.csv.gz": true,
+   "laneatt:eval/per_trial_common55.csv": true,
+   "laneatt:eval/reliable_range.csv": true,
+   "laneatt:eval/summary_common55.csv": true
+  }
+ },
+ "ego_rederivation_matches_frozen_grid": false,
+ "nms": [
+  {
+   "model": "clrnet",
+   "frames": 3045,
+   "cand_in_median": 12.0,
+   "cand_in_max": 15,
+   "kept_median": 4.0,
+   "frames_with_suppression": 3045,
+   "frames_min_rel_margin_lt_1e-3": 0,
+   "frames_min_rel_margin_lt_1e-5": 0,
+   "overall_min_rel_margin": 0.0786463967347756,
+   "frames_with_tied_scores": 0
+  },
+  {
+   "model": "laneatt",
+   "frames": 3045,
+   "cand_in_median": 18.0,
+   "cand_in_max": 25,
+   "kept_median": 4.0,
+   "frames_with_suppression": 3045,
+   "frames_min_rel_margin_lt_1e-3": 0,
+   "frames_min_rel_margin_lt_1e-5": 0,
+   "overall_min_rel_margin": 0.52466943359375,
+   "frames_with_tied_scores": 573
+  }
+ ]
+}

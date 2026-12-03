@@ -1,0 +1,41 @@
+{
+ "eligible_candidates": 21,
+ "candidates_screened": 25,
+ "eligible_by_town": {
+  "Town03": 2,
+  "Town04": 5,
+  "Town05": 2,
+  "Town06": 11,
+  "Town07": 1
+ },
+ "chosen": [
+  "cand_13",
+  "cand_25",
+  "cand_07",
+  "cand_28",
+  "cand_01",
+  "cand_12",
+  "cand_20",
+  "cand_05",
+  "cand_02",
+  "cand_17",
+  "cand_09",
+  "cand_15"
+ ],
+ "chosen_by_town": {
+  "Town03": 2,
+  "Town04": 3,
+  "Town05": 2,
+  "Town06": 4,
+  "Town07": 1
+ },
+ "n_towns": 5,
+ "town_order": [
+  "Town05",
+  "Town06",
+  "Town04",
+  "Town07",
+  "Town03"
+ ],
+ "PASS": true
+}

@@ -1,0 +1,27 @@
+{
+ "pyiqa": "0.1.13",
+ "niqe_lower_better": true,
+ "brisque_matlab_lower_better": true,
+ "note": "pyiqa brisque (torch) raised a shape error on ~40% of fog frames; brisque_matlab (MATLAB-compatible BRISQUE model) used instead (post-hoc implementation choice)",
+ "frames": 3045,
+ "by_severity_mean": {
+  "niqe": {
+   "0": 3.049,
+   "15": 2.902,
+   "30": 2.913,
+   "45": 3.735,
+   "60": 3.886,
+   "75": 4.039,
+   "90": 4.189
+  },
+  "brisque_matlab": {
+   "0": 29.512,
+   "15": 27.675,
+   "30": 27.048,
+   "45": 16.727,
+   "60": 8.439,
+   "75": 4.285,
+   "90": 4.106
+  }
+ }
+}

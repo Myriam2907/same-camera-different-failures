@@ -1,0 +1,13 @@
+op_id,detector,subset,recall,fp,D_sus
+original,yolo,all5,0.628,5.2,32.9
+original,yolo,excl_trial3,0.626,5.2,30.5
+original,yolo,trial3_only,0.633,5.0,42.8
+original,rfdetr,all5,0.678,294.2,32.2
+original,rfdetr,excl_trial3,0.674,292.8,30.1
+original,rfdetr,trial3_only,0.692,300.0,40.8
+fpb_0.05,yolo,all5,0.654,7.0,33.7
+fpb_0.05,yolo,excl_trial3,0.651,7.2,31.3
+fpb_0.05,yolo,trial3_only,0.667,6.0,43.3
+fpb_0.05,rfdetr,all5,0.548,8.2,30.2
+fpb_0.05,rfdetr,excl_trial3,0.55,8.5,28.4
+fpb_0.05,rfdetr,trial3_only,0.542,7.0,37.4

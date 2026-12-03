@@ -1,0 +1,37 @@
+R1_Town03 0 1 179.9 s
+BATCH R1_Town03 fog0 s1 gpu1 wall=197s
+R1_Town03 30 2 181.5 s
+BATCH R1_Town03 fog30 s2 gpu1 wall=199s
+R1_Town03 60 1 149.6 s
+BATCH R1_Town03 fog60 s1 gpu1 wall=167s
+R1_Town03 90 2 147.7 s
+BATCH R1_Town03 fog90 s2 gpu1 wall=164s
+R2_Town04 0 2 221.5 s
+BATCH R2_Town04 fog0 s2 gpu1 wall=237s
+R2_Town04 30 1 224.3 s
+BATCH R2_Town04 fog30 s1 gpu1 wall=241s
+R2_Town04 60 2 181.5 s
+BATCH R2_Town04 fog60 s2 gpu1 wall=198s
+R2_Town04 90 1 182.7 s
+BATCH R2_Town04 fog90 s1 gpu1 wall=200s
+R3_Town05 0 1 186.2 s
+BATCH R3_Town05 fog0 s1 gpu1 wall=203s
+R3_Town05 30 2 187.4 s
+BATCH R3_Town05 fog30 s2 gpu1 wall=202s
+R3_Town05 60 1 143.7 s
+BATCH R3_Town05 fog60 s1 gpu1 wall=160s
+R3_Town05 90 2 144.2 s
+BATCH R3_Town05 fog90 s2 gpu1 wall=161s
+R4_Town06 0 2 239.7 s
+BATCH R4_Town06 fog0 s2 gpu1 wall=256s
+R4_Town06 30 1 242.7 s
+BATCH R4_Town06 fog30 s1 gpu1 wall=260s
+R4_Town06 60 2 204.1 s
+BATCH R4_Town06 fog60 s2 gpu1 wall=220s
+R4_Town06 90 1 202.9 s
+BATCH R4_Town06 fog90 s1 gpu1 wall=220s
+bridge 0 2 115.7 s
+BATCH bridge sev0 s2 gpu1 wall=128s
+bridge 30 2 118.1 s
+BATCH bridge sev30 s2 gpu1 wall=132s
+WORKER_DONE

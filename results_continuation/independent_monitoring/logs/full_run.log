@@ -1,0 +1,6 @@
+start 2026-11-26T16:44:35Z
+image_features.csv identical
+image_profiles.npy identical
+stop_output_scores.csv identical
+smoke ok 2026-11-26T16:46:20Z
+done 2026-11-26T16:47:25Z elapsed_s=170

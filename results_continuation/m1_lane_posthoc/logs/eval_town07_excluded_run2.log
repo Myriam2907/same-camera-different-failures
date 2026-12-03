@@ -1,0 +1,2 @@
+[2026-11-18T20:50:23+00:00] POST-HOC EXPLORATORY evaluate town07_excluded run 2 dropped ['E12_Town07']
+[2026-11-18T20:51:55+00:00] evaluate run_2: 30611 eval cells, 3688 failures, supported strata 23

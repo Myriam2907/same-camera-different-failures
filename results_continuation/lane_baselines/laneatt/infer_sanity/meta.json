@@ -1,0 +1,23 @@
+{
+ "frames": 44,
+ "frameset": "sanity",
+ "crop_rows_from": 0,
+ "S1": {
+  "ckpt": "/home/user1/Do_with_collected_data/third_party/lane_weights/laneatt/experiments/laneatt_r18_culane/models/model_0015.pt",
+  "sha256": "fada2fde1d07a76fd06cce8f1e8d16283126bb4b1760b6b8d5c5088198606c2d",
+  "n_keys": 128,
+  "missing": [],
+  "unexpected": [],
+  "ckpt_fields": [
+   "epoch",
+   "model",
+   "optimizer",
+   "scheduler"
+  ],
+  "S1_pass": true
+ },
+ "device": "cpu",
+ "nms": "cpu_port",
+ "sec_per_frame_median": 0.03556579351425171,
+ "utc": "2026-11-18T22:12:32.740144+00:00"
+}

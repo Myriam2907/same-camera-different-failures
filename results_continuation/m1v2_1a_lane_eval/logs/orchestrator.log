@@ -1,0 +1,6 @@
+[2026-11-21T17:12:08Z] STATUS freeze GT cell table + GT recompute check
+[2026-11-21T17:12:13Z] STATUS FAILED freeze_eval rc=2 (see logs/freeze.log)
+[2026-11-21T17:13:56Z] STATUS freeze GT cell table + GT recompute check
+[2026-11-21T17:14:00Z] STATUS inference pass 1: ufld, clrnet, laneatt (CPU, 16 threads each, nice 10)
+[2026-11-21T17:34:06Z] STATUS inference pass 2: ufld, clrnet, laneatt (CPU, 16 threads each, nice 10)
+[2026-11-21T17:53:19Z] STATUS INFERENCE_COMPLETED 6/6 outputs written; sha256 in state/inference_sha256.txt; gates not evaluated yet

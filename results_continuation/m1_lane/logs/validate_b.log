@@ -1,0 +1,6 @@
+
+[2026-11-18T08:52:43+00:00] $ scdf-carla: validate-b --config full
+[2026-11-18T08:52:44+00:00] {"VB1": false, "VB2": true, "same_impl": true, "cells_s1": 41034, "fail_s1": 4778}
+[2026-11-18T08:52:44+00:00] GATE label_implementation: PASS
+[2026-11-18T08:52:44+00:00] GATE VB1_render_stability_labels: FAIL
+[2026-11-18T08:52:44+00:00] STOP: gate VB1_render_stability_labels failed

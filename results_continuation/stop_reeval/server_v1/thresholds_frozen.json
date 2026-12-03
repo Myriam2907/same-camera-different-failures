@@ -1,0 +1,194 @@
+{
+  "frozen_utc": "2026-11-17T19:37:50.089431+00:00",
+  "calibration_data": {
+    "yolo": "results/sign_yolo_iou/clear_drift",
+    "rfdetr": "results/sign_rfdetr_iou/clear_drift"
+  },
+  "calibration_inputs_sha256": {
+    "results/sign_yolo_iou/clear_drift": "7edee3abd26b661b04cee71ee6b9ad2b64dd1a932156790132b7450066f09755",
+    "results/sign_rfdetr_iou/clear_drift": "48dc262e02edec29d00163c8a124cb71ad56c085d3be51da97bf4bcc75f26e8f"
+  },
+  "warning": "pilot shares the evaluation route: development data, not independent",
+  "operating_points": [
+    {
+      "detector": "yolo",
+      "op_id": "original",
+      "family": "original",
+      "target": null,
+      "threshold": 0.041,
+      "note": "manuscript operating point (within-40 m F1 tie, highest threshold)",
+      "calib_recall": 0.6416666666666667,
+      "calib_fp_per_frame": 0.03333333333333333
+    },
+    {
+      "detector": "yolo",
+      "op_id": "fpb_0.01",
+      "family": "fp_budget",
+      "target": 0.01,
+      "threshold": 0.097,
+      "note": "",
+      "calib_recall": 0.5666666666666667,
+      "calib_fp_per_frame": 0.008333333333333333
+    },
+    {
+      "detector": "yolo",
+      "op_id": "fpb_0.05",
+      "family": "fp_budget",
+      "target": 0.05,
+      "threshold": 0.03,
+      "note": "",
+      "calib_recall": 0.7083333333333334,
+      "calib_fp_per_frame": 0.05
+    },
+    {
+      "detector": "yolo",
+      "op_id": "fpb_0.1",
+      "family": "fp_budget",
+      "target": 0.1,
+      "threshold": 0.015,
+      "note": "",
+      "calib_recall": 0.7416666666666667,
+      "calib_fp_per_frame": 0.09166666666666666
+    },
+    {
+      "detector": "yolo",
+      "op_id": "fpb_0.5",
+      "family": "fp_budget",
+      "target": 0.5,
+      "threshold": 0.005,
+      "note": "",
+      "calib_recall": 0.775,
+      "calib_fp_per_frame": 0.5
+    },
+    {
+      "detector": "yolo",
+      "op_id": "rec_0.5",
+      "family": "matched_recall",
+      "target": 0.5,
+      "threshold": 0.343,
+      "note": "",
+      "calib_recall": 0.5,
+      "calib_fp_per_frame": 0.0
+    },
+    {
+      "detector": "yolo",
+      "op_id": "rec_0.6",
+      "family": "matched_recall",
+      "target": 0.6,
+      "threshold": 0.069,
+      "note": "",
+      "calib_recall": 0.6,
+      "calib_fp_per_frame": 0.016666666666666666
+    },
+    {
+      "detector": "yolo",
+      "op_id": "rec_0.7",
+      "family": "matched_recall",
+      "target": 0.7,
+      "threshold": 0.03,
+      "note": "",
+      "calib_recall": 0.7083333333333334,
+      "calib_fp_per_frame": 0.05
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "original",
+      "family": "original",
+      "target": null,
+      "threshold": 0.043,
+      "note": "manuscript operating point (within-40 m F1 tie, highest threshold)",
+      "calib_recall": 0.675,
+      "calib_fp_per_frame": 2.566666666666667
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "fpb_0.01",
+      "family": "fp_budget",
+      "target": 0.01,
+      "threshold": 0.39,
+      "note": "",
+      "calib_recall": 0.525,
+      "calib_fp_per_frame": 0.008333333333333333
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "fpb_0.05",
+      "family": "fp_budget",
+      "target": 0.05,
+      "threshold": 0.241,
+      "note": "",
+      "calib_recall": 0.5333333333333333,
+      "calib_fp_per_frame": 0.05
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "fpb_0.1",
+      "family": "fp_budget",
+      "target": 0.1,
+      "threshold": 0.199,
+      "note": "",
+      "calib_recall": 0.575,
+      "calib_fp_per_frame": 0.1
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "fpb_0.5",
+      "family": "fp_budget",
+      "target": 0.5,
+      "threshold": 0.118,
+      "note": "",
+      "calib_recall": 0.6083333333333333,
+      "calib_fp_per_frame": 0.5
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "rec_0.5",
+      "family": "matched_recall",
+      "target": 0.5,
+      "threshold": 0.495,
+      "note": "",
+      "calib_recall": 0.5,
+      "calib_fp_per_frame": 0.008333333333333333
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "rec_0.6",
+      "family": "matched_recall",
+      "target": 0.6,
+      "threshold": 0.127,
+      "note": "",
+      "calib_recall": 0.6,
+      "calib_fp_per_frame": 0.425
+    },
+    {
+      "detector": "rfdetr",
+      "op_id": "rec_0.7",
+      "family": "matched_recall",
+      "target": 0.7,
+      "threshold": 0.031,
+      "note": "",
+      "calib_recall": 0.7,
+      "calib_fp_per_frame": 4.625
+    },
+    {
+      "detector": "hsv",
+      "op_id": "original",
+      "family": "original",
+      "target": null,
+      "threshold": NaN,
+      "note": "fixed pipeline output; not sweepable from saved data",
+      "calib_recall": NaN,
+      "calib_fp_per_frame": NaN
+    },
+    {
+      "detector": "template",
+      "op_id": "original",
+      "family": "original",
+      "target": null,
+      "threshold": NaN,
+      "note": "fixed pipeline output; not sweepable from saved data",
+      "calib_recall": NaN,
+      "calib_fp_per_frame": NaN
+    }
+  ]
+}

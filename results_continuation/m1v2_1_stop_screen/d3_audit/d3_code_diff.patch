@@ -1,0 +1,26 @@
+--- analyze_r2_stop.py (pre-D3, post-D2)
++++ analyze_r2_stop.py (post-D3, frozen)
+@@ -108,15 +108,18 @@
+         _MAPS[u["town"]] = carla.Map(u["town"], C.xodr(u["town"]).read_text())
+     mp = _MAPS[u["town"]]
+     rp = (C.R1 / "frozen_r1/d2/routes" if u["group"] == "P3" else SG / "routes") / f"{u['unit']}_route.csv"
+-    r0 = pd.read_csv(rp).iloc[0]
++    R = pd.read_csv(rp)
++    sx, sy = u["stop_xy"]
++    r0 = R.iloc[int(np.argmin(np.hypot(R.x - sx, R.y - sy)))]     # D-3: route pose nearest the sign (rows run far -> near)
+     wp = mp.get_waypoint(carla.Location(x=float(r0.x), y=float(r0.y), z=float(r0.z)), project_to_road=True, lane_type=carla.LaneType.Driving)
+     seen, d = {(wp.road_id, wp.lane_id)}, 0.0
+-    while d < 30.0:
++    while d < 30.0 and not wp.is_junction:                         # D-3: last pre-junction road/lane (frozen SG4b text)
+         nx = wp.next(0.5)
+-        if not nx:
+-            break
++        if len(nx) != 1:
++            break                                                    # end of road or branch point = junction entry
+         wp, d = nx[0], d + 0.5
+-        seen.add((wp.road_id, wp.lane_id))
++        if not wp.is_junction:
++            seen.add((wp.road_id, wp.lane_id))
+     tw = tuple(m["trigger_wp"][:2])
+     return bool(tw in seen), sorted(seen)
+ 

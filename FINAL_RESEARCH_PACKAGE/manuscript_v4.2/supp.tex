@@ -1,0 +1,860 @@
+% Supplementary material for "Same Camera, Different Failures" (manuscript V4.2; official CVPR 2027 author kit).
+% Numbers: results_continuation/paper_preparation/FINAL_CONSOLIDATION_V2.md, section8_validation/, section8_followup/,
+% stop_monitoring/SECTION7_COMPLETION_REPORT.md, monitoring/m0/report/M0_REPORT.md (server repository).
+% Build: compiles on its own, in any order relative to main.tex (cross-document numbers live in xrefs.tex).
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{iftex}
+\ifXeTeX\usepackage[T1]{fontenc}\fi   % tectonic/XeTeX only: lets the kit's Times (ptm) load; no-op under pdfLaTeX
+\usepackage[pagenumbers]{cvpr}
+\newcommand{\conf}{\textsc{conf}}
+\newcommand{\expl}{\textsc{expl}}
+\newcommand{\dev}{\textsc{dev}}
+\newcommand{\fpb}{fpb\_0.05}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{placeins}            % explicit \FloatBarrier where a section must not let floats escape
+\usepackage{cuted}               % in-place full-width strip for Table S1 (page 1)
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.6}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\input{xrefs}
+\def\confName{CVPR}
+\def\confYear{2027}
+
+\graphicspath{{figures/}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Same Camera, Different Failures:\\ Task-Specific Robustness in Autonomous Driving Vision}
+
+\begin{document}
+\maketitlesupplementary
+
+% ---------------------------------------------------------------------
+\section{Evidence classes and sources}
+\label{sec:classes}
+\conf: pre-specified hypotheses on independent scenes (frozen and hashed before the outputs were read; not registered externally; frozen protocol and analysis plan, Holm-corrected).
+\expl: post-hoc analysis of frozen outputs; uncertainty unadjusted. \dev: development route (one CARLA route,
+35 recordings, five non-independent lateral variants). Every number is traceable to a frozen output file and the
+code that produced it; \cref{tab:claimmap} in \cref{sec:repro} maps each main-paper claim to its source. Section
+and table numbers without an ``S'' refer to the main paper.
+
+% ---------------------------------------------------------------------
+% Table S1 is an in-place strip; it must start in the left column, so it precedes the S2 heading.
+\begin{strip}
+\centering\small
+\captionof{table}{Gate outcomes on the independent scenes (\conf).}
+\label{tab:gates}
+\begin{tabular}{@{}p{2.6cm}p{6.7cm}p{6.6cm}@{}}
+\toprule
+Gate & Criterion & Result\\
+\midrule
+L-G0 freeze & protocol and code hashes frozen before acquisition & pass (protocol \texttt{491ba214}, amendment \texttt{91a33c23})\\
+S-INIT & elapsed simulated time after re-init within 0.10\,s of the reference & 252/252 batches (max deviation 0.05\,s)\\
+L-G2 completeness & every batch, 50 frames, camera pose $<1$\,cm & 252/252\\
+L-G3 pixel & session A vs.\ B, fog 0/60, p95 mean $|\Delta|\le10^{-3}$ & 56/56 pairs\\
+L-G3 labels & flips $\le1\%$ of eligible and $\le5\%$ of failure cells, per route$\times$model$\times$fog & 167/168; I116\_Town06\_straight excluded\\
+L-G4 reproducibility & two inference passes byte-identical & 3/3 models\\
+L-G5 sanity & PG6r criteria on 2 calibration routes & 3/3 models (3 criteria not evaluable on a zero-variance route)\\
+L-G6 support & $\ge12$ routes in $\ge4$ towns & 21 routes, 6 towns\\
+L-G7 monitor leakage & monitor normalisation from calibration data only & not applicable to acquisition; the separate monitor analysis IMON-1 (\cref{sec:imonsupp}) has its own leakage, leave-one-town-out and determinism gates (pass)\\
+\midrule
+STOP screen & SG1 (pixel, fog 0 and 60), SG3--SG5 (ground truth, identity, visibility) & 16 encounters (12 primary), 5 towns, 11 expansion attempts\\
+S-INIT & as above, per town & 144/144 batches\\
+Pose check & camera within 0.01\,m of plan & 144/144 after D-5 (frame correction only)\\
+SG2 & $\le1$ flip per encounter$\times$detector$\times$fog$\times$operating point$\times$label (30 poses) & 14/16 pass (12.5\% excluded; stopping rule 25\%)\\
+SG2 sensitivity & zero-flip variant (pre-specified, reporting only) & 8/16 would fail $\Rightarrow$ STOP descriptive\\
+Confirmatory condition & $\ge10$ encounters in $\ge2$ towns & 14 encounters, 5 towns\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\end{strip}
+
+\begin{table*}[!htb]
+\centering\small
+\caption{Protocol amendments and deviations, in time order. ``Unread'': made before any output it could affect was read.
+For A-D, the CLRNet and LaneATT pass-1 lane outputs already existed (written 17:25) but no inference output had been
+opened when the plan was frozen (2026-11-21 17:32:41 UTC); it is therefore unread, not blind.}
+\label{tab:amend}
+\begin{tabular}{@{}p{0.9cm}p{2.2cm}p{6.3cm}p{0.9cm}p{4.9cm}@{}}
+\toprule
+ID & Stage & Change & Unread & Impact\\
+\midrule
+D-1 & STOP screen & lane-membership check (SG4b) walks forward from the pose nearest the sign & yes & superseded by D-3\\
+D-2 & STOP screen & attribute bug fix in the screening analysis; gate unchanged & yes & none\\
+D-3 & STOP screen & SG4b walk starts at the pose nearest the sign (route files run far$\to$near) & \textbf{no} & found after the first screening output, before any detector; applied to all encounters; audit: 12/12 true triggers, 0/54 wrong lanes\\
+D-4 & STOP protocol & fog-60 re-screen of 9 large-map encounters before freezing the list & yes & stricter; 4 removed\\
+A-L & lane acquisition & world re-initialisation before every batch, S-INIT gate; full re-render & yes & fixes sim-time-dependent sky state (previous attempt failed 15/28)\\
+A-G & lane evaluation & ground truth recomputed from rendered route files & yes & 3 of 2,294 in-band cells changed\\
+A-D & lane analysis & strict per-fog label-flip rule; ``not evaluable'' on a zero-variance calibration route & yes & stricter; excluded I116\\
+A-S & STOP acquisition & per-batch re-initialisation as in A-L, 30 poses & yes & as A-L\\
+I-1 & STOP screen & watchdog and resume fix after a CARLA server hang & yes & one technical exclusion\\
+A-T & STOP descriptive & template baseline added (LFS object hash-verified) & yes & descriptive only\\
+D-5 & STOP acquisition & pose check in the global frame (large-map origin rebasing), tolerance unchanged & yes & none on images; 144/144 batches within the unchanged 0.01\,m tolerance\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Independent-scene protocol}
+\label{sec:protocol}
+\Cref{tab:gates} lists every stability, completeness and support gate of the independent-scene stage with its
+outcome, \cref{tab:amend} lists all protocol amendments and deviations in time order, and \cref{tab:sg2} details
+the two SG2 exclusions. All gates were frozen with the protocols before acquisition; the SG2 zero-flip rule is a
+pre-specified sensitivity check and was not used for eligibility. Only D-3 was made after an output it could affect
+was read (a screening output, before any detector run); the lane rule A-D was fixed after two of three lane models'
+inference outputs had been written but before any was opened.
+
+\paragraph{Selection.} Lane routes were drawn from map geometry with a fixed seed into five tiers; the 22
+confirmatory routes comprise 8 curve, 4 strong-curve, 6 junction-approach, 2 mild-curve and 2 straight routes, and
+the 21 retained after L-G3 lie in Town03 (3), Town04 (7), Town05 (4), Town06 (5), Town07 (1) and Town10HD (1). STOP
+encounters came from two steps: candidates of the earlier screening rounds (Town05/07 and the large maps
+Town12/13/15) were re-checked, and then a frozen seeded expansion order over Town12 and Town13 (interleaved) was
+followed until 16 encounters passed (cap 40); screening excluded 8 junctions for scientific reasons and one (\texttt{LM\_Town13\_j4277})
+for a simulator error. After SG2, the 14 encounters are 2 in Town05, 2 in Town07, 5 in Town12, 4 in Town13 and 1 in
+Town15; 3 of them are ROI-only and enter H-S1/H-S2 only.
+
+\paragraph{Render and evaluation counts.} Lane: 28 routes $\times$ 50 poses $\times$ (7 fogs in session A + fogs 0 and 60 in
+session B) $=28\times450=12{,}600$ PNG renders: 21 confirmatory retained routes (9{,}450 $=$ 7{,}350 session A + 2{,}100 session B),
+1 confirmatory route excluded by L-G3 (450), 4 descriptive routes (1{,}800) and 2 calibration routes (900). Evaluated: 1{,}844
+eligible in-band cells at 21--30\,m per model and fog (12{,}908 per model over 7 fogs). STOP: the render folders hold 5{,}568 files,
+of which 4{,}320 are RGB renders ($16$ encounters $\times$ 30 poses $\times$ 9 batches: 7 fogs in session A $=3{,}360$, fogs 0 and 60 in
+session B $=960$), 960 are fog-0 segmentation frames (not scored by any detector) and 288 are bookkeeping files (144 \texttt{frames\_rendered.csv}
+and 144 \texttt{DONE} markers). Detector evaluation uses the 14 retained encounters $\times$ 30 poses $\times$ 7 fogs $=2{,}940$ session-A
+frames per detector (25--40\,m band: 118 frames per fog); the 2 SG2-excluded encounters contribute 420 session-A frames that are not
+evaluated, and the 960 session-B frames serve the SG2 gate only. The development route has 35 recordings $\times$ 181 poses;
+its STOP evaluation uses 4{,}158 eligible frames and the joint monitoring frame set has 3{,}045 frames.
+
+\paragraph{Ground truth.} Lane ground-truth cells were recomputed from the rendered route files before any inference
+output existed, after a first freeze failed its own equality check against design-time tables (amendment A-G; 3 of
+2,294 in-band far cells changed membership).
+
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The two SG2 exclusions (flips between sessions A and B out of 30 poses; failing cells only).}
+\label{tab:sg2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}p{5.4cm}@{}}
+\toprule
+Encounter & Failing cells and likely cause\\
+\midrule
+LM\_Town12\_j15186 (primary candidate) & fog 0 only: RF-DETR original spurious 4, RF-DETR \fpb{} miss 2, YOLO original
+spurious 3, YOLO \fpb{} spurious 2. Coincides with the only acquisition pixel anomaly (ROI 0.043, global 0.016);
+root cause of the render difference unknown.\\
+LM\_Town13\_j14758 (ROI-only candidate) & RF-DETR original spurious, fog 60: 2. Pixels clean (ROI $3.8\times10^{-5}$);
+two poses close to the 0.043 threshold.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Additional confirmatory and descriptive results}
+\label{sec:extra}
+\Cref{tab:sens} reports the descriptive sensitivity of the H-L1 statistic to the error threshold and to the
+row-scaled label; the direction of every model's effect is unchanged. \Cref{tab:dist} gives in-band correctness by
+distance on the 21 confirmatory routes and \cref{tab:tier} the route-level $d$ by tier. Availability over all
+cells changes from fog 0 to fog 90 as follows: UFLD-v2 0.634$\to$0.383, CLRNet 0.779$\to$0.866, LaneATT
+0.452$\to$0.453 (peak 0.540 at fog 45). Out-of-band clear-weather far correctness (the curvature floor) is 0.106
+(UFLD-v2), 0.079 (CLRNet) and 0.014 (LaneATT).
+
+STOP (14 encounters): \cref{tab:stopband} gives miss rates by distance band and \cref{tab:hs} the H-S2 and H-S3
+tests at both operating points. HSV's spurious-frame rate is 0.200, with 0.2\% on signage; the template baseline has
+a spurious-frame rate of 0.025 and no correct detection beyond 25\,m. Both baselines have zero A/B flips except
+isolated HSV flips, and pass 1 equals pass 2 for every detector.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Lane H-L1 sensitivity (descriptive): mean $d$, routes with $d>0$ of 21 in parentheses.}
+\label{tab:sens}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Label & UFLD-v2 & CLRNet & LaneATT\\
+\midrule
+$\tau=0.30$\,m (primary) & $+.346$ (16) & $-.124$ (5) & $+.008$ (9)\\
+$\tau=0.15$\,m & $+.275$ (15) & $-.059$ (6) & $+.008$ (8)\\
+$\tau=0.50$\,m & $+.394$ (16) & $-.090$ (2) & $-.056$ (8)\\
+row-scaled & $+.341$ (16) & $-.130$ (4) & $+.008$ (9)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Eligible in-band correctness by distance, fog 0 $\to$ fog 90, 21 independent routes (descriptive).}
+\label{tab:dist}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Distance & UFLD-v2 & CLRNet & LaneATT\\
+\midrule
+9\,m & .990$\to$.974 & .990$\to$.992 & .890$\to$.996\\
+21\,m & .753$\to$.459 & .859$\to$.954 & .525$\to$.513\\
+30\,m & .594$\to$.050 & .715$\to$.793 & .474$\to$.213\\
+35\,m & .486$\to$.007 & .630$\to$.697 & .536$\to$.228\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Mean route-level $d$ by tier (descriptive; each tier has only 2--8 routes). Strong curves are
+floor-limited: clear-weather far correctness is already low.}
+\label{tab:tier}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & curve & junction & mild & straight & strong\\
+\midrule
+UFLD-v2 & .355 & .439 & .702 & .267 & .033\\
+CLRNet & $-.161$ & $-.012$ & .017 & .000 & $-.322$\\
+LaneATT & .027 & .068 & .113 & .418 & $-.273$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{STOP miss rate by distance band on 14 independent encounters: range over the seven fog levels
+(descriptive; session A). The first band starts at 8\,m.}
+\label{tab:stopband}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Detector & 8--15\,m & 15--25\,m & 25--40\,m & 40--60\,m\\
+\midrule
+YOLO orig. & 0 & 0 & .00--.15 & .54--.64\\
+YOLO \fpb & 0 & 0 & .00--.15 & .50--.63\\
+RF-DETR orig. & 0 & 0 & .00--.12 & .25--.37\\
+RF-DETR \fpb & 0 & .00--.04 & .14--.39 & .74--.81\\
+HSV & .39--.61 & .99--1 & .96--1 & .94--1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{H-S2 and H-S3 at both operating points. Original-threshold rows are secondary and descriptive (no Holm
+adjustment). Counts: $+/-/$ties.}
+\label{tab:hs}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & Mean [95\% CI] & counts & $p$ (Holm)\\
+\midrule
+H-S2 YOLO \fpb & $+.047$ [$-.024$, .142] & 4/2/8 & .688 (1.0)\\
+H-S2 RF-DETR \fpb & $+.068$ [$-.104$, .234] & 6/4/4 & .754 (1.0)\\
+H-S2 YOLO orig. & $+.022$ [$-.090$, .140] & 4/2/8 & .688\\
+H-S2 RF-DETR orig. & $+.033$ [$-.089$, .170] & 3/2/9 & 1.0\\
+H-S3 \fpb{} (9 enc.) & median .963 & 8/1/0 & .039 (.117)\\
+H-S3 orig.\ (11 enc.) & median .471 & 5/6/0 & 1.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Exploratory analyses}
+\label{sec:expl}
+All analyses in this section are post hoc and their uncertainty is unadjusted; they do not replace or re-test any
+frozen hypothesis. They read only frozen label and detection files.
+
+\paragraph{Lane failure types.} \Cref{fig:p3} shows output availability and correctness given an output; panel (c)
+is the curve-dependent-cell check cited in main-paper Section~\mainref{sec:indep}. A failed cell is \emph{missing}
+if one or both ego boundaries are absent (identical to the frozen availability flag on all 73,811 cells with a missing boundary),
+\emph{invalid} if both are present but fail the width/straddle check, and \emph{wrong} if valid but beyond
+$\tau$. \Cref{tab:decomp} decomposes $d$, \cref{tab:compo} gives the composition by fog, and \cref{tab:transitions}
+follows the same pose and distance from fog 0 to fogs 60--90. The curve-dependent (``discriminative'') cells are
+the in-band 25\,m cells on which straight continuation of the near lane fails; there are 181 on 10 routes, 150 of
+them on I049, I050 and I072, so this check is small and concentrated. On out-of-band cells, 255 of UFLD-v2's 1,088
+clear-weather failures are wrong positions, whereas all 1,203 of its fog-90 failures are missing outputs; CLRNet's
+wrong-position failures rise from 483 to 687.
+
+\paragraph{Matched false positives (STOP).} \Cref{tab:matched} lists the comparison of the two deep detectors at
+empirically matched spurious boxes per frame (FPB), with thresholds chosen on the evaluation scenes (each detector
+uses its most permissive threshold with FP $\le$ target). Leave-one-encounter-out calibration gives mean $D$ of
+$-0.130/-0.157/-0.181/-0.087$ at targets 0.01/0.02/0.05/0.10 and $+0.042/+0.076/+0.068$ at 0.2/0.3/0.5 (smallest
+$p=0.092$); fog-0-only calibration and the spurious-frame-rate metric give the same pattern with a crossover between
+0.1 and 0.2; counting only non-signage spurious boxes moves the crossover to 0.02--0.05 (mean difference $-0.042$ and $-0.038$ at budgets 0.01 and 0.02, then
+$+0.069$, $+0.071$, $+0.066$, $+0.064$ and $+0.055$ at 0.05, 0.1, 0.2, 0.3 and 0.5; fixed-threshold bootstrap intervals exclude zero from
+0.05 up, e.g.\ [0.0004, 0.142] at 0.05 and [0.020, 0.129] at 0.1; unadjusted, in-sample thresholds; recalibrated intervals were not computed
+for this definition; the crossovers are brackets of the budget grid, not fitted values). With thresholds
+re-calibrated inside each bootstrap resample only budgets 0.02 (RF-DETR lower) and 0.5 (YOLO lower) have intervals
+excluding zero. False positives are counted only on the 2,940 evaluated frames, all of which contain an ego sign.
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.86\textwidth]{P3_availability_vs_conditional_correctness_notitle.pdf}
+\caption{(\expl) (a) Output availability and (b) correctness given an output, eligible in-band cells at 21--30\,m;
+(c) CLRNet correctness at 25\,m on cells where straight continuation of the near lane is wrong (n=181) or right
+(n=409). CLRNet's fog ``gain'' is concentrated where continuation suffices.}
+\label{fig:p3}
+\end{figure*}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{(\expl) Route-level decomposition of $d$ into the change in missing-cell and wrong-output rates
+(fog-hi minus fog 0; route-bootstrap 95\% CI).}
+\label{tab:decomp}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & $d$ & $\Delta$ missing & $\Delta$ wrong\\
+\midrule
+UFLD-v2 & $+.346$ & $+.394$ [.20, .58] & $-.048$ [$-.11$, .00]\\
+CLRNet & $-.124$ & $-.103$ [$-.19$, $-.03$] & $-.021$ [$-.10$, .05]\\
+LaneATT & $+.008$ & $-.063$ [$-.22$, .08] & $+.072$ [$-.00$, .18]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{2.5pt}
+\caption{(\expl) Composition of eligible in-band cells at 21--30\,m (1,844 per model and fog). Miss.\ share: share
+of failures that are missing outputs; corr.\,$|$\,out: correct given an output; err: median error of present
+outputs (m).}
+\label{tab:compo}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model, fog & fail & miss.\ share & avail. & corr.\,$|$\,out & err\\
+\midrule
+UFLD-v2, 0 & .304 & .886 & .731 & .953 & .046\\
+UFLD-v2, 30 & .723 & .998 & .278 & .994 & .078\\
+UFLD-v2, 90 & .672 & 1.00 & .328 & 1.00 & .062\\
+CLRNet, 0 & .163 & .319 & .948 & .883 & .032\\
+CLRNet, 45 & .091 & .210 & .981 & .927 & .036\\
+CLRNet, 90 & .100 & .000 & 1.00 & .900 & .040\\
+LaneATT, 0 & .478 & .966 & .538 & .970 & .022\\
+LaneATT, 45 & .421 & .889 & .626 & .925 & .032\\
+LaneATT, 90 & .604 & .916 & .447 & .886 & .057\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{2.5pt}
+\caption{(\expl) Pose-matched transitions from fog 0 to fogs 60/75/90 (same route, pose and distance).}
+\label{tab:transitions}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Transition & UFLD-v2 & CLRNet & LaneATT\\
+\midrule
+correct $\to$ missing & 59.1\% & 0.04\% & 23.6\%\\
+correct $\to$ wrong & 0.03\% (1) & 2.3\% & 1.2\%\\
+wrong $\to$ correct & 0\% & 51.7\% & 7.8\%\\
+wrong $\to$ missing & 100\% & 0\% & 86.7\%\\
+missing $\to$ correct & 25.5\% & 56.3\% & 15.7\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{1.6pt}
+\caption{(\expl) YOLO26s vs.\ RF-DETR-L at empirically matched spurious boxes per frame (FPB), 14 encounters,
+thresholds chosen in-sample. $D$: RF-DETR minus YOLO 25--40\,m miss rate (positive: YOLO misses less). Fixed CI:
+encounter bootstrap ($B=10{,}000$) with the in-sample thresholds held fixed; recal.\ CI: both thresholds re-chosen in
+every resample ($B=2{,}000$). Counts: YOLO lower / RF-DETR lower / ties; $p$: unadjusted two-sided sign test.}
+\label{tab:matched}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+FPB & $t_{\text{Y}}$ / $t_{\text{RF}}$ & $D$ & fixed CI & recal.\ CI & counts & $p$\\
+\midrule
+0.01 & .793/.685 & $-.147$ & [$-.25$, $-.05$] & [$-.274$, .013] & 3/10/1 & .09\\
+0.02 & .723/.617 & $-.156$ & [$-.26$, $-.05$] & [$-.295$, $-.004$] & 3/11/0 & .06\\
+0.05 & .608/.444 & $-.196$ & [$-.32$, $-.06$] & [$-.327$, .042] & 3/11/0 & .06\\
+0.10 & .437/.332 & $-.084$ & [$-.23$, .07] & [$-.252$, .126] & 4/10/0 & .18\\
+0.127$^a$ & .351/.292 & $-.041$ & [$-.17$, .09] & -- & 4/10/0 & .18\\
+0.20 & .177/.213 & $+.044$ & [$-.04$, .13] & [$-.095$, .150] & 6/4/4 & .75\\
+0.30 & .069/.162 & $+.079$ & [.02, .14] & [$-.000^c$, .146] & 7/4/3 & .55\\
+0.429$^b$ & .034/.128 & $+.076$ & [.03, .13] & -- & 7/2/5 & .18\\
+0.50 & .025/.116 & $+.072$ & [.02, .13] & [.019, .131] & 7/2/5 & .18\\
+\bottomrule
+\multicolumn{7}{@{}p{\columnwidth}@{}}{\footnotesize $^a$RF-DETR frozen \fpb{} threshold; $^b$YOLO frozen \fpb{}
+threshold (anchors: one threshold frozen, no recalibrated CI computed). $^c$lower bound $-1.4\times10^{-5}$: the
+interval includes zero.}\\
+\multicolumn{7}{@{}p{\columnwidth}@{}}{\footnotesize \emph{Why fixed CIs and sign tests disagree.} The fixed-threshold
+bootstrap treats thresholds chosen on these same encounters as known, so it ignores selection uncertainty and is
+optimistic; the recalibrated CI includes it. The two methods also test different things: the bootstrap concerns the
+\emph{mean} difference, which a few encounters with large differences can dominate, whereas the sign test uses only
+the \emph{direction} per encounter (ties dropped) and, with 13--14 non-tied encounters, reaches $p<0.05$ only if at
+most 2 favour the other detector. Inference should rest on the recalibrated CIs and the sign test: only budgets 0.02
+(RF-DETR lower) and 0.5 (YOLO lower) have recalibrated CIs excluding zero, no sign test is significant, and none of
+this is adjusted for the 9 budgets compared.}
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Monitoring details (development route)}
+\label{sec:monextra}
+This section supports main-paper Section~\mainref{sec:monitor}. All results here are \dev{}; the independent-scene
+monitor analysis (IMON-1) is in \cref{sec:imonsupp}.
+
+\paragraph{Protocol.} The frozen monitoring protocol (M0) fixed labels, leave-one-variant-out clear calibration,
+distance bands, the support rule ($\ge30$ failures and $\ge30$ non-failures per stratum), AUROC/AUPRC, risk--coverage
+and alert budgets ($\alpha=0.01/0.05/0.10$) before evaluation; its labels were rebuilt independently from ground
+truth and detector outputs with 0 disagreements, no score table contains a ground-truth column, and two independent
+runs are byte-identical. NIQE, BRISQUE, the STOP energy and Mahalanobis scores, the signage split and the
+risk--coverage figures are post-hoc extensions. \Cref{tab:monfamilies} lists the monitors.
+
+\paragraph{Alert budgets, orientation and calibration.} Scores are z-normalised with the mean and SD (floor $10^{-12}$) of the
+calibration frames, which is monotone and does not change rankings. The alert threshold is \texttt{np.quantile(z\_cal, 0.95,
+method="higher")} and a frame alerts if its score is strictly larger. For continuous scores about 4.6\% of calibration frames exceed the
+threshold and 0.5--1.3\% equal it; for discrete scores the tie mass is large (lane reach has 17 distinct values, 0.7\% above and 4.6\%
+equal; the STOP candidate count is 55.6\% equal for RF-DETR; STOP track loss for RF-DETR is 100\% equal, so its threshold is the
+maximum and it can never alert). The realised clear-weather alert rate over all monitors and targets lies between 0.0\% and 10.3\%.
+Directions (all fixed in code before the first output, 2026-11-17 22:15:10 UTC; the design note of 22:08 states ``higher $=$
+riskier''): contrast, gradient, saturation, high-frequency ratio and spectral slope are negated (low value $=$ risk), the dark
+channel is not, NIQE and BRISQUE are the raw pyiqa scores (higher $=$ worse quality, so BRISQUE's 0.31/0.45 is a genuine
+below-chance result), the STOP candidate count is not inverted (AUROC 0.002 for misses, 0.99--1.00 for spurious boxes), and the
+distance oracle is $+$distance for lane and STOP misses and $-$distance for STOP spurious boxes. Known test-dependent elements:
+STOP z-scores and thresholds are conditioned on the true-distance band; calibration is same-scene; the best independent monitor per
+stratum is the post-hoc maximum of 13 scores; lane normalisation uses the ground-truth-eligible frames at the evaluated row; the
+hand-set image region of the spurious-signage score was validated visually on the development route; and the rationale for the
+negative spurious-box oracle sign cannot be established from the files.
+
+\paragraph{Monitoring conditional on an output (development route).} Missing-output baseline: for lane failures at 25, 23, 21 and
+19\,m the rule ``no valid anchor at or above the target row'' has confusion TP/FP/FN/TN of 191/0/0/1{,}734, 43/0/0/2{,}022,
+43/0/0/2{,}162 and 2/0/0/2{,}343, so lane reach, the missing-output indicator and the failure label coincide, and output-present lane
+frames (1{,}734 at 25\,m) contain no wrong output. For STOP, the no-accepted-box rule covers 855 of 859 YOLO misses (the 4 others lie at
+40--55\,m) and 1{,}102 of 1{,}102 RF-DETR misses, with pooled AUROC 0.998 and 1.000 (maximum confidence 1.000 and 1.000). Among frames with
+an accepted box (YOLO 2{,}190, of which 211 spurious; RF-DETR 1{,}943, of which 266), frame-level maximum confidence has AUROC 0.136 and
+0.220 for a spurious frame; box-level (accepted boxes at \fpb{}: YOLO 2{,}676 boxes with 341 spurious, RF-DETR 2{,}428 with 347)
+it ranks correct above spurious boxes with AUROC 0.902 and 0.899.
+
+\paragraph{Detector re-runs.} YOLO26s was re-run with the original settings (image size 1280, confidence floor 0.001,
+NMS IoU 0.7, STOP class, at most 50 boxes) and reproduces the frozen labels on 3,045/3,045 frames. RF-DETR-L
+reproduces misses on 3,045/3,045 and spurious boxes on 3,041/3,045 frames; its top boxes match within 0.1\,px and
+confidence within $1.5\times10^{-3}$. A first RF-DETR feature hook captured the positional encoding (constant across
+frames); those runs are kept as superseded and only the corrected runs are cited. The sigmoid of the top STOP logit
+equals the top STOP box confidence wherever that anchor or query yields a STOP box; the exceptions (YOLO 197 frames,
+all below 0.02 confidence; RF-DETR 2 frames) are explained by post-processing.
+
+\paragraph{Spurious boxes.} The frozen spurious label was split post hoc by a location rule validated visually
+(rear of a cross-street STOP sign or a yield sign): YOLO 211 spurious frames, of which 194 signage (92\%) and 25
+background (below support); RF-DETR 266, of which 213 signage (80\%) and 60 background. \Cref{tab:spurmon} gives
+the monitors' AUROC for these targets.
+
+\paragraph{Unsupported or undefined strata.} STOP misses below 25\,m have no failures; for RF-DETR all frames at
+40--55\,m fail; YOLO background spurious boxes have no supported stratum; lane failures exist only at Fog30/75/90
+(21--25\,m) and only for UFLD-v2; false alarms on sign-free frames cannot be scored (no boxes saved there). All
+unsupported strata are listed with counts in the monitoring report.
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Monitors evaluated on the development route. Role: \emph{independent} (reference-free image score),
+\emph{coupled} (built from the detector's decision variable or accepted outputs), \emph{oracle} (not deployable),
+\emph{diagnostic} (needs a same-pose clear reference).}
+\label{tab:monfamilies}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+Family & Scores & Role\\
+\midrule
+image-only & RMS contrast (full, road), gradient, Laplacian, saturation, dark channel, spectral slope, pooled-clear Fourier distance, NIQE, BRISQUE & independent\\
+ & same-pose Fourier distance & diagnostic\\
+model-dep. & UFLD existence probability, lane MSP, lane energy, lane Mahalanobis; lane reach ($\equiv$ missing-output indicator, from the reported output) & coupled / novelty\\
+ & STOP max.\ confidence, energy (top anchor/query), Mahalanobis (backbone), confidence gap, candidate count & coupled / novelty\\
+task & lane-width instability; STOP track loss; unsupported box (no support in the preceding 2\,m) & coupled to outputs\\
+oracle & fog level; true distance & oracle\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{AUROC for spurious STOP boxes (pooled; \dev). Signage: real ego-irrelevant signs; background: other
+spurious boxes (YOLO background below support).}
+\label{tab:spurmon}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Monitor & YOLO sig. & RF sig. & RF backgr.\\
+\midrule
+contrast & 0.85 & 0.82 & 0.37\\
+Fourier (pooled) & 0.41 & 0.34 & 0.31\\
+max.\ confidence & 0.15 & 0.38 & 0.29\\
+energy & 0.16 & 0.37 & 0.32\\
+Mahalanobis & 0.62 & 0.61 & 0.32\\
+confidence gap & 0.79 & 0.99 & 0.68\\
+candidate count & 0.64 & 0.91 & 0.75\\
+unsupported box & 0.65 & 0.66 & 0.54\\
+distance oracle & 0.65 & 0.55 & 0.65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{figS2_risk_coverage_v41.pdf}
+\caption{(\dev, post hoc) Risk--coverage curves: selective risk among accepted frames when frames are accepted in
+order of increasing risk score. Colour gives the family (blue: image-only; orange/brown: model-dependent; green:
+task-specific; grey: oracles; black: random) and line style the monitor (legend). Re-plotted for readability from
+the frozen curve data; values unchanged.}
+\label{fig:riskcov}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.85\textwidth,trim=0 16 0 0,clip]{alert_rates_lane25.pdf}
+\caption{(\dev) Clear-calibrated alerting for UFLD-v2 lane failure at 25\,m ($\alpha=0.05$, thresholds from the clear
+frames of the other four variants). Left: false-alert rate on non-failure frames; the three image monitors coincide
+at 100\% from Fog15 (lines overlap). Right: recall, undefined where a fog level has no failures. The clear budget
+does not hold under fog.}
+\label{fig:alerts}
+\end{figure*}
+
+% ---------------------------------------------------------------------
+\section{Development-route figures and tables}
+\label{sec:devextra}
+These development-route results (\dev) support main-paper Section~\mainref{sec:dev}: coverage, sustained range and
+false positives at all four deep-detector operating points (\cref{tab:sustained}), retained-range curves
+(\cref{fig:srel}), per-trial false-positive counts of the original evaluation (\cref{tab:fp}), the Fourier ablation
+(\cref{tab:ablation}), the exposure diagnostic (\cref{tab:exposure}), the deep-detector trade-off at the original
+thresholds (\cref{fig:tradeoff}), qualitative detector outputs (\cref{fig:examples}), and image, spectral and task
+measurements on one window (\cref{fig:window,fig:globallocal}). At the common budget YOLO26s also has the longer
+sustained range at budgets 0.01 and 0.1 (28/28 cells over four sustained-range definitions and seven fog levels;
+26/28 at 0.5). The original manuscript also reported a polynomial lane fitter as 13.89 and 14.82 times worse than
+the trivial predictor; only one polynomial result exists in the saved outputs (14.8 times, under a missing-output
+penalty), so 13.89 cannot be traced to any saved quantity and has been removed.
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{(\dev) Deep detectors at both operating points, corrected re-evaluation (border-clipped ground truth
+excluded), mean of five variants: coverage, sustained range (2\,m windows, 80\%) and false-positive boxes per trial
+(range over fog).}
+\label{tab:sustained}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Detector & \shortstack{coverage\\(clear / Fog90)} & \shortstack{sustained, m\\(clear / Fog90)} & FP/trial\\
+\midrule
+YOLO @0.041 & .625 / .468 & 41.7 / 33.9 & 5.0--12.8\\
+RF-DETR @0.043 & .675 / .539 & 40.0 / 38.1 & 84--528\\
+YOLO @0.034 & .641 / .470 & 42.4 / 34.0 & 5.8--14.4\\
+RF-DETR @0.292 & .532 / .438 & 37.6 / 28.9 & 4.8--13.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{(\dev) False-positive outputs per trial at the original thresholds, as in the original evaluation (120--121
+evaluable approach frames per trial, frames with border-clipped ground truth included; classical: outputs; deep:
+boxes). Compare across fog within a detector. The corrected re-evaluation (\cref{tab:sustained}) excludes the 226 of
+17,096 detector-frames whose ground-truth box touches the image border and gives YOLO 5.0--12.8 and RF-DETR 84--528
+boxes per trial.}
+\label{tab:fp}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Fog & 0 & 15 & 30 & 45 & 60 & 75 & 90\\
+\midrule
+HSV & 32.2 & 47.0 & 54.8 & 44.0 & 25.0 & 9.6 & 1.4\\
+Template & 0.0 & 10.2 & 0.0 & 0.0 & 0.4 & 3.0 & 3.4\\
+YOLO26s & 4.8 & 5.2 & 6.6 & 13.2 & 11.2 & 11.0 & 11.6\\
+RF-DETR-L & 294.2 & 534.8 & 477.0 & 131.0 & 117.0 & 104.0 & 85.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\caption{(\dev) Fourier ablation (one change at a time; route samples 51--137): Spearman rank correlation of each
+variant with the implemented score. Every variant keeps Fog30$>$Fog45 in 5/5 variants, over the full approach and in
+the 20--26\,m window.}
+\label{tab:ablation}
+\begin{tabular}{@{}p{5.9cm}r@{}}
+\toprule
+Variant & Spearman $\rho$\\
+\midrule
+implemented (normalise 2-D log-power, then radial mean) & 1\\
+mean subtraction & 0.9999\\
+DC removal & 0.9999\\
+no log transform & 0.88\\
+normalise after radial mean (originally described order) & 0.994\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\caption{(\dev) HSV under histogram vs.\ a tested fixed exposure (ISO 100, shutter 200, gamma 2.2); not
+luminance-matched, so it does not isolate exposure as a cause.}
+\label{tab:exposure}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Histogram & Fixed\\
+\midrule
+Clear correct detections & 72.1\% & 30.9\%\\
+Clear false positives / trial & 32.2 & 83.2\\
+$D_{45}-D_{30}$ & 3.81\,m & 1.09\,m\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Claim-to-source map (paths relative to \texttt{results\_continuation/} on the server repository).}
+\label{tab:claimmap}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}p{1.1cm}>{\raggedright\arraybackslash}p{9.3cm}@{}}
+\toprule
+Claim group (main paper) & Class & Primary source\\
+\midrule
+Lane gate, development lane results (Table~\mainref{tab:lanegate}, Fig.~\mainref{fig:lanedev}) & \dev & \path{lane_eval/l1/REPORT.md}; \path{lane_baselines/SECTION5_FULL_EVALUATION_REPORT.md}; \path{docs/lane_eval_v1.md} (repo root)\\
+STOP retained range, coverage, sustained range, false positives (Table~\mainref{tab:stop}) & \dev & \path{tier_a_server/tier_a_comparison.csv}; \path{docs/stop_reeval_server_v2.md} (repo root); \path{stop_gt_check/STOP_GT_CHECK.md}\\
+Fourier description and ablation & \dev & \path{fourier_ablation/ablation_table.csv}; \path{paper_preparation/MANUSCRIPT_TEXT_CORRECTIONS.md}\\
+Monitoring (Section~\mainref{sec:monitor}, Table~\mainref{tab:monitor}, Fig.~\mainref{fig:strata}) & \dev & \path{monitoring/m0/report/M0_REPORT.md}; \path{stop_monitoring/SECTION7_COMPLETION_REPORT.md}; \path{stop_monitoring/eval_run_3/}\\
+Gates, H-L1/H-L2, H-S1--H-S3 (Table~\mainref{tab:conf}) & \conf & \path{m1v2_1a_lane_eval/analysis/lane_results.json}; \path{m1v2_1_stop_acq/analysis/stop_results.json}; \path{section8_validation/SECTION8_INDEPENDENT_SCENE_REPORT.md}\\
+Failure types, matched spurious boxes (Figs.~\mainref{fig:p2} and~\mainref{fig:p4}, Table~\mainref{tab:fptransfer}) & \expl & \path{section8_followup/SECTION8_FOLLOWUP_REPORT.md}; \path{section8_followup/lane/}; \path{section8_followup/stop/stop_fp_matched_results.json}\\
+Independent-scene monitoring (Section~\mainref{sec:indepmon}, Table~\mainref{tab:imon}) & \conf{} (M-H2), \expl & \path{independent_monitoring/SUMMARY.md}; \path{independent_monitoring/analysis/*.csv}; \path{independent_monitoring/protocol/PROTOCOL.md}\\
+Definitions, alert budgets, lane reach, counts (Sections~\mainref{sec:stopmethods}, \mainref{sec:monmethods}) & audit & \path{collaborator_review/COLLABORATOR_REVIEW_AUDIT.md}; \path{collaborator_review/data/}; \path{collaborator_review/VERIFICATION_MATRIX.csv}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth,trim=0 0 0 24,clip]{fig_stop_reliability_all.pdf}
+\caption{(\dev) Retained-range reliability $R_{\text{sign}}$ of the four STOP detectors at the original thresholds;
+dashed line: $R=0.50$.}
+\label{fig:srel}
+\end{figure}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.80\textwidth,trim=0 0 0 27,clip]{fig_deep_detector_tradeoff.pdf}
+\caption{(\dev) Retained range and false-positive boxes per trial for YOLO26s and RF-DETR-L at the original
+thresholds (0.041/0.043). The false-positive gap is partly an operating-point effect (main-paper
+Section~\mainref{sec:methods}).}
+\label{fig:tradeoff}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.80\textwidth,trim=0 0 0 43,clip]{fig_stop_detector_examples.pdf}
+\caption{(\dev) STOP detector outputs at the same frame position across fog. Magenta: ground truth; green: correct;
+red: accepted false positive. Qualitative only.}
+\label{fig:examples}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.90\textwidth,trim=0 0 0 27,clip]{fig_monitor_task_same_window.pdf}
+\caption{(\dev) Same 20--26\,m window: (a) contrast and gradient detail, (b) Fourier distance, (c) HSV correct
+detections. Image degradation, spectral change and task success are not interchangeable.}
+\label{fig:window}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.55\textwidth]{figS8_fourier_global_vs_local_v41.pdf}
+\caption{(\dev) Whole-route vs.\ 20--26\,m Fourier distance (mean $\pm$ SD over five variants): Fog30 and Fog45 are
+indistinguishable after route averaging (Fog45 higher in 2 of 5 variants) but Fog45 is lower in 5/5 variants in the
+local window. Re-plotted from the frozen per-position distances with the original aggregation.}
+\label{fig:globallocal}
+\end{figure*}
+
+% ---------------------------------------------------------------------
+\section{Reproducibility}
+\label{sec:repro}
+\raggedright
+
+\noindent\textbf{Repository.} Server repository \path{~/Do_with_collected_data/scdf}, branch
+\path{continuation/phase2} (not pushed; nothing committed for this revision).
+
+\noindent\textbf{Frozen files} (SHA-256 prefixes): lane protocol \texttt{491ba214}, STOP protocol \texttt{db17531c},
+lane amendment \texttt{91a33c23}, STOP acquisition amendment \texttt{3920b4e7}, lane analysis plan \texttt{070370a9},
+STOP analysis plan \texttt{54daab10}, encounter list \texttt{68926b01}, lane results \texttt{ad1a82f4}, STOP results
+\texttt{83b328c1}, IMON-1 protocol \texttt{1e471710} (code \texttt{5836ab63}, amended to \texttt{7a1edcd4}).
+
+\noindent\textbf{Confirmatory analyses.}
+\path{continuation/m1v2_1a_eval/analyze_lane_v21a.py} and\\
+\path{continuation/m1v2_1_stop_acq/analyze_stop_v21a.py}.
+
+\noindent\textbf{Exploratory analyses.} \path{results_continuation/section8_followup/code/}; audit scripts
+\path{results_continuation/collaborator_review/code/} (CPU, about 10\,s); independent-scene monitoring
+\path{bash results_continuation/independent_monitoring/code/run_all.sh} (CPU, 170\,s, refuses to overwrite).
+
+\noindent\textbf{Figures.} P1--P4: \path{results_continuation/paper_preparation/code/make_figures.py}; manuscript
+variants in \path{figures/src/}. \Cref{fig:riskcov,fig:globallocal} and main-paper Fig.~\mainref{fig:strata} were
+re-plotted (plotting only, values unchanged) by \path{figures/src/make_figs_v41.py} from frozen CSVs in
+\path{results_continuation/monitoring/} and \path{results/final/fourier_monitor/}; \cref{fig:alerts} is copied
+unchanged from \path{results_continuation/monitoring/m0/report/figures/} and cropped in LaTeX only.
+
+\noindent\textbf{Verification status.} Re-derived from frozen files in the V4.2 audit (CPU, read-only): the confirmatory
+Table~\mainref{tab:conf} (exact sign tests, Holm, counts), the spurious-box table~\mainref{tab:fptransfer}, the AUROC values of
+Table~\mainref{tab:monitor}, the coverage and sustained-range values of Table~\mainref{tab:stop}, the render and evaluation counts, the
+IMON-1 statistics (M-H1, M-H2 and M-H4 recomputed from per-encounter tables; pooled and within-fog values read from the frozen analysis
+files) and the audit quantities. \emph{Carried from earlier reports, not re-derived:} the $R_{\text{sign}}$ block of
+Table~\mainref{tab:stop}, the lane-gate table, development Figs.~\mainref{fig:lanedev}, Figs.~\mainref{fig:p2} and~\mainref{fig:p4}
+(only the numbers quoted in the text were checked), \cref{fig:p3} and \cref{tab:sens,tab:dist,tab:tier,tab:stopband,tab:hs,tab:decomp,tab:compo,tab:transitions,tab:spurmon,tab:sustained,tab:fp,tab:ablation,tab:exposure}.
+Unresolved: the sign types of the traffic-sign boxes, and the rationale for the negative spurious-box distance-oracle sign.
+
+\noindent\textbf{Claim-to-source map and commands.}
+\path{results_continuation/paper_preparation/MANUSCRIPT_READINESS_CHECKLIST.md}; summary in \cref{tab:claimmap}.
+
+
+
+% ---------------------------------------------------------------------
+\section{Independent-scene monitoring (IMON-1)}
+\label{sec:imonsupp}
+\FloatBarrier
+This section supports main-paper Section~\mainref{sec:indepmon}; the protocol is described in
+Section~\mainref{sec:imonmethods}. It is placed last so that the numbering of the earlier supplementary items is unchanged.
+Evidence classes: M-H2 \conf; everything else \expl.
+
+\paragraph{Procedure and checks.} Freeze (protocol, code, all inputs, 10{,}290 PNG hashes; 1.8\,s) $\rightarrow$ pilot on two lane routes
+and two STOP encounters (1{,}120 frames; technical checks only, no performance metric computed): finite values, $1280\times720$ images,
+every label key present, profiles normalised, no leakage columns, two byte-identical passes $\rightarrow$ full scores (10{,}290 frames,
+hashes re-verified, 18.5\,s, second pass byte-identical) $\rightarrow$ smoke analysis with labels permuted within unit $\rightarrow$ real
+analysis once. Amendment A1 (technical): the smoke test exposed a column collision (\texttt{town}) in the STOP label merge, fixed before any
+real outcome existed; no definition changed. Deferred (need re-inference): UFLD existence probability, CLRNet/LaneATT confidence,
+STOP energy and Mahalanobis. The unit of analysis is the route or encounter; poses, fogs, cells and boxes are not independent.
+
+\paragraph{Target counts (in-band cells, session A).} Missing: UFLD-v2 7{,}501 (fog 0: 496; fog 30: 1{,}331; fog 90: 1{,}240), CLRNet 382
+(96; 111; 0), LaneATT 5{,}799 (852; 761; 1{,}019). Wrong given an output: UFLD-v2 86 of 5{,}407 (64 at fog 0), CLRNet 1{,}265 of 12{,}526, LaneATT
+535 of 7{,}109. STOP misses at \fpb{}: YOLO 658 (626 with no accepted box, 32 with a box), RF-DETR 1{,}034 (1{,}032, 2); at the original
+thresholds YOLO 679 (648, 31) and RF-DETR 369 (292, 77).
+
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{(\conf/\expl) IMON-1 box-level confidence (M-H2) and decision coupling (M-H1). M-H2: per-encounter AUROC of box
+confidence for spurious vs.\ correct accepted boxes, mean over eligible encounters with unit-bootstrap 95\% CI, encounters
+with AUROC $>0.5$ / eligible, one-sided exact sign-flip $p$ (Holm over the two \fpb{} tests); original rows descriptive.
+M-H1: mean per-encounter AUROC(max.\ confidence) $-$ AUROC(no-box indicator), unit-bootstrap CI; criterion: upper bound
+$<0.02$.}
+\label{tab:imonh12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & mean [95\% CI] & $>0.5$ / n & $p$ (Holm)\\
+\midrule
+M-H2 RF-DETR \fpb & 0.852 [0.802, 0.897] & 11/11 & 4.9e-04 (0.0005)\\
+M-H2 RF-DETR orig. & 0.859 [0.823, 0.897] & 14/14 & 6.1e-05 (--)\\
+M-H2 YOLO \fpb & 0.841 [0.798, 0.881] & 12/12 & 2.4e-04 (0.0005)\\
+M-H2 YOLO orig. & 0.840 [0.799, 0.878] & 12/12 & 2.4e-04 (--)\\
+\midrule
+Test & $\Delta$ [95\% CI] & n enc. & criterion met\\
+\midrule
+M-H1 RF-DETR \fpb & +0.001 [0.000, 0.002] & 14 & yes\\
+M-H1 RF-DETR orig. & +0.122 [0.041, 0.233] & 8 & no\\
+M-H1 YOLO \fpb & +0.027 [0.005, 0.060] & 14 & no\\
+M-H1 YOLO orig. & +0.023 [0.005, 0.050] & 14 & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 pooled AUROC over fogs 0--90 (all units pooled; oracle AUROC is the frozen orientation, the reverse
+orientation is $1-$AUROC; the comparison oracle in Table~\mainref{tab:imon} uses the better orientation per unit). Image monitors:
+RMS contrast, dark channel, pooled spectral distance (leave-one-town-out calibration). dist.: true-distance oracle; fog: fog-level
+oracle; no-box: missing-output baseline; conf.: maximum confidence (STOP only). Lane scores are per cell; ``wrong'' is among
+cells with an output.}
+\label{tab:imonpooled}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Target & contr. & dark & spec. & dist. & fog & no-box & conf.\\
+\midrule
+Lane missing, UFLD-v2 & 0.63 & 0.62 & 0.56 & 0.69 & 0.61 & -- & --\\
+Lane missing, CLRNet & 0.45 & 0.46 & 0.27 & 0.73 & 0.26 & -- & --\\
+Lane missing, LaneATT & 0.53 & 0.65 & 0.50 & 0.68 & 0.53 & -- & --\\
+Lane wrong, UFLD-v2 (86 events) & 0.24 & 0.52 & 0.23 & 0.59 & 0.19 & -- & --\\
+Lane wrong, CLRNet & 0.43 & 0.59 & 0.46 & 0.66 & 0.47 & -- & --\\
+Lane wrong, LaneATT & 0.49 & 0.72 & 0.52 & 0.57 & 0.61 & -- & --\\
+STOP miss, YOLO \fpb & 0.48 & 0.49 & 0.49 & 0.94 & 0.54 & 0.98 & 0.99\\
+STOP miss, RF-DETR \fpb & 0.51 & 0.54 & 0.52 & 0.93 & 0.52 & 1.00 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 within-fog comparison (M-H3): mean over eligible units of (image-monitor AUROC within fog 15--90
+$-$ better orientation of the distance oracle), with unit-bootstrap 95\% CI. n: units with at least 10 failures and 10
+non-failures in some fog stratum. A CI entirely below 0 means the oracle is better. UFLD-v2 wrong outputs have one eligible
+route and no CI.}
+\label{tab:imonwithin}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target & n & contrast & dark channel & spectral\\
+\midrule
+Lane missing, clrnet & 4 & -0.321 [-0.45, -0.22] & -0.317 [-0.42, -0.22] & -0.359 [-0.46, -0.26]\\
+Lane missing, laneatt & 14 & -0.327 [-0.40, -0.23] & -0.347 [-0.46, -0.22] & -0.352 [-0.42, -0.28]\\
+Lane missing, ufld & 16 & -0.280 [-0.38, -0.16] & -0.313 [-0.40, -0.19] & -0.325 [-0.41, -0.20]\\
+Lane wrong, clrnet & 9 & -0.264 [-0.37, -0.16] & -0.287 [-0.42, -0.15] & -0.308 [-0.42, -0.17]\\
+Lane wrong, laneatt & 3 & -0.354 [-0.46, -0.18] & -0.295 [-0.44, -0.03] & -0.352 [-0.42, -0.31]\\
+Lane wrong, ufld & 1 & -0.426 & -0.594 & +0.177\\
+STOP miss, rfdetr \fpb & 12 & -0.435 [-0.58, -0.31] & -0.435 [-0.60, -0.27] & -0.462 [-0.59, -0.33]\\
+STOP miss, yolo \fpb & 9 & -0.465 [-0.61, -0.32] & -0.309 [-0.47, -0.17] & -0.636 [-0.77, -0.49]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{(\expl) IMON-1 false-alert rate among non-failure cells (lane) or frames (STOP) at nominal $\alpha=0.05$, per fog level;
+thresholds from fog-0 frames of the other towns (leave-one-town-out). The fog-0 column is the clear-weather false-alert
+rate, the realised budget; recall is in \path{analysis/alerts_*.csv}.}
+\label{tab:imonalert}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Target & Monitor & 0 & 15 & 30 & 45 & 60 & 75 & 90\\
+\midrule
+Lane missing, UFLD-v2 & contrast & 0.07 & 0.61 & 0.80 & 1.00 & 1.00 & 1.00 & 1.00\\
+ & dark channel & 0.18 & 0.78 & 0.91 & 0.42 & 0.72 & 0.82 & 0.91\\
+ & spectral & 0.04 & 0.90 & 0.93 & 1.00 & 1.00 & 1.00 & 1.00\\
+\midrule
+Lane missing, CLRNet & contrast & 0.09 & 0.69 & 0.86 & 0.96 & 0.98 & 1.00 & 1.00\\
+ & dark channel & 0.14 & 0.79 & 0.91 & 0.56 & 0.76 & 0.81 & 0.85\\
+ & spectral & 0.05 & 0.86 & 0.94 & 0.99 & 1.00 & 1.00 & 1.00\\
+\midrule
+Lane missing, LaneATT & contrast & 0.01 & 0.69 & 0.86 & 0.97 & 0.98 & 1.00 & 1.00\\
+ & dark channel & 0.12 & 0.76 & 0.89 & 0.43 & 0.73 & 0.74 & 0.74\\
+ & spectral & 0.02 & 0.84 & 0.96 & 1.00 & 1.00 & 1.00 & 1.00\\
+\midrule
+STOP miss, YOLO \fpb & contrast & 0.08 & 0.32 & 0.51 & 0.78 & 0.78 & 0.78 & 0.77\\
+ & dark channel & 0.11 & 0.50 & 0.54 & 0.29 & 0.28 & 0.26 & 0.22\\
+ & spectral & 0.19 & 0.50 & 0.53 & 0.56 & 0.58 & 0.58 & 0.58\\
+\midrule
+STOP miss, RF-DETR \fpb & contrast & 0.05 & 0.34 & 0.51 & 0.73 & 0.72 & 0.72 & 0.70\\
+ & dark channel & 0.10 & 0.50 & 0.53 & 0.28 & 0.27 & 0.25 & 0.22\\
+ & spectral & 0.21 & 0.56 & 0.57 & 0.51 & 0.51 & 0.52 & 0.50\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig2_box_level_per_encounter.pdf}
+\caption{(\conf/\expl) Per-encounter AUROC of box confidence for correct vs.\ spurious accepted boxes (dots: encounters; bars:
+means; grey line: 0.5). Every eligible encounter lies above 0.5 at both operating points.}
+\label{fig:imonbox}
+\end{figure}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{fig3_false_alert_by_fog.pdf}
+\caption{(\expl) False-alert rate among non-failure cells or frames by fog level at nominal $\alpha=0.05$ (dashed: 0.05). Contrast
+and spectral alarms follow fog; the dark channel is non-monotonic, with a dip at Fog45 (where the rendered image is darker; cause not tested).}
+\label{fig:imonfog}
+\end{figure*}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig4_clear_alert_rate.pdf}
+\caption{(\expl) Realised clear-weather alert rate at nominal $\alpha=0.05$ (dashed; grey band: pre-set criterion 0.02--0.10),
+leave-one-town-out calibration, lane and STOP frames. Bars left to right: RMS contrast (blue), dark channel (orange), pooled spectral
+distance (green). Rates at $\alpha=0.10$ are in the analysis CSVs.}
+\label{fig:imonclear}
+\end{figure}
+
+\paragraph{Limitations.} 14 encounters and 21 routes, single-unit towns, one simulator, camera and render pipeline; per-unit
+analyses lose units without both classes (CLRNet missing: 6 of 21 routes eligible; UFLD-v2 wrong: 3); the oracle comparison uses the
+better orientation and so favours the oracle; calibration frames are fog 0 of other towns only (no success-only or
+development-route transfer calibration was run); 32 of 658 YOLO misses and 77 of 369 RF-DETR (original) misses have a box, so box-present
+misses cannot be analysed separately.
+
+\AtEndDocument{\xrcheckall{S}}
+\end{document}

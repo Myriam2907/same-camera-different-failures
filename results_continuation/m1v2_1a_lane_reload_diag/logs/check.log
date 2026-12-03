@@ -1,0 +1,55 @@
+                   route  fog             pair  n  p95_full_LG3  LG3_pass  p95_road_rows360  max_road_rows360  p95_sky_rows0_240  mean_signed_road  byte_identical_frames
+  I032_Town04_mild_curve    0   new_A_vs_new_B 50      0.000245      True          0.000214          0.000229           0.000427          0.000002                      0
+  I032_Town04_mild_curve    0  new_A_vs_orig_A 50      0.000751      True          0.001328          0.001344           0.000274          0.000128                      0
+  I032_Town04_mild_curve    0  new_B_vs_orig_B 50      0.000955      True          0.001384          0.001430           0.000795          0.000126                      0
+  I032_Town04_mild_curve    0 orig_A_vs_orig_B 50      0.000143      True          0.000159          0.000179           0.000177          0.000000                      0
+  I032_Town04_mild_curve   60   new_A_vs_new_B 50      0.000013      True          0.000021          0.000024           0.000005         -0.000000                      0
+  I032_Town04_mild_curve   60  new_A_vs_orig_A 50      0.000593      True          0.001053          0.001093           0.000085          0.000043                      0
+  I032_Town04_mild_curve   60  new_B_vs_orig_B 50      0.000601      True          0.001057          0.001111           0.000096          0.000046                      0
+  I032_Town04_mild_curve   60 orig_A_vs_orig_B 50      0.000106      True          0.000122          0.000143           0.000060          0.000003                      0
+  I035_Town04_mild_curve    0   new_A_vs_new_B 50      0.000412      True          0.000546          0.000579           0.000331          0.000000                      0
+  I035_Town04_mild_curve    0  new_A_vs_orig_A 50      0.011354     False          0.007366          0.007536           0.020918          0.001254                      0
+  I035_Town04_mild_curve    0  new_B_vs_orig_B 50      0.008091     False          0.005466          0.005788           0.014132          0.002190                      0
+  I035_Town04_mild_curve    0 orig_A_vs_orig_B 50      0.011402     False          0.006680          0.006885           0.024710          0.000936                      0
+  I035_Town04_mild_curve   60   new_A_vs_new_B 50      0.000050      True          0.000074          0.000077           0.000015          0.000001                      0
+  I035_Town04_mild_curve   60  new_A_vs_orig_A 50      0.000526      True          0.001020          0.001058           0.000033          0.000043                      0
+  I035_Town04_mild_curve   60  new_B_vs_orig_B 50      0.000524      True          0.001019          0.001024           0.000037          0.000039                      0
+  I035_Town04_mild_curve   60 orig_A_vs_orig_B 50      0.000076      True          0.000113          0.000148           0.000038         -0.000003                      0
+       I045_Town04_curve    0   new_A_vs_new_B 50      0.000245      True          0.000049          0.000051           0.000621         -0.000000                      0
+       I045_Town04_curve    0  new_A_vs_orig_A 50      0.009960     False          0.001222          0.001233           0.027843          0.000142                      0
+       I045_Town04_curve    0  new_B_vs_orig_B 50      0.010900     False          0.001204          0.001214           0.030618          0.000139                      0
+       I045_Town04_curve    0 orig_A_vs_orig_B 50      0.010841     False          0.000064          0.000069           0.032241         -0.000003                      0
+       I045_Town04_curve   60   new_A_vs_new_B 50      0.000009      True          0.000010          0.000012           0.000005         -0.000000                     26
+       I045_Town04_curve   60  new_A_vs_orig_A 50      0.000552      True          0.001040          0.001101           0.000039          0.000044                      0
+       I045_Town04_curve   60  new_B_vs_orig_B 50      0.000557      True          0.001067          0.001109           0.000047          0.000043                      0
+       I045_Town04_curve   60 orig_A_vs_orig_B 50      0.000095      True          0.000136          0.000146           0.000044         -0.000001                      0
+I098_Town05_strong_curve    0   new_A_vs_new_B 50      0.000377      True          0.000160          0.000167           0.001027         -0.000000                      0
+I098_Town05_strong_curve    0  new_A_vs_orig_A 50      0.008769     False          0.001605          0.001714           0.024149          0.000293                      0
+I098_Town05_strong_curve    0  new_B_vs_orig_B 50      0.013375     False          0.001610          0.001721           0.037775          0.000302                      0
+I098_Town05_strong_curve    0 orig_A_vs_orig_B 50      0.012127     False          0.000172          0.000179           0.036040          0.000009                      0
+I098_Town05_strong_curve   60   new_A_vs_new_B 50      0.000086      True          0.000094          0.000105           0.000066          0.000000                      0
+I098_Town05_strong_curve   60  new_A_vs_orig_A 50      0.000851      True          0.001612          0.001761           0.000115          0.000227                      0
+I098_Town05_strong_curve   60  new_B_vs_orig_B 50      0.000835      True          0.001600          0.001757           0.000084          0.000228                      0
+I098_Town05_strong_curve   60 orig_A_vs_orig_B 50      0.000118      True          0.000131          0.000146           0.000081          0.000001                      0
+                   route session  fog  elapsed_after_reload  frame_after_reload  elapsed_after_batch  seconds
+  I032_Town04_mild_curve       A    0              2.204272                  17           158.167669    145.6
+  I032_Town04_mild_curve       A   30              2.128854                3145           157.977128    148.1
+  I032_Town04_mild_curve       A   60              2.001346                6277           157.845227    117.7
+  I032_Town04_mild_curve       B    0              2.332485                  17           158.262761    145.6
+  I032_Town04_mild_curve       B   60              2.443306                3145           158.300578    117.1
+  I035_Town04_mild_curve       A    0              2.168381                9409           157.991400    166.6
+  I035_Town04_mild_curve       A   30              2.137286               12539           157.979483    169.7
+  I035_Town04_mild_curve       A   60              2.033501               15671           157.959180    136.8
+  I035_Town04_mild_curve       B    0              2.289331                6277           158.104435    165.2
+  I035_Town04_mild_curve       B   60              2.353544                9408           158.193629    134.6
+       I045_Town04_curve       A    0              2.028325               18803           157.876593    160.1
+       I045_Town04_curve       A   30              2.207077               21935           158.048554    162.7
+       I045_Town04_curve       A   60              2.329285               25066           158.187514    130.1
+       I045_Town04_curve       B    0              2.258243               12540           158.109222    159.1
+       I045_Town04_curve       B   60              2.227755               15672           158.069137    128.5
+I098_Town05_strong_curve       A    0              2.641017               28197           158.483762    161.5
+I098_Town05_strong_curve       A   30              2.390806               31329           158.251731    164.7
+I098_Town05_strong_curve       A   60              2.369799               34461           158.215849    122.9
+I098_Town05_strong_curve       B    0              2.271579               18804           158.123590    158.5
+I098_Town05_strong_curve       B   60              2.255286               21937           158.094162    120.2
+{'utc': '2026-11-20T18:09:36+00:00', 'pairs_new_A_vs_new_B': 8, 'LG3_pass_new': 8, 'all_new_pairs_pass': True, 'elapsed_after_reload_range': [2.0013462705537677, 2.6410172847099602], 'note': 'diagnostic only; original v2.1 acquisition and frozen protocol untouched; no inference'}

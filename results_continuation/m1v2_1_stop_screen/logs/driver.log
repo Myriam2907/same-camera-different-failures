@@ -1,0 +1,19 @@
+[2026-11-19T22:54:53+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+[2026-11-19T23:17:47+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+[2026-11-20T05:16:12+00:00] STATUS round round 1 (expansion, 12 candidates, need 7): online GT for 12 candidates
+GT step failed rc=-6
+[2026-11-20T17:36:19+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+Traceback (most recent call last):
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_1/stop_screen_v21.py", line 581, in <module>
+    {"preflight": cmd_preflight, "drive": cmd_drive, "gt": cmd_gt, "render": cmd_render}[a.cmd](a)
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_1/stop_screen_v21.py", line 520, in cmd_drive
+    meta, g = gt_of(u)
+              ^^^^^^^^
+  File "/home/user1/Do_with_collected_data/scdf/continuation/m1v2_1/stop_screen_v21.py", line 350, in gt_of
+    meta = {u["unit"]: u for u in C.read_json(C.FROZEN2 / "stop" / "stop_units_online.json")["units"]}[unit]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'LM_Town13_j6174'
+[2026-11-20T17:40:42+00:00] STATUS round round 0 (fog-60 re-screen): rendering 9 batches per session (A gpu 0, B gpu 1)
+[2026-11-20T17:41:32+00:00] STATUS round round 1 (resume, expansion, 12 candidates): online GT for 12 candidates
+[2026-11-20T18:14:02+00:00] STATUS round round 1 (resume, expansion, 12 candidates): rendering 24 batches per session (A gpu 0, B gpu 1)
+[2026-11-20T20:27:28+00:00] STATUS COMPLETED target_reached: 16 encounters (12 PRIMARY) in 5 towns; 11 expansion attempts

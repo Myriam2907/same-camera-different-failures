@@ -1,0 +1,240 @@
+  detector                                        scope     n  spur_frames  miss_frames_with_box  auroc_spur_maxconf_neg  auprc_spur_maxconf_neg  auroc_spur_nacc  auprc_spur_nacc  auroc_spur_unsupported  auprc_spur_unsupported  auroc_spur_img_contrast_full
+0     yolo                 frames with >=1 accepted box  2190          211                   4.0                   0.136                   0.055             0.99            0.969                   0.689                   0.334                           NaN
+1     yolo  accepted boxes (hit vs spurious), box-level  2676          341                   NaN                   0.902                   0.451              NaN              NaN                     NaN                     NaN                           NaN
+2   rfdetr                 frames with >=1 accepted box  1943          266                   0.0                   0.220                   0.084             1.00            1.000                   0.655                   0.321                           NaN
+3   rfdetr  accepted boxes (hit vs spurious), box-level  2428          347                   NaN                   0.899                   0.507              NaN              NaN                     NaN                     NaN                           NaN
+        cells                   fail                 missing                  wrong              
+model  clrnet laneatt    ufld clrnet laneatt    ufld  clrnet laneatt    ufld clrnet laneatt  ufld
+fog                                                                                              
+0      1844.0  1844.0  1844.0  301.0   882.0   560.0    96.0   852.0   496.0  205.0    30.0  64.0
+15     1844.0  1844.0  1844.0  342.0   907.0   999.0   126.0   836.0   984.0  216.0    71.0  15.0
+30     1844.0  1844.0  1844.0  307.0   813.0  1334.0   111.0   761.0  1331.0  196.0    52.0   3.0
+45     1844.0  1844.0  1844.0  167.0   776.0  1117.0    35.0   690.0  1114.0  132.0    86.0   3.0
+60     1844.0  1844.0  1844.0  167.0   853.0  1151.0    11.0   758.0  1150.0  156.0    95.0   1.0
+75     1844.0  1844.0  1844.0  178.0   990.0  1186.0     3.0   883.0  1186.0  175.0   107.0   0.0
+90     1844.0  1844.0  1844.0  185.0  1113.0  1240.0     0.0  1019.0  1240.0  185.0    94.0   0.0
+  detector        op  frames_25_40m  misses  miss_no_accepted_box  miss_with_box_present
+0   rfdetr  fpb_0.05            826     184                   182                      2
+1   rfdetr  original            826      36                    31                      5
+2     yolo  fpb_0.05            826      28                    28                      0
+3     yolo  original            826      32                    32                      0
+  analysis_role  in_21_hl_routes  routes  pngs
+0   calibration            False       2   900
+1  confirmatory            False       1   450
+2  confirmatory             True      21  9450
+3   descriptive            False       4  1800 12600
+{'rgb_png': 4320, 'seg_png': 960, 'csv': 144, 'done': 144, 'all_files': 5568, 'acq_frames_rows': 480, 'encounters': 16, 'completeness_rgb': 4320, 'session_A_rgb': 3360, 'session_B_rgb': 960, 'evaluated_frames_per_detector_session_A_14_encounters': 2940, 'session_A_rgb_of_2_SG2_excluded_encounters': 420, 'class_of_kept': {'PRIMARY_CANDIDATE': 11, 'ROI_ONLY_CANDIDATE': 3}}
+   fog  frames  frames_with_fail
+0    0     752               331
+1   15     752               550
+2   30     752               668
+3   45     752               657
+4   60     752               692
+5   75     752               687
+6   90     752               712
+{
+ "lane_reach_threshold_rule_vs_fail": {
+  "lane_fail_25": {
+   "row_y": 410,
+   "last_anchor_k_at_or_above_row": 18,
+   "anchor_y_at_kmax": 408.2704225352113,
+   "rule": "reach > k  <=>  no valid anchor at or above the row",
+   "TP": 191,
+   "FP": 0,
+   "FN": 0,
+   "TN": 1734
+  },
+  "lane_fail_23": {
+   "row_y": 415,
+   "last_anchor_k_at_or_above_row": 19,
+   "anchor_y_at_kmax": 414.15211267605633,
+   "rule": "reach > k  <=>  no valid anchor at or above the row",
+   "TP": 43,
+   "FP": 0,
+   "FN": 0,
+   "TN": 2022
+  },
+  "lane_fail_21": {
+   "row_y": 420,
+   "last_anchor_k_at_or_above_row": 19,
+   "anchor_y_at_kmax": 414.15211267605633,
+   "rule": "reach > k  <=>  no valid anchor at or above the row",
+   "TP": 43,
+   "FP": 0,
+   "FN": 0,
+   "TN": 2162
+  },
+  "lane_fail_19": {
+   "row_y": 426,
+   "last_anchor_k_at_or_above_row": 21,
+   "anchor_y_at_kmax": 425.9154929577465,
+   "rule": "reach > k  <=>  no valid anchor at or above the row",
+   "TP": 2,
+   "FP": 0,
+   "FN": 0,
+   "TN": 2343
+  }
+ },
+ "lane_reach_definition": "per frame: for lanes 1 and 2, k_min = smallest anchor_k with valid==1 (valid = argmax of exist_row == 1, i.e. p_exist>0.5), 72 if none; lane_reach = max over the two lanes of k_min; anchor y = row_anchor*h (k=0 -> y=302.4 px, farther; k=71 -> y=720 px, nearest); higher = shortest-reaching lane starts nearer the camera = more likely failure. Source: continuation/monitoring/m0.py lane_model_scores() lines 308-336.",
+ "indep_lane_counts": {
+  "rows_session_A_21routes_all_distances_per_model": {
+   "clrnet": 42833,
+   "laneatt": 42833,
+   "ufld": 42833
+  },
+  "inband_21_30m_cells_per_model_per_fog": {
+   "clrnet": 1844,
+   "laneatt": 1844,
+   "ufld": 1844
+  }
+ },
+ "lane_render_png_total_in_renders_dir": 12600,
+ "lane_png_by_role_and_hl_membership": [
+  {
+   "analysis_role": "calibration",
+   "in_21_hl_routes": false,
+   "routes": 2,
+   "pngs": 900
+  },
+  {
+   "analysis_role": "confirmatory",
+   "in_21_hl_routes": false,
+   "routes": 1,
+   "pngs": 450
+  },
+  {
+   "analysis_role": "confirmatory",
+   "in_21_hl_routes": true,
+   "routes": 21,
+   "pngs": 9450
+  },
+  {
+   "analysis_role": "descriptive",
+   "in_21_hl_routes": false,
+   "routes": 4,
+   "pngs": 1800
+  }
+ ],
+ "lane_route_roles": {
+  "calibration": 2,
+  "confirmatory": 22,
+  "descriptive": 4
+ },
+ "lane_routes_excluded_L-G3": [
+  "I116_Town06_straight"
+ ],
+ "stop_render_file_counts": {
+  "rgb_png": 4320,
+  "seg_png": 960,
+  "csv": 144,
+  "done": 144,
+  "all_files": 5568,
+  "acq_frames_rows": 480,
+  "encounters": 16,
+  "completeness_rgb": 4320,
+  "session_A_rgb": 3360,
+  "session_B_rgb": 960,
+  "evaluated_frames_per_detector_session_A_14_encounters": 2940,
+  "session_A_rgb_of_2_SG2_excluded_encounters": 420,
+  "class_of_kept": {
+   "PRIMARY_CANDIDATE": 11,
+   "ROI_ONLY_CANDIDATE": 3
+  }
+ },
+ "feasibility": {
+  "lane_routes_by_town": {
+   "Town03": 3,
+   "Town04": 7,
+   "Town05": 4,
+   "Town06": 5,
+   "Town07": 1,
+   "Town10HD": 1
+  },
+  "stop_encounters_by_town_after_SG2": {
+   "Town12": 5,
+   "Town13": 4,
+   "Town05": 2,
+   "Town07": 2,
+   "Town15": 1
+  },
+  "lane_images_session_A_21_routes": 7350,
+  "lane_clear_images_21_routes_session_A_fog0": 1050,
+  "stop_images_session_A_14_encounters": 2940,
+  "stop_clear_images_14_enc_session_A_fog0": 420,
+  "ufld_inband_far_frames_by_fog": [
+   {
+    "fog": 0,
+    "frames": 752,
+    "frames_with_fail": 331
+   },
+   {
+    "fog": 15,
+    "frames": 752,
+    "frames_with_fail": 550
+   },
+   {
+    "fog": 30,
+    "frames": 752,
+    "frames_with_fail": 668
+   },
+   {
+    "fog": 45,
+    "frames": 752,
+    "frames_with_fail": 657
+   },
+   {
+    "fog": 60,
+    "frames": 752,
+    "frames_with_fail": 692
+   },
+   {
+    "fog": 75,
+    "frames": 752,
+    "frames_with_fail": 687
+   },
+   {
+    "fog": 90,
+    "frames": 752,
+    "frames_with_fail": 712
+   }
+  ],
+  "routes_with_both_classes_ufld_any_fog": 17,
+  "saved_outputs": {
+   "lane_inference_columns": [
+    "model",
+    "unit",
+    "fog",
+    "session",
+    "pose",
+    "target_m",
+    "row_y",
+    "left_x",
+    "right_x",
+    "n_lanes"
+   ],
+   "stop_inference_columns": [
+    "detector",
+    "unit",
+    "fog",
+    "session",
+    "pose",
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "confidence"
+   ],
+   "stop_min_confidence_saved_yolo": 0.0010002942290157,
+   "stop_min_confidence_saved_rfdetr": 0.0056485631503164
+  }
+ },
+ "inputs_sha256": {
+  "lane_labels_v21a.csv.gz": "9da0f464fbe632f08c580e842e79bfa9a4c343b68cb98f3e481359ec22fbadfc",
+  "lane_results.json": "ad1a82f44b378f090fd868bbcead157fd19caf652ecfd109daa2389625f469fc",
+  "route_manifest.csv": "b2890a816caa0095444f4b08e6eee4829c0338800b514d5ca37ed2569556aa3c",
+  "acq_frames.csv": "e0941573b751fcfb68578d8240f28005d5499e816b154d48479a8c0dfbe1cd4e",
+  "stop_results.json": "83b328c131e255f915c75a2bd17ae52a934447236a587af776b5deb19f04542a",
+  "completeness.csv": "c6193b9d34188b7d009d3ba11f8f1f3bf77c1e0b00f918219d9a292130ca227f",
+  "anchors_all_lanes.csv.gz": "cfe8ec4a49a53d41af7c2e24503b9b72e5717616329e7cecc83c94e1ca7e4ab7"
+ }
+}

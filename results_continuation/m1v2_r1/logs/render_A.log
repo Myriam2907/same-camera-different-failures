@@ -1,0 +1,24 @@
+[2026-11-19T15:34:58+00:00] session A: 23/23 batches to render on gpu 0
+[2026-11-19T15:38:13+00:00] done lane_offset P_curve_Town04 fog0 session A: 50 frames, 185 s
+[2026-11-19T15:44:14+00:00] done lane_offset P_straight_Town06 fog0 session A: 50 frames, 361 s
+[2026-11-19T15:46:32+00:00] done stop D2_Town05_j359 fog0 session A: 20 frames, 138 s
+[2026-11-19T15:48:15+00:00] done stop D2_Town05_j359 fog60 session A: 20 frames, 102 s
+[2026-11-19T15:48:26+00:00] done seg D2_Town05_j359 fog0 session A: 20 frames, 12 s
+[2026-11-19T15:50:23+00:00] done stop D2_Town05_j1930 fog0 session A: 20 frames, 117 s
+[2026-11-19T15:51:53+00:00] done stop D2_Town05_j1930 fog60 session A: 20 frames, 90 s
+[2026-11-19T15:52:05+00:00] done seg D2_Town05_j1930 fog0 session A: 20 frames, 12 s
+[2026-11-19T15:54:46+00:00] done stop D2_Town07_j146 fog0 session A: 20 frames, 161 s
+[2026-11-19T15:56:32+00:00] done stop D2_Town07_j146 fog60 session A: 20 frames, 106 s
+[2026-11-19T15:56:44+00:00] done seg D2_Town07_j146 fog0 session A: 20 frames, 13 s
+[2026-11-19T15:58:28+00:00] done stop D2_Town07_j260 fog0 session A: 20 frames, 104 s
+[2026-11-19T16:00:10+00:00] done stop D2_Town07_j260 fog60 session A: 20 frames, 103 s
+[2026-11-19T16:00:23+00:00] done seg D2_Town07_j260 fog0 session A: 20 frames, 13 s
+[2026-11-19T16:02:53+00:00] done stop D2_Town07_j402 fog0 session A: 20 frames, 149 s
+[2026-11-19T16:04:27+00:00] done stop D2_Town07_j402 fog60 session A: 20 frames, 95 s
+[2026-11-19T16:04:33+00:00] done seg D2_Town07_j402 fog0 session A: 20 frames, 6 s
+[2026-11-19T16:05:49+00:00] done stop D2_Town07_j430 fog0 session A: 20 frames, 76 s
+[2026-11-19T16:06:42+00:00] done stop D2_Town07_j430 fog60 session A: 20 frames, 53 s
+[2026-11-19T16:06:49+00:00] done seg D2_Town07_j430 fog0 session A: 20 frames, 6 s
+[2026-11-19T16:08:02+00:00] done stop D2_Town07_j907 fog0 session A: 20 frames, 74 s
+[2026-11-19T16:08:56+00:00] done stop D2_Town07_j907 fog60 session A: 20 frames, 53 s
+[2026-11-19T16:09:02+00:00] done seg D2_Town07_j907 fog0 session A: 20 frames, 6 s

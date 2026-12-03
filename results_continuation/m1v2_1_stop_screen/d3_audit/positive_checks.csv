@@ -1,0 +1,13 @@
+unit,group,trigger_wp,trigger_wp_reproduced,a_construction_max_dev_m,a_on_trigger_chain,b_heading_diff_deg,b_heading_ok,c_nearest_pose_wp,c_reverse_walk_ok,nearest_pose_dist_to_sign_m,SG4b_preD3_fn,SG4b_postD3_fn,postD3_seen
+D2_Town05_j359,P3,"(48, -1)",True,1.464821375527116e-14,True,0.0,True,"(48, -1)",True,8.503363169806367,False,True,"[(48, -1)]"
+D2_Town07_j260,P3,"(55, -1)",True,1.0048591735576161e-14,True,0.0,True,"(55, -1)",True,8.005044413668589,True,True,"[(55, -1)]"
+D2_Town07_j402,P3,"(16, 1)",True,1.0048591735576161e-14,True,0.0,True,"(17, 1)",True,7.502001179376503,False,True,"[(16, 1), (17, 1)]"
+ALT_Town05_j1930_s533,ALT,"(11, 2)",True,5.684341886080802e-14,True,1.52587890625e-05,True,"(24, -2)",True,8.49836890553978,False,True,"[(11, 2), (24, -2)]"
+ALT_Town05_j1930_s557,ALT,"(11, 1)",True,5.728578676879116e-14,True,0.0,True,"(11, 1)",True,0.011013869258099317,False,True,"[(11, 1)]"
+ALT_Town05_j1930_s559,ALT,"(10, -1)",True,5.728578676879116e-14,True,0.0,True,"(10, -1)",True,4.49973359692576,False,True,"[(10, -1)]"
+ALT_Town05_j1930_s529,ALT,"(3, -2)",True,2.8435583831733384e-14,True,0.0,True,"(3, -2)",True,8.016608372507118,True,True,"[(3, -2)]"
+ALT_Town05_j1930_s560,ALT,"(3, -1)",True,5.684344596585586e-14,True,0.0,True,"(3, -1)",True,0.02643635289576603,True,True,"[(3, -1)]"
+ALT_Town07_j146_s762,ALT,"(60, 1)",True,5.684341886080802e-14,True,0.0,True,"(60, 1)",True,9.003666894685594,True,True,"[(60, 1)]"
+ALT_Town07_j146_s745,ALT,"(1, -1)",True,7.105427357601002e-15,True,0.0,True,"(1, -1)",True,9.498143592017605,False,True,"[(1, -1)]"
+ALT_Town07_j430_s760,ALT,"(59, 1)",True,5.687116766346677e-14,True,0.999267578125,True,"(59, 1)",True,8.531257754956506,True,True,"[(59, 1)]"
+ALT_Town07_j430_s758,ALT,"(46, 1)",True,7.105427357601002e-15,True,2.842170943040401e-14,True,"(46, 1)",True,9.509207602350086,False,True,"[(46, 1)]"

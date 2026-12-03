@@ -1,0 +1,96 @@
+--- analyze_r2_stop.py (pre-D3, post-D2)
++++ analyze_r2_stop.py (post-D3, frozen)
+@@ -108,15 +108,18 @@
+         _MAPS[u["town"]] = carla.Map(u["town"], C.xodr(u["town"]).read_text())
+     mp = _MAPS[u["town"]]
+     rp = (C.R1 / "frozen_r1/d2/routes" if u["group"] == "P3" else SG / "routes") / f"{u['unit']}_route.csv"
+-    r0 = pd.read_csv(rp).iloc[0]
++    R = pd.read_csv(rp)
++    sx, sy = u["stop_xy"]
++    r0 = R.iloc[int(np.argmin(np.hypot(R.x - sx, R.y - sy)))]     # D-3: route pose nearest the sign (rows run far -> near)
+     wp = mp.get_waypoint(carla.Location(x=float(r0.x), y=float(r0.y), z=float(r0.z)), project_to_road=True, lane_type=carla.LaneType.Driving)
+     seen, d = {(wp.road_id, wp.lane_id)}, 0.0
+-    while d < 30.0:
++    while d < 30.0 and not wp.is_junction:                         # D-3: last pre-junction road/lane (frozen SG4b text)
+         nx = wp.next(0.5)
+-        if not nx:
+-            break
++        if len(nx) != 1:
++            break                                                    # end of road or branch point = junction entry
+         wp, d = nx[0], d + 0.5
+-        seen.add((wp.road_id, wp.lane_id))
++        if not wp.is_junction:
++            seen.add((wp.road_id, wp.lane_id))
+     tw = tuple(m["trigger_wp"][:2])
+     return bool(tw in seen), sorted(seen)
+ 
+
+                 unit group trigger_wp  trigger_wp_reproduced  a_construction_max_dev_m  a_on_trigger_chain  b_heading_diff_deg  b_heading_ok c_nearest_pose_wp  c_reverse_walk_ok  nearest_pose_dist_to_sign_m  SG4b_preD3_fn  SG4b_postD3_fn
+       D2_Town05_j359    P3   (48, -1)                   True              1.464821e-14                True        0.000000e+00          True          (48, -1)               True                     8.503363          False            True
+       D2_Town07_j260    P3   (55, -1)                   True              1.004859e-14                True        0.000000e+00          True          (55, -1)               True                     8.005044           True            True
+       D2_Town07_j402    P3    (16, 1)                   True              1.004859e-14                True        0.000000e+00          True           (17, 1)               True                     7.502001          False            True
+ALT_Town05_j1930_s533   ALT    (11, 2)                   True              5.684342e-14                True        1.525879e-05          True          (24, -2)               True                     8.498369          False            True
+ALT_Town05_j1930_s557   ALT    (11, 1)                   True              5.728579e-14                True        0.000000e+00          True           (11, 1)               True                     0.011014          False            True
+ALT_Town05_j1930_s559   ALT   (10, -1)                   True              5.728579e-14                True        0.000000e+00          True          (10, -1)               True                     4.499734          False            True
+ALT_Town05_j1930_s529   ALT    (3, -2)                   True              2.843558e-14                True        0.000000e+00          True           (3, -2)               True                     8.016608           True            True
+ALT_Town05_j1930_s560   ALT    (3, -1)                   True              5.684345e-14                True        0.000000e+00          True           (3, -1)               True                     0.026436           True            True
+ ALT_Town07_j146_s762   ALT    (60, 1)                   True              5.684342e-14                True        0.000000e+00          True           (60, 1)               True                     9.003667           True            True
+ ALT_Town07_j146_s745   ALT    (1, -1)                   True              7.105427e-15                True        0.000000e+00          True           (1, -1)               True                     9.498144          False            True
+ ALT_Town07_j430_s760   ALT    (59, 1)                   True              5.687117e-14                True        9.992676e-01          True           (59, 1)               True                     8.531258           True            True
+ ALT_Town07_j430_s758   ALT    (46, 1)                   True              7.105427e-15                True        2.842171e-14          True           (46, 1)               True                     9.509208          False            True
+                 unit  other_actor other_trigger_wp  other_trigger_dist_m  same_lane_as_true_trigger  postD3_accepts  preD3_accepts
+       D2_Town05_j359           63          (48, 1)             27.251572                      False           False          False
+       D2_Town05_j359           62          (20, 1)             18.920157                      False           False          False
+       D2_Town05_j359           61          (33, 2)             48.557616                      False           False          False
+       D2_Town05_j359           60          (33, 1)             45.036901                      False           False           True
+       D2_Town05_j359           59          (39, 1)             53.336965                      False           False          False
+       D2_Town05_j359           58          (39, 2)             53.504067                      False           False          False
+       D2_Town05_j359           57         (30, -1)             40.860922                      False           False          False
+       D2_Town05_j359           54         (30, -2)             37.604243                      False           False          False
+       D2_Town05_j359           36         (19, -1)             19.902239                      False           False          False
+       D2_Town07_j260          159         (15, -1)             14.259903                      False           False          False
+       D2_Town07_j260          158          (56, 1)             21.447707                      False           False          False
+       D2_Town07_j402          157          (14, 1)             16.191880                      False           False          False
+       D2_Town07_j402          155         (13, -1)             14.735972                      False           False          False
+ALT_Town05_j1930_s533           56          (3, -1)             20.418874                      False           False          False
+ALT_Town05_j1930_s533           55         (10, -1)             33.685036                      False           False          False
+ALT_Town05_j1930_s533           53          (11, 1)              3.464650                      False           False          False
+ALT_Town05_j1930_s533           26         (10, -2)             34.412183                      False           False          False
+ALT_Town05_j1930_s533           25          (3, -2)             23.750331                      False           False          False
+ALT_Town05_j1930_s557           56          (3, -1)             22.640791                      False           False          False
+ALT_Town05_j1930_s557           55         (10, -1)             33.771870                      False           False          False
+ALT_Town05_j1930_s557           29          (11, 2)              3.462373                      False           False          False
+ALT_Town05_j1930_s557           26         (10, -2)             34.212726                      False           False          False
+ALT_Town05_j1930_s557           25          (3, -2)             25.677461                      False           False          False
+ALT_Town05_j1930_s559           56          (3, -1)             21.561492                      False           False          False
+ALT_Town05_j1930_s559           53          (11, 1)             33.771892                      False           False          False
+ALT_Town05_j1930_s559           29          (11, 2)             33.682859                      False           False          False
+ALT_Town05_j1930_s559           26         (10, -2)              2.876759                      False           False          False
+ALT_Town05_j1930_s559           25          (3, -2)             18.463900                      False           False          False
+ALT_Town05_j1930_s529           56          (3, -1)              4.027064                      False           False          False
+ALT_Town05_j1930_s529           55         (10, -1)             18.460623                      False           False          False
+ALT_Town05_j1930_s529           53          (11, 1)             25.678668                      False           False          False
+ALT_Town05_j1930_s529           29          (11, 2)             23.747330                      False           False          False
+ALT_Town05_j1930_s529           26         (10, -2)             20.885131                      False           False          False
+ALT_Town05_j1930_s560           55         (10, -1)             21.564568                      False           False          False
+ALT_Town05_j1930_s560           53          (11, 1)             22.639834                      False           False          False
+ALT_Town05_j1930_s560           29          (11, 2)             20.412614                      False           False          False
+ALT_Town05_j1930_s560           26         (10, -2)             23.772355                      False           False          False
+ALT_Town05_j1930_s560           25          (3, -2)              4.028085                      False           False          False
+ ALT_Town07_j146_s762          167         (59, -1)             21.145282                      False           False          False
+ ALT_Town07_j146_s762          151          (1, -1)             15.563625                      False           False          False
+ ALT_Town07_j146_s745          168          (60, 1)             15.569050                      False           False          False
+ ALT_Town07_j146_s745          167         (59, -1)             16.978009                      False           False          False
+ ALT_Town07_j430_s760          169         (36, -1)             53.847794                      False           False          False
+ ALT_Town07_j430_s760          165         (58, -1)             24.439116                      False           False          False
+ ALT_Town07_j430_s760          164          (46, 1)             17.281326                      False           False          False
+ ALT_Town07_j430_s760          163          (37, 1)             50.694660                      False           False          False
+ ALT_Town07_j430_s760          162          (47, 1)             59.848470                      False           False          False
+ ALT_Town07_j430_s760          161         (46, -1)             40.790390                      False           False          False
+ ALT_Town07_j430_s758          169         (36, -1)             39.291611                      False           False           True
+ ALT_Town07_j430_s758          166          (59, 1)             17.280749                      False           False          False
+ ALT_Town07_j430_s758          165         (58, -1)             15.691564                      False           False          False
+ ALT_Town07_j430_s758          163          (37, 1)             43.041145                      False           False          False
+ ALT_Town07_j430_s758          162          (47, 1)             48.488424                      False           False          False
+ ALT_Town07_j430_s758          161         (46, -1)             29.942157                      False           False          False
+{'utc': '2026-11-19T22:49:13+00:00', 'frozen_SG4b_text': "trigger waypoint road/lane == route's last pre-junction road/lane (sign governs the ego lane)", 'diff_lines_changed': 13, 'changed_encounters': [{'unit': 'D2_Town05_j359', 'class_preD3': 'EXCLUDED', 'class_postD3': 'PRIMARY_CANDIDATE', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'D2_Town07_j402', 'class_preD3': 'EXCLUDED', 'class_postD3': 'PRIMARY_CANDIDATE', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'ALT_Town05_j1930_s533', 'class_preD3': 'EXCLUDED', 'class_postD3': 'PRIMARY_CANDIDATE', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'ALT_Town05_j1930_s557', 'class_preD3': 'EXCLUDED', 'class_postD3': 'EXCLUDED', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'ALT_Town05_j1930_s559', 'class_preD3': 'EXCLUDED', 'class_postD3': 'EXCLUDED', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'ALT_Town07_j146_s745', 'class_preD3': 'EXCLUDED', 'class_postD3': 'EXCLUDED', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}, {'unit': 'ALT_Town07_j430_s758', 'class_preD3': 'EXCLUDED', 'class_postD3': 'EXCLUDED', 'SG4b_lane_preD3': False, 'SG4b_lane_postD3': True}], 'positive': {'n': 12, 'all_on_trigger_chain': True, 'all_heading_ok': True, 'all_reverse_walk_ok': True, 'postD3_pass': 12, 'preD3_pass': 5, 'postD3_agrees_with_independent': True}, 'negative': {'n_other_triggers': 54, 'n_distinct_lane': 54, 'postD3_false_accepts_distinct_lane': 0, 'preD3_false_accepts_distinct_lane': 2, 'n_same_lane_as_true_trigger': 0}}

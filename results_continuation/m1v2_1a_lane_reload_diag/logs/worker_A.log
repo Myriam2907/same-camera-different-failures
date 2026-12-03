@@ -1,0 +1,14 @@
+[2026-11-20T17:38:00+00:00] diag A: gpu 0 locked+idle; 12 batches; other GPU apps:
+
+[2026-11-20T17:40:38+00:00] diag done I032_Town04_mild_curve fog0 A: 146 s; elapsed after reload 2.204
+[2026-11-20T17:43:09+00:00] diag done I032_Town04_mild_curve fog30 A: 148 s; elapsed after reload 2.129
+[2026-11-20T17:45:09+00:00] diag done I032_Town04_mild_curve fog60 A: 118 s; elapsed after reload 2.001
+[2026-11-20T17:47:58+00:00] diag done I035_Town04_mild_curve fog0 A: 167 s; elapsed after reload 2.168
+[2026-11-20T17:50:50+00:00] diag done I035_Town04_mild_curve fog30 A: 170 s; elapsed after reload 2.137
+[2026-11-20T17:53:09+00:00] diag done I035_Town04_mild_curve fog60 A: 137 s; elapsed after reload 2.034
+[2026-11-20T17:55:52+00:00] diag done I045_Town04_curve fog0 A: 160 s; elapsed after reload 2.028
+[2026-11-20T17:58:37+00:00] diag done I045_Town04_curve fog30 A: 163 s; elapsed after reload 2.207
+[2026-11-20T18:00:50+00:00] diag done I045_Town04_curve fog60 A: 130 s; elapsed after reload 2.329
+[2026-11-20T18:03:34+00:00] diag done I098_Town05_strong_curve fog0 A: 162 s; elapsed after reload 2.641
+[2026-11-20T18:06:21+00:00] diag done I098_Town05_strong_curve fog30 A: 165 s; elapsed after reload 2.391
+[2026-11-20T18:08:27+00:00] diag done I098_Town05_strong_curve fog60 A: 123 s; elapsed after reload 2.370

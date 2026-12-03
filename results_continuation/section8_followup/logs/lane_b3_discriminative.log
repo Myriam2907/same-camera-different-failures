@@ -1,0 +1,89 @@
+      model                        b3  fog  cells  correct  availability  cond_correct
+0    clrnet  B3_fails(discriminative)    0    181    0.845         0.906         0.933
+1    clrnet  B3_fails(discriminative)   15    181    0.790         0.901         0.877
+2    clrnet  B3_fails(discriminative)   30    181    0.757         0.961         0.787
+3    clrnet  B3_fails(discriminative)   45    181    0.796         0.978         0.814
+4    clrnet  B3_fails(discriminative)   60    181    0.779         1.000         0.779
+5    clrnet  B3_fails(discriminative)   75    181    0.768         1.000         0.768
+6    clrnet  B3_fails(discriminative)   90    181    0.768         1.000         0.768
+7    clrnet                 B3_passes    0    409    0.941         0.951         0.990
+8    clrnet                 B3_passes   15    409    0.946         0.956         0.990
+9    clrnet                 B3_passes   30    409    0.949         0.956         0.992
+10   clrnet                 B3_passes   45    409    0.968         0.988         0.980
+11   clrnet                 B3_passes   60    409    0.983         1.000         0.983
+12   clrnet                 B3_passes   75    409    0.985         1.000         0.985
+13   clrnet                 B3_passes   90    409    0.990         1.000         0.990
+14   clrnet              B3_undefined    0   1254    0.801         0.953         0.841
+15   clrnet              B3_undefined   15   1254    0.775         0.928         0.835
+16   clrnet              B3_undefined   30   1254    0.807         0.931         0.866
+17   clrnet              B3_undefined   45   1254    0.907         0.979         0.926
+18   clrnet              B3_undefined   60   1254    0.904         0.991         0.912
+19   clrnet              B3_undefined   75   1254    0.896         0.998         0.898
+20   clrnet              B3_undefined   90   1254    0.889         1.000         0.889
+21  laneatt  B3_fails(discriminative)    0    181    0.028         0.039         0.714
+22  laneatt  B3_fails(discriminative)   15    181    0.022         0.077         0.286
+23  laneatt  B3_fails(discriminative)   30    181    0.017         0.083         0.200
+24  laneatt  B3_fails(discriminative)   45    181    0.028         0.050         0.556
+25  laneatt  B3_fails(discriminative)   60    181    0.022         0.022         1.000
+26  laneatt  B3_fails(discriminative)   75    181    0.011         0.028         0.400
+27  laneatt  B3_fails(discriminative)   90    181    0.000         0.017         0.000
+28  laneatt                 B3_passes    0    409    0.792         0.807         0.982
+29  laneatt                 B3_passes   15    409    0.729         0.787         0.925
+30  laneatt                 B3_passes   30    409    0.822         0.875         0.939
+31  laneatt                 B3_passes   45    409    0.836         0.866         0.966
+32  laneatt                 B3_passes   60    409    0.831         0.863         0.963
+33  laneatt                 B3_passes   75    409    0.716         0.751         0.954
+34  laneatt                 B3_passes   90    409    0.582         0.597         0.975
+35  laneatt              B3_undefined    0   1254    0.505         0.522         0.966
+36  laneatt              B3_undefined   15   1254    0.506         0.536         0.945
+37  laneatt              B3_undefined   30   1254    0.552         0.566         0.975
+38  laneatt              B3_undefined   45   1254    0.575         0.631         0.912
+39  laneatt              B3_undefined   60   1254    0.516         0.581         0.888
+40  laneatt              B3_undefined   75   1254    0.446         0.518         0.861
+41  laneatt              B3_undefined   90   1254    0.393         0.461         0.853
+42     ufld  B3_fails(discriminative)    0    181    0.376         0.503         0.747
+43     ufld  B3_fails(discriminative)   15    181    0.055         0.066         0.833
+44     ufld  B3_fails(discriminative)   30    181    0.061         0.066         0.917
+45     ufld  B3_fails(discriminative)   45    181    0.249         0.249         1.000
+46     ufld  B3_fails(discriminative)   60    181    0.376         0.376         1.000
+47     ufld  B3_fails(discriminative)   75    181    0.348         0.348         1.000
+48     ufld  B3_fails(discriminative)   90    181    0.304         0.304         1.000
+49     ufld                 B3_passes    0    409    0.861         0.861         1.000
+50     ufld                 B3_passes   15    409    0.699         0.699         1.000
+51     ufld                 B3_passes   30    409    0.443         0.443         1.000
+52     ufld                 B3_passes   45    409    0.582         0.582         1.000
+53     ufld                 B3_passes   60    409    0.523         0.523         1.000
+54     ufld                 B3_passes   75    409    0.457         0.457         1.000
+55     ufld                 B3_passes   90    409    0.438         0.438         1.000
+56     ufld              B3_undefined    0   1254    0.689         0.722         0.955
+57     ufld              B3_undefined   15   1254    0.438         0.448         0.977
+58     ufld              B3_undefined   30   1254    0.254         0.255         0.994
+59     ufld              B3_undefined   45   1254    0.354         0.356         0.993
+60     ufld              B3_undefined   60   1254    0.328         0.329         0.998
+61     ufld              B3_undefined   75   1254    0.325         0.325         1.000
+62     ufld              B3_undefined   90   1254    0.295         0.295         1.000
+model                         clrnet       laneatt       ufld      
+fog                               0     90      0    90    0     90
+unit                                                               
+I009_Town03_strong_curve        0.00  0.00     0.0  0.0  0.00  0.00
+I046_Town04_curve               1.00  0.60     0.4  0.0  1.00  0.00
+I049_Town04_curve               0.90  0.64     0.0  0.0  0.54  0.00
+I050_Town04_curve               0.98  1.00     0.0  0.0  0.00  0.62
+I072_Town04_junction_approach   1.00  1.00     0.0  0.0  0.68  0.48
+I087_Town05_curve               1.00  1.00     0.5  0.0  0.00  0.00
+I093_Town05_curve               0.50  1.00     1.0  0.0  1.00  0.00
+I132_Town06_curve               0.00  0.00     0.0  0.0  0.00  0.00
+I138_Town06_strong_curve        0.00  0.00     0.0  0.0  0.00  0.00
+I174_Town10HD_strong_curve      0.17  0.00     0.0  0.0  0.00  0.00
+unit
+I009_Town03_strong_curve          2
+I046_Town04_curve                 5
+I049_Town04_curve                50
+I050_Town04_curve                50
+I072_Town04_junction_approach    50
+I087_Town05_curve                 2
+I093_Town05_curve                 2
+I132_Town06_curve                 4
+I138_Town06_strong_curve         10
+I174_Town10HD_strong_curve        6
+rc=0

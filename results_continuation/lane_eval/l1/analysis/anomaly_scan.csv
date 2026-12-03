@@ -1,0 +1,5 @@
+type,severity,target_m,value
+availability increases with fog (> 5 pp),30->45,24,0.153
+availability increases with fog (> 5 pp),30->45,25,0.153
+available outputs with |centre error| > 0.30 m,all,all,0.0
+available but geometrically invalid,all,all,0.0

@@ -1,0 +1,108 @@
+{
+ "utc": "2026-11-18T08:52:44+00:00",
+ "label_impl_matches_pilot": true,
+ "eligible_cells_session1": 41034,
+ "failures_session1": 4778,
+ "VB1_render_stability_labels": {
+  "repeat_cell_pairs": 8078,
+  "failures_mean_per_session": 564.5,
+  "label_flips": 33,
+  "label_flip_frac_cells": 0.004085169596434761,
+  "label_flip_frac_failures": 0.05845881310894597,
+  "ufld_success_flips": 33,
+  "ufld_success_flip_frac": 0.004085169596434761,
+  "dx_median_px": 0.001026735915502286,
+  "dx_p99_px": 0.31415299875902747,
+  "dx_max_px": 17.738246165273154,
+  "near_tie_among_flips": 18,
+  "PASS": false
+ },
+ "VB2_sanity": {
+  "clear_availability_9m": {
+   "C1_Town03": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "C2_Town04": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "C3_Town05": {
+    "availability": 1.0,
+    "n": 68
+   },
+   "C4_Town06": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E01_Town03": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E02_Town03": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E03_Town04": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E04_Town04": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E05_Town04": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E06_Town05": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E07_Town05": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E08_Town06": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E09_Town06": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E10_Town06": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E11_Town06": {
+    "availability": 1.0,
+    "n": 100
+   },
+   "E12_Town07": {
+    "availability": 1.0,
+    "n": 100
+   }
+  },
+  "routes_without_9m_cells": [],
+  "PASS": true
+ },
+ "VB3_inference": {
+  "S1": {
+   "sha256": "956616371ee758551c455d28c1c8a9732b39d7fbd85bc70b9869424a5121f967",
+   "sha256_ok": true,
+   "size_ok": true,
+   "load_mode": "weights_only=True",
+   "S1_pass": true
+  },
+  "determinism_subset_images": 64,
+  "mismatches": 0,
+  "PASS": true,
+  "images": 13500,
+  "cells": 54000,
+  "seconds": 394.5,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "PASS": false
+}

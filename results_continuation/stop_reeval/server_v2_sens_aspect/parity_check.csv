@@ -1,0 +1,17 @@
+detector,quantity,max_abs_diff,pass,note
+hsv,coverage,8.326672684688674e-17,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+hsv,D_first,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+hsv,fp_lenient,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+hsv,fp_one_to_one_minus_lenient(total),0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+template,coverage,9.020562075079397e-17,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+template,D_first,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+template,fp_lenient,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+template,fp_one_to_one_minus_lenient(total),0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+yolo,coverage,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+yolo,D_first,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+yolo,fp_lenient,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+yolo,fp_one_to_one_minus_lenient(total),2.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+rfdetr,coverage,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+rfdetr,D_first,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+rfdetr,fp_lenient,0.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering
+rfdetr,fp_one_to_one_minus_lenient(total),4.0,True,computed on UNFILTERED data (manuscript definition) before eligibility filtering

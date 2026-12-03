@@ -1,0 +1,21 @@
+[2026-11-19T16:58:09+00:00] Town15 31 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 8.06, 'sign_px': 369}
+[2026-11-19T16:58:43+00:00] Town15 30 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 6.89, 'sign_px': 464}
+[2026-11-19T16:59:17+00:00] Town15 28 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 6.75, 'sign_px': 461}
+[2026-11-19T16:59:57+00:00] Town15 27 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 6.52, 'sign_px': 550}
+[2026-11-19T17:00:24+00:00] Town15 26 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 6.73, 'sign_px': 595}
+[2026-11-19T17:00:41+00:00] Town15 25 {'tick': 300, 'level_bbs': 172, 'nearest_sign_box_to_trigger_m': 6.44, 'sign_px': 269}
+[2026-11-19T17:00:41+00:00] Town15 {'town': 'Town15', 'utc': '2026-11-19T16:57:20+00:00', 'load_s': 3.4, 'get_map_s': 0.3, 'stop_actors': 7, 'signs_level_bbs_initial': 172, 'landmarks_206': 9, 'ok': True}
+[2026-11-19T17:03:15+00:00] Town12 626 {'tick': 300, 'level_bbs': 818, 'nearest_sign_box_to_trigger_m': 3.86, 'sign_px': 6107}
+[2026-11-19T17:06:05+00:00] Town12 462 {'tick': 300, 'level_bbs': 746, 'nearest_sign_box_to_trigger_m': 5.48, 'sign_px': 4134}
+[2026-11-19T17:08:19+00:00] Town12 374 {'tick': 300, 'level_bbs': 1139, 'nearest_sign_box_to_trigger_m': 8.17, 'sign_px': 6421}
+[2026-11-19T17:10:49+00:00] Town12 355 {'tick': 300, 'level_bbs': 757, 'nearest_sign_box_to_trigger_m': 8.01, 'sign_px': 10335}
+[2026-11-19T17:14:45+00:00] Town12 261 {'tick': 300, 'level_bbs': 664, 'nearest_sign_box_to_trigger_m': 5.66, 'sign_px': 4276}
+[2026-11-19T17:15:16+00:00] Town12 249 {'tick': 300, 'level_bbs': 116, 'nearest_sign_box_to_trigger_m': 6.35, 'sign_px': 2768}
+[2026-11-19T17:15:16+00:00] Town12 {'town': 'Town12', 'utc': '2026-11-19T17:00:41+00:00', 'load_s': 18.0, 'get_map_s': 2.8, 'stop_actors': 609, 'signs_level_bbs_initial': 40, 'landmarks_206': 1378, 'ok': True}
+[2026-11-19T17:17:02+00:00] Town13 4598 {'tick': 300, 'level_bbs': 650, 'nearest_sign_box_to_trigger_m': 3.93, 'sign_px': 3547}
+[2026-11-19T17:19:26+00:00] Town13 4310 {'tick': 300, 'level_bbs': 691, 'nearest_sign_box_to_trigger_m': 4.89, 'sign_px': 3460}
+[2026-11-19T17:20:44+00:00] Town13 4158 {'tick': 300, 'level_bbs': 650, 'nearest_sign_box_to_trigger_m': 5.36, 'sign_px': 3534}
+[2026-11-19T17:22:05+00:00] Town13 4124 {'tick': 300, 'level_bbs': 958, 'nearest_sign_box_to_trigger_m': 4.76, 'sign_px': 3085}
+[2026-11-19T17:24:08+00:00] Town13 3960 {'tick': 300, 'level_bbs': 293, 'nearest_sign_box_to_trigger_m': 3.96, 'sign_px': 1541}
+[2026-11-19T17:24:52+00:00] Town13 3939 {'tick': 300, 'level_bbs': 269, 'nearest_sign_box_to_trigger_m': 3.85, 'sign_px': 3127}
+[2026-11-19T17:24:52+00:00] Town13 {'town': 'Town13', 'utc': '2026-11-19T17:15:16+00:00', 'load_s': 44.1, 'get_map_s': 3.3, 'stop_actors': 1064, 'signs_level_bbs_initial': 334, 'landmarks_206': 2429, 'ok': True}

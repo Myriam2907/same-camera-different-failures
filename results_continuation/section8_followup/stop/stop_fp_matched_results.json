@@ -1,0 +1,6163 @@
+{
+ "label": "EXPLORATORY post-hoc; thresholds chosen in-sample on the evaluation scenes; does not replace frozen H-S1; p-values unadjusted",
+ "inputs_sha256": {
+  "stop_results.json": "83b328c131e255f915c75a2bd17ae52a934447236a587af776b5deb19f04542a",
+  "stop_yolo_pass1.csv": "bf84ae2bf4a9bcbec875853f261360f74d16bb49d5462ccd5a9598b40215c64b",
+  "stop_rfdetr_pass1.csv": "b32b8a9aa522c402c17773708033aa9993e831a5f64307a48ccc3d4d6b76f4b7",
+  "acq_frames.csv": "e0941573b751fcfb68578d8240f28005d5499e816b154d48479a8c0dfbe1cd4e",
+  "acq_other_signs.csv": "41c3db7b7a807f9d7e08b83bbb8df0de4d8d3da6cafddbe1ccb2e8bd3bb124ca"
+ },
+ "units": [
+  "ALT_Town05_j1930_s533",
+  "D2_Town05_j359",
+  "D2_Town07_j260",
+  "D2_Town07_j402",
+  "LM_Town12_j15988",
+  "LM_Town12_j5463",
+  "LM_Town12_j7847",
+  "LM_Town12_j7964",
+  "LM_Town12_j8125",
+  "LM_Town13_j11100",
+  "LM_Town13_j12673",
+  "LM_Town13_j16147",
+  "LM_Town13_j19359",
+  "LM_Town15_j1052"
+ ],
+ "n_frames_per_detector": 2940,
+ "validation_vs_frozen": {
+  "yolo|original|max_abs_diff_vs_frozen_H-S1": 4.2857142857143093e-05,
+  "yolo|original|SFR": 0.24897959183673468,
+  "yolo|original|SFR_frozen": 0.24897959183673468,
+  "yolo|original|FPB": 0.3914965986394558,
+  "yolo|original|FPB_nonsig": 0.15,
+  "yolo|original|FPB_unmatched": 0.39183673469387753,
+  "rfdetr|original|max_abs_diff_vs_frozen_H-S1": 4.603174603174526e-05,
+  "rfdetr|original|SFR": 0.6598639455782312,
+  "rfdetr|original|SFR_frozen": 0.6598639455782312,
+  "rfdetr|original|FPB": 2.696938775510204,
+  "rfdetr|original|FPB_nonsig": 1.6197278911564625,
+  "rfdetr|original|FPB_unmatched": 2.9156462585034015,
+  "yolo|fpb_0.05|max_abs_diff_vs_frozen_H-S1": 4.603174603174526e-05,
+  "yolo|fpb_0.05|SFR": 0.26326530612244897,
+  "yolo|fpb_0.05|SFR_frozen": 0.26326530612244897,
+  "yolo|fpb_0.05|FPB": 0.42891156462585034,
+  "yolo|fpb_0.05|FPB_nonsig": 0.17517006802721088,
+  "yolo|fpb_0.05|FPB_unmatched": 0.42925170068027213,
+  "rfdetr|fpb_0.05|max_abs_diff_vs_frozen_H-S1": 4.285714285717779e-05,
+  "rfdetr|fpb_0.05|SFR": 0.11122448979591837,
+  "rfdetr|fpb_0.05|SFR_frozen": 0.11122448979591837,
+  "rfdetr|fpb_0.05|FPB": 0.12687074829931974,
+  "rfdetr|fpb_0.05|FPB_nonsig": 0.011224489795918367,
+  "rfdetr|fpb_0.05|FPB_unmatched": 0.12789115646258503
+ },
+ "comparisons": [
+  {
+   "label": "anchor_rfdetr_fpb0.05_frozen__match_yolo_FPB_le",
+   "thr_yolo": 0.3507713973522186,
+   "thr_rfdetr": 0.2920341789722442,
+   "mean_D": -0.0405328798185941,
+   "median_D": -0.06746031746031746,
+   "boot_ci95_fixed_thr": [
+    -0.16652848639455783,
+    0.08758503401360543
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7679,
+     "rfdetr": 0.7143
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.369,
+     "rfdetr": 0.2024
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3492,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.3016,
+     "rfdetr": 0.1429
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.125,
+     "rfdetr": 0.0714
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.5179
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0893,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3214,
+     "rfdetr": 0.4107
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.4643
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4286,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.12687074829931974,
+   "FPB_rfdetr": 0.12687074829931974,
+   "SFR_yolo": 0.09557823129251701,
+   "SFR_rfdetr": 0.11122448979591837,
+   "FPB_nonsig_yolo": 0.011904761904761904,
+   "FPB_nonsig_rfdetr": 0.011224489795918367,
+   "FPB_unmatched_yolo": 0.12687074829931974,
+   "FPB_unmatched_rfdetr": 0.12789115646258503,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.006122448979591837
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.264172335600907,
+    "rfdetr": 0.2236394557823129
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8850494743351887,
+    "rfdetr": 0.7433518862090291
+   },
+   "target_FPB": 0.12687074829931974,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "anchor_rfdetr_fpb0.05_frozen__match_yolo_FPB_nearest",
+   "thr_yolo": 0.3507713973522186,
+   "thr_rfdetr": 0.2920341789722442,
+   "mean_D": -0.0405328798185941,
+   "median_D": -0.06746031746031746,
+   "boot_ci95_fixed_thr": [
+    -0.16695365646258503,
+    0.08687996031746029
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7679,
+     "rfdetr": 0.7143
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.369,
+     "rfdetr": 0.2024
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3492,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.3016,
+     "rfdetr": 0.1429
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.125,
+     "rfdetr": 0.0714
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.5179
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0893,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3214,
+     "rfdetr": 0.4107
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.4643
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4286,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.12687074829931974,
+   "FPB_rfdetr": 0.12687074829931974,
+   "SFR_yolo": 0.09557823129251701,
+   "SFR_rfdetr": 0.11122448979591837,
+   "FPB_nonsig_yolo": 0.011904761904761904,
+   "FPB_nonsig_rfdetr": 0.011224489795918367,
+   "FPB_unmatched_yolo": 0.12687074829931974,
+   "FPB_unmatched_rfdetr": 0.12789115646258503,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.006122448979591837
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.264172335600907,
+    "rfdetr": 0.2236394557823129
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8850494743351887,
+    "rfdetr": 0.7433518862090291
+   },
+   "target_FPB": 0.12687074829931974,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "anchor_yolo_fpb0.05_frozen__match_rfdetr_FPB_le",
+   "thr_yolo": 0.0340423621237278,
+   "thr_rfdetr": 0.1279070526361465,
+   "mean_D": 0.07610544217687075,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.026360544217687076,
+    0.13010204081632654
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.5179
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0714
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0536
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.42891156462585034,
+   "FPB_rfdetr": 0.42891156462585034,
+   "SFR_yolo": 0.26326530612244897,
+   "SFR_rfdetr": 0.2761904761904762,
+   "FPB_nonsig_yolo": 0.17517006802721088,
+   "FPB_nonsig_rfdetr": 0.14931972789115647,
+   "FPB_unmatched_yolo": 0.42925170068027213,
+   "FPB_unmatched_rfdetr": 0.4357142857142857,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.031462585034013606,
+    "rfdetr": 0.10756802721088435
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5601422387136673,
+    "rfdetr": 0.5258967223252938
+   },
+   "target_FPB": 0.42891156462585034,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "anchor_yolo_fpb0.05_frozen__match_rfdetr_FPB_nearest",
+   "thr_yolo": 0.0340423621237278,
+   "thr_rfdetr": 0.1279070526361465,
+   "mean_D": 0.07610544217687075,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.026785714285714295,
+    0.13181335034013594
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.5179
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0714
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0536
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.42891156462585034,
+   "FPB_rfdetr": 0.42891156462585034,
+   "SFR_yolo": 0.26326530612244897,
+   "SFR_rfdetr": 0.2761904761904762,
+   "FPB_nonsig_yolo": 0.17517006802721088,
+   "FPB_nonsig_rfdetr": 0.14931972789115647,
+   "FPB_unmatched_yolo": 0.42925170068027213,
+   "FPB_unmatched_rfdetr": 0.4357142857142857,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.031462585034013606,
+    "rfdetr": 0.10756802721088435
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5601422387136673,
+    "rfdetr": 0.5258967223252938
+   },
+   "target_FPB": 0.42891156462585034,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.01",
+   "thr_yolo": 0.7932540774345398,
+   "thr_rfdetr": 0.6853607296943665,
+   "mean_D": -0.14682539682539683,
+   "median_D": -0.14285714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.24901147959183675,
+    -0.04902919501133798
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9643,
+     "rfdetr": 0.9286
+    },
+    "D2_Town05_j359": {
+     "yolo": 1.0,
+     "rfdetr": 0.631
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.9206,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j402": {
+     "yolo": 1.0,
+     "rfdetr": 0.6032
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.75,
+     "rfdetr": 0.8571
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.75,
+     "rfdetr": 0.5536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9286
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.7857,
+     "rfdetr": 0.6786
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7857,
+     "rfdetr": 0.8929
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.9107,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.9286,
+     "rfdetr": 0.4643
+    }
+   },
+   "FPB_yolo": 0.009863945578231292,
+   "FPB_rfdetr": 0.009863945578231292,
+   "SFR_yolo": 0.009863945578231292,
+   "SFR_rfdetr": 0.009523809523809525,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.009863945578231292,
+   "FPB_unmatched_rfdetr": 0.009863945578231292,
+   "pooled_miss_8-25": {
+    "yolo": 0.08721488595438175,
+    "rfdetr": 0.0794717887154862
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8501984126984128,
+    "rfdetr": 0.7033730158730159
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.9843073593073594
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009863945578231292,
+   "calib_rate_rfdetr": 0.009863945578231292,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.02",
+   "thr_yolo": 0.7226568460464478,
+   "thr_rfdetr": 0.6168379187583923,
+   "mean_D": -0.15575396825396823,
+   "median_D": -0.1517857142857143,
+   "boot_ci95_fixed_thr": [
+    -0.2624822845804988,
+    -0.044642857142857116
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.8929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9167,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7937,
+     "rfdetr": 0.4444
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.8413,
+     "rfdetr": 0.4921
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.5179
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5536,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.8571,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6964,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8393
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.75,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7679,
+     "rfdetr": 0.3036
+    }
+   },
+   "FPB_yolo": 0.019727891156462583,
+   "FPB_rfdetr": 0.019727891156462583,
+   "SFR_yolo": 0.01870748299319728,
+   "SFR_rfdetr": 0.019387755102040816,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.019727891156462583,
+   "FPB_unmatched_rfdetr": 0.019727891156462583,
+   "pooled_miss_8-25": {
+    "yolo": 0.02713085234093637,
+    "rfdetr": 0.06134453781512605
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7371031746031746,
+    "rfdetr": 0.5813492063492064
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9778138528138528
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.02,
+   "calib_rate_yolo": 0.019727891156462583,
+   "calib_rate_rfdetr": 0.019727891156462583,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.05",
+   "thr_yolo": 0.607749342918396,
+   "thr_rfdetr": 0.444362998008728,
+   "mean_D": -0.195578231292517,
+   "median_D": -0.20535714285714288,
+   "boot_ci95_fixed_thr": [
+    -0.31888109410430837,
+    -0.0647675736961451
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8393,
+     "rfdetr": 0.8214
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.75,
+     "rfdetr": 0.3214
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.6667,
+     "rfdetr": 0.3492
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.6825,
+     "rfdetr": 0.3333
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.5357,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.3214,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.6071,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0357
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.2857,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.4464,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.5536,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6071,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.6607,
+     "rfdetr": 0.8036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6786,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.05,
+   "FPB_rfdetr": 0.05,
+   "SFR_yolo": 0.04149659863945578,
+   "SFR_rfdetr": 0.04829931972789116,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.05,
+   "FPB_unmatched_rfdetr": 0.05,
+   "pooled_miss_8-25": {
+    "yolo": 0.003001200480192077,
+    "rfdetr": 0.016506602641056422
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.5555555555555556,
+    "rfdetr": 0.3599773242630386
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9658317872603588,
+    "rfdetr": 0.8949443413729128
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.1",
+   "thr_yolo": 0.4368153512477875,
+   "thr_rfdetr": 0.3320102989673614,
+   "mean_D": -0.08375850340136053,
+   "median_D": -0.08035714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.2268990929705216,
+    0.06618835034013601
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7857,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.5,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.4127,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.4762,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.2143,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.125,
+     "rfdetr": 0.0357
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.1429,
+     "rfdetr": 0.625
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.1607,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.4107,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.2321,
+     "rfdetr": 0.5714
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6071,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.1,
+   "FPB_rfdetr": 0.1,
+   "SFR_yolo": 0.0782312925170068,
+   "SFR_rfdetr": 0.09047619047619047,
+   "FPB_nonsig_yolo": 0.007482993197278911,
+   "FPB_nonsig_rfdetr": 0.006122448979591836,
+   "FPB_unmatched_yolo": 0.1,
+   "FPB_unmatched_rfdetr": 0.1,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.008763505402160865
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.3390022675736961,
+    "rfdetr": 0.2552437641723356
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9148886827458255,
+    "rfdetr": 0.791125541125541
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.2",
+   "thr_yolo": 0.1773779541254043,
+   "thr_rfdetr": 0.2125671058893203,
+   "mean_D": 0.04393424036281179,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    -0.0372732426303855,
+    0.12642077664399087
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 4,
+   "ties": 4,
+   "p_sign_two_sided_unadjusted": 0.75390625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.5179,
+     "rfdetr": 0.625
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.2262,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1746,
+     "rfdetr": 0.2063
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0952,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1607,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0357,
+     "rfdetr": 0.3571
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1607,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.3036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.2143,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.2,
+   "FPB_rfdetr": 0.2,
+   "SFR_yolo": 0.14421768707482993,
+   "SFR_rfdetr": 0.16462585034013605,
+   "FPB_nonsig_yolo": 0.03639455782312925,
+   "FPB_nonsig_rfdetr": 0.03741496598639456,
+   "FPB_unmatched_yolo": 0.2,
+   "FPB_unmatched_rfdetr": 0.20340136054421767,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0030612244897959186
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.11706349206349205,
+    "rfdetr": 0.16099773242630386
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7663883735312306,
+    "rfdetr": 0.6605596784168214
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.3",
+   "thr_yolo": 0.0690401345491409,
+   "thr_rfdetr": 0.1620546877384185,
+   "mean_D": 0.07879818594104308,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.022959183673469392,
+    0.1374716553287982
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3036,
+     "rfdetr": 0.5893
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1429,
+     "rfdetr": 0.1071
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1071,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.3,
+   "FPB_rfdetr": 0.3,
+   "SFR_yolo": 0.2064625850340136,
+   "SFR_rfdetr": 0.21292517006802722,
+   "FPB_nonsig_yolo": 0.08945578231292517,
+   "FPB_nonsig_rfdetr": 0.0761904761904762,
+   "FPB_unmatched_yolo": 0.3,
+   "FPB_unmatched_rfdetr": 0.3054421768707483,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.05144557823129252,
+    "rfdetr": 0.1302437641723356
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6209029066171923,
+    "rfdetr": 0.5786951144094001
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_allfogs_target0.5",
+   "thr_yolo": 0.0247139129787683,
+   "thr_rfdetr": 0.1164980381727218,
+   "mean_D": 0.07213718820861678,
+   "median_D": 0.008928571428571428,
+   "boot_ci95_fixed_thr": [
+    0.022108843537414966,
+    0.1288265306122449
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1964,
+     "rfdetr": 0.5
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0833,
+     "rfdetr": 0.0595
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1587
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0476
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0179
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.5,
+   "FPB_rfdetr": 0.5,
+   "SFR_yolo": 0.2860544217687075,
+   "SFR_rfdetr": 0.3040816326530612,
+   "FPB_nonsig_yolo": 0.22551020408163266,
+   "FPB_nonsig_rfdetr": 0.18503401360544217,
+   "FPB_unmatched_yolo": 0.5003401360544217,
+   "FPB_unmatched_rfdetr": 0.5078231292517007,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.02593537414965987,
+    "rfdetr": 0.09807256235827665
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5123685837971552,
+    "rfdetr": 0.4967532467532468
+   },
+   "metric": "FPB",
+   "calibration": "all_fogs",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.01",
+   "thr_yolo": 0.7657957673072815,
+   "thr_rfdetr": 0.7029305100440979,
+   "mean_D": -0.05456349206349204,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    -0.15079719387755097,
+    0.034580498866213165
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 6,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 1.0,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9464
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9524,
+     "rfdetr": 0.6429
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.8889,
+     "rfdetr": 0.5397
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.9365,
+     "rfdetr": 0.6349
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.7321,
+     "rfdetr": 0.8571
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6607,
+     "rfdetr": 0.7321
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.6786
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.6964,
+     "rfdetr": 0.6964
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.6964,
+     "rfdetr": 0.6786
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9464
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.75,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7143,
+     "rfdetr": 0.8929
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.8214,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.8571,
+     "rfdetr": 0.5536
+    }
+   },
+   "FPB_yolo": 0.012244897959183673,
+   "FPB_rfdetr": 0.008843537414965987,
+   "SFR_yolo": 0.012244897959183673,
+   "SFR_rfdetr": 0.008503401360544218,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.012244897959183673,
+   "FPB_unmatched_rfdetr": 0.008843537414965987,
+   "pooled_miss_8-25": {
+    "yolo": 0.05060024009603842,
+    "rfdetr": 0.09105642256902761
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8081065759637188,
+    "rfdetr": 0.7535430839002268
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.9870902906617193
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009523809523809525,
+   "calib_rate_rfdetr": 0.009523809523809525,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.02",
+   "thr_yolo": 0.7284161448478699,
+   "thr_rfdetr": 0.6002897024154663,
+   "mean_D": -0.1789965986394558,
+   "median_D": -0.20535714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.285859552154195,
+    -0.0668934240362812
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.8929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9286,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7937,
+     "rfdetr": 0.4286
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.873,
+     "rfdetr": 0.4762
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.5893
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.5
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5893,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3571
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.875,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6964,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8393
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.7679,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7857,
+     "rfdetr": 0.3036
+    }
+   },
+   "FPB_yolo": 0.019387755102040816,
+   "FPB_rfdetr": 0.022108843537414966,
+   "SFR_yolo": 0.018367346938775512,
+   "SFR_rfdetr": 0.021768707482993196,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.019387755102040816,
+   "FPB_unmatched_rfdetr": 0.022108843537414966,
+   "pooled_miss_8-25": {
+    "yolo": 0.029351740696278508,
+    "rfdetr": 0.054621848739495805
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7465986394557822,
+    "rfdetr": 0.5676020408163265
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9778138528138528
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.02,
+   "calib_rate_yolo": 0.01904761904761905,
+   "calib_rate_rfdetr": 0.01904761904761905,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.05",
+   "thr_yolo": 0.5974147915840149,
+   "thr_rfdetr": 0.4402387142181396,
+   "mean_D": -0.17842970521541948,
+   "median_D": -0.18750000000000003,
+   "boot_ci95_fixed_thr": [
+    -0.3017325680272108,
+    -0.04691043083900225
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8214,
+     "rfdetr": 0.8214
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.7381,
+     "rfdetr": 0.3214
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.619,
+     "rfdetr": 0.3492
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.6825,
+     "rfdetr": 0.3175
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.4643,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.3214,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.6071,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0179
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.2857,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.4107,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.5179,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6071,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.625,
+     "rfdetr": 0.8036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6607,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.05238095238095238,
+   "FPB_rfdetr": 0.05272108843537415,
+   "SFR_yolo": 0.04387755102040816,
+   "SFR_rfdetr": 0.05102040816326531,
+   "FPB_nonsig_yolo": 0.0003401360544217687,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.05238095238095238,
+   "FPB_unmatched_rfdetr": 0.05272108843537415,
+   "pooled_miss_8-25": {
+    "yolo": 0.003001200480192077,
+    "rfdetr": 0.016506602641056422
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.5359977324263038,
+    "rfdetr": 0.3575680272108843
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9624304267161411,
+    "rfdetr": 0.8940940012368584
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.1",
+   "thr_yolo": 0.4369322061538696,
+   "thr_rfdetr": 0.3429440557956695,
+   "mean_D": -0.07071995464852608,
+   "median_D": -0.07142857142857142,
+   "boot_ci95_fixed_thr": [
+    -0.21741071428571432,
+    0.07993197278911564
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7857,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.5,
+     "rfdetr": 0.2619
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.4127,
+     "rfdetr": 0.3016
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.4762,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.2143,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.125,
+     "rfdetr": 0.0536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.1429,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.1607,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.4107,
+     "rfdetr": 0.5
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.2321,
+     "rfdetr": 0.625
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6071,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.09965986394557823,
+   "FPB_rfdetr": 0.09115646258503401,
+   "SFR_yolo": 0.07789115646258503,
+   "SFR_rfdetr": 0.08435374149659863,
+   "FPB_nonsig_yolo": 0.007142857142857143,
+   "FPB_nonsig_rfdetr": 0.004421768707482994,
+   "FPB_unmatched_yolo": 0.09965986394557823,
+   "FPB_unmatched_rfdetr": 0.09115646258503401,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.008763505402160865
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.3390022675736961,
+    "rfdetr": 0.26828231292517
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9148886827458255,
+    "rfdetr": 0.8014842300556585
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.2",
+   "thr_yolo": 0.1927988082170486,
+   "thr_rfdetr": 0.2521549165248871,
+   "mean_D": 0.06292517006802718,
+   "median_D": 0.025793650793650785,
+   "boot_ci95_fixed_thr": [
+    -0.02565547052154195,
+    0.15802508503401358
+   ],
+   "yolo_better": 8,
+   "rfdetr_better": 4,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.3876953125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.5536,
+     "rfdetr": 0.6964
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.2381,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1746,
+     "rfdetr": 0.254
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.1111,
+     "rfdetr": 0.127
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0357
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1786,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0357,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1607,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.375
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.2143,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.19149659863945578,
+   "FPB_rfdetr": 0.15884353741496599,
+   "SFR_yolo": 0.1380952380952381,
+   "SFR_rfdetr": 0.13741496598639455,
+   "FPB_nonsig_yolo": 0.03537414965986395,
+   "FPB_nonsig_rfdetr": 0.02312925170068027,
+   "FPB_unmatched_yolo": 0.19149659863945578,
+   "FPB_unmatched_rfdetr": 0.16156462585034015,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.00510204081632653
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.12414965986394559,
+    "rfdetr": 0.18707482993197277
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7835497835497834,
+    "rfdetr": 0.7065553494124923
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.3",
+   "thr_yolo": 0.0947639793157577,
+   "thr_rfdetr": 0.2023755311965942,
+   "mean_D": 0.08531746031746032,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.017857142857142856,
+    0.15646258503401358
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3571,
+     "rfdetr": 0.625
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1667,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0952,
+     "rfdetr": 0.2063
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.2857
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.26598639455782314,
+   "FPB_rfdetr": 0.21802721088435373,
+   "SFR_yolo": 0.18775510204081633,
+   "SFR_rfdetr": 0.17312925170068028,
+   "FPB_nonsig_yolo": 0.06802721088435375,
+   "FPB_nonsig_rfdetr": 0.04387755102040816,
+   "FPB_unmatched_yolo": 0.26598639455782314,
+   "FPB_unmatched_rfdetr": 0.22142857142857142,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0030612244897959186
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.07185374149659864,
+    "rfdetr": 0.15717120181405894
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6661255411255411,
+    "rfdetr": 0.640151515151515
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_calib_fog0_target0.5",
+   "thr_yolo": 0.0266890600323677,
+   "thr_rfdetr": 0.1396670788526535,
+   "mean_D": 0.08545918367346939,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.030612244897959183,
+    0.1488095238095238
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1964,
+     "rfdetr": 0.5536
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0952,
+     "rfdetr": 0.0833
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0714
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.47993197278911565,
+   "FPB_rfdetr": 0.36802721088435375,
+   "SFR_yolo": 0.2795918367346939,
+   "SFR_rfdetr": 0.24863945578231292,
+   "FPB_nonsig_yolo": 0.2098639455782313,
+   "FPB_nonsig_rfdetr": 0.11224489795918367,
+   "FPB_unmatched_yolo": 0.48027210884353744,
+   "FPB_unmatched_rfdetr": 0.37448979591836734,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.026785714285714284,
+    "rfdetr": 0.11224489795918367
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5234230055658626,
+    "rfdetr": 0.5463048855905999
+   },
+   "metric": "FPB",
+   "calibration": "fog0",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.01",
+   "thr_yolo": 0.7932540774345398,
+   "thr_rfdetr": 0.6815381646156311,
+   "mean_D": -0.15504535147392293,
+   "median_D": -0.1607142857142857,
+   "boot_ci95_fixed_thr": [
+    -0.25836167800453513,
+    -0.05300099206349213
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9643,
+     "rfdetr": 0.9286
+    },
+    "D2_Town05_j359": {
+     "yolo": 1.0,
+     "rfdetr": 0.619
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.9206,
+     "rfdetr": 0.5079
+    },
+    "D2_Town07_j402": {
+     "yolo": 1.0,
+     "rfdetr": 0.5873
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.75,
+     "rfdetr": 0.8571
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.75,
+     "rfdetr": 0.5536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9107
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.7857,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7857,
+     "rfdetr": 0.8929
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.9107,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.9286,
+     "rfdetr": 0.4464
+    }
+   },
+   "FPB_yolo": 0.009863945578231292,
+   "FPB_rfdetr": 0.01020408163265306,
+   "SFR_yolo": 0.009863945578231292,
+   "SFR_rfdetr": 0.009863945578231292,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.009863945578231292,
+   "FPB_unmatched_rfdetr": 0.01020408163265306,
+   "pooled_miss_8-25": {
+    "yolo": 0.08721488595438175,
+    "rfdetr": 0.07743097238895558
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8501984126984128,
+    "rfdetr": 0.6951530612244898
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.9843073593073594
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009863945578231292,
+   "calib_rate_rfdetr": 0.009863945578231292,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.02",
+   "thr_yolo": 0.7117663621902466,
+   "thr_rfdetr": 0.6164245009422302,
+   "mean_D": -0.14427437641723356,
+   "median_D": -0.13392857142857145,
+   "boot_ci95_fixed_thr": [
+    -0.24858276643990923,
+    -0.035289115646258494
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.8929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.8929,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7619,
+     "rfdetr": 0.4444
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.8254,
+     "rfdetr": 0.4921
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.5179
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5179,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.8393,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6607,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8393
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.75,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7679,
+     "rfdetr": 0.3036
+    }
+   },
+   "FPB_yolo": 0.02108843537414966,
+   "FPB_rfdetr": 0.020068027210884354,
+   "SFR_yolo": 0.019727891156462583,
+   "SFR_rfdetr": 0.019727891156462583,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.02108843537414966,
+   "FPB_unmatched_rfdetr": 0.020068027210884354,
+   "pooled_miss_8-25": {
+    "yolo": 0.023889555822328927,
+    "rfdetr": 0.06032412965186075
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7256235827664399,
+    "rfdetr": 0.5813492063492064
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9778138528138528
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.02,
+   "calib_rate_yolo": 0.019727891156462583,
+   "calib_rate_rfdetr": 0.019727891156462583,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.05",
+   "thr_yolo": 0.5579304099082947,
+   "thr_rfdetr": 0.4406512975692749,
+   "mean_D": -0.12074829931972787,
+   "median_D": -0.13392857142857142,
+   "boot_ci95_fixed_thr": [
+    -0.2582234977324263,
+    0.029910714285714218
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8214,
+     "rfdetr": 0.8214
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.6786,
+     "rfdetr": 0.3214
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.5238,
+     "rfdetr": 0.3492
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.619,
+     "rfdetr": 0.3175
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.3571,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.25,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.6071,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0179
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.2321,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.2679,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.4821,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.5714,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.4821,
+     "rfdetr": 0.8036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6607,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.06054421768707483,
+   "FPB_rfdetr": 0.05170068027210884,
+   "SFR_yolo": 0.05,
+   "SFR_rfdetr": 0.05,
+   "FPB_nonsig_yolo": 0.0010204081632653062,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.06054421768707483,
+   "FPB_unmatched_rfdetr": 0.05170068027210884,
+   "pooled_miss_8-25": {
+    "yolo": 0.0018007202881152459,
+    "rfdetr": 0.016506602641056422
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.47831632653061223,
+    "rfdetr": 0.3575680272108843
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9450371057513915,
+    "rfdetr": 0.8940940012368584
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.1",
+   "thr_yolo": 0.3355876803398132,
+   "thr_rfdetr": 0.3146207332611084,
+   "mean_D": -0.01162131519274377,
+   "median_D": -0.041666666666666664,
+   "boot_ci95_fixed_thr": [
+    -0.14541170634920633,
+    0.12727465986394546
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.75,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.369,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3333,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.2857,
+     "rfdetr": 0.1587
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0893,
+     "rfdetr": 0.0714
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5179,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.5714
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0714,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3036,
+     "rfdetr": 0.4107
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0714,
+     "rfdetr": 0.5179
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4286,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.1346938775510204,
+   "FPB_rfdetr": 0.11122448979591837,
+   "SFR_yolo": 0.1,
+   "SFR_rfdetr": 0.1,
+   "FPB_nonsig_yolo": 0.01598639455782313,
+   "FPB_nonsig_rfdetr": 0.008503401360544218,
+   "FPB_unmatched_yolo": 0.1346938775510204,
+   "FPB_unmatched_rfdetr": 0.11156462585034013,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.007142857142857143
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.24787414965986396,
+    "rfdetr": 0.2362528344671202
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8763141620284477,
+    "rfdetr": 0.7681663574520717
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.2",
+   "thr_yolo": 0.0770007446408271,
+   "thr_rfdetr": 0.172417938709259,
+   "mean_D": 0.07582199546485262,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.023100907029478458,
+    0.13265660430839002
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3393,
+     "rfdetr": 0.5893
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1429,
+     "rfdetr": 0.119
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.1607
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.28809523809523807,
+   "FPB_rfdetr": 0.27721088435374147,
+   "SFR_yolo": 0.2,
+   "SFR_rfdetr": 0.2,
+   "FPB_nonsig_yolo": 0.08163265306122448,
+   "FPB_nonsig_rfdetr": 0.0653061224489796,
+   "FPB_unmatched_yolo": 0.28809523809523807,
+   "FPB_unmatched_rfdetr": 0.2816326530612245,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.06037414965986395,
+    "rfdetr": 0.13619614512471653
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6370593692022263,
+    "rfdetr": 0.5906771799628943
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.3",
+   "thr_yolo": 0.0195296313613653,
+   "thr_rfdetr": 0.1184884682297706,
+   "mean_D": 0.0734126984126984,
+   "median_D": 0.008928571428571428,
+   "boot_ci95_fixed_thr": [
+    0.022534013605442178,
+    0.13095238095238093
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1786,
+     "rfdetr": 0.5
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0833,
+     "rfdetr": 0.0595
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1587
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0476
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0179
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.5581632653061225,
+   "FPB_rfdetr": 0.4887755102040816,
+   "SFR_yolo": 0.3,
+   "SFR_rfdetr": 0.3,
+   "FPB_nonsig_yolo": 0.26224489795918365,
+   "FPB_nonsig_rfdetr": 0.18027210884353742,
+   "FPB_unmatched_yolo": 0.5585034013605442,
+   "FPB_unmatched_rfdetr": 0.4959183673469388,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.024659863945578234,
+    "rfdetr": 0.09807256235827665
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.4901824366110081,
+    "rfdetr": 0.5028602350030922
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_allfogs_target0.5",
+   "thr_yolo": 0.0022701532579958,
+   "thr_rfdetr": 0.0652402266860008,
+   "mean_D": 0.045351473922902494,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.010342261904761906,
+    0.08999433106575962
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.125,
+     "rfdetr": 0.3929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0238,
+     "rfdetr": 0.0119
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0159,
+     "rfdetr": 0.1111
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.0714
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.0893
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 1.4238095238095239,
+   "FPB_rfdetr": 1.2904761904761906,
+   "SFR_yolo": 0.5,
+   "SFR_rfdetr": 0.5,
+   "FPB_nonsig_yolo": 0.8636054421768707,
+   "FPB_nonsig_rfdetr": 0.6642857142857143,
+   "FPB_unmatched_yolo": 1.4476190476190476,
+   "FPB_unmatched_rfdetr": 1.3472789115646258,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.014172335600907028,
+    "rfdetr": 0.05952380952380952
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.316713048855906,
+    "rfdetr": 0.3559059987631416
+   },
+   "metric": "SFR",
+   "calibration": "all_fogs",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.01",
+   "thr_yolo": 0.7657957673072815,
+   "thr_rfdetr": 0.6505740880966187,
+   "mean_D": -0.17318594104308388,
+   "median_D": -0.18749999999999994,
+   "boot_ci95_fixed_thr": [
+    -0.2739547902494331,
+    -0.06590136054421772
+   ],
+   "yolo_better": 2,
+   "rfdetr_better": 12,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.012939453125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9107
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9524,
+     "rfdetr": 0.5714
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.8889,
+     "rfdetr": 0.4762
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.9365,
+     "rfdetr": 0.5556
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.7321,
+     "rfdetr": 0.7143
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6607,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.4286
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.6964,
+     "rfdetr": 0.5179
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.6964,
+     "rfdetr": 0.5
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.875
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.75,
+     "rfdetr": 0.5357
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7143,
+     "rfdetr": 0.8571
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.8214,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.8571,
+     "rfdetr": 0.375
+    }
+   },
+   "FPB_yolo": 0.012244897959183673,
+   "FPB_rfdetr": 0.013945578231292517,
+   "SFR_yolo": 0.012244897959183673,
+   "SFR_rfdetr": 0.013605442176870748,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.012244897959183673,
+   "FPB_unmatched_rfdetr": 0.013945578231292517,
+   "pooled_miss_8-25": {
+    "yolo": 0.05060024009603842,
+    "rfdetr": 0.07070828331332533
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8081065759637188,
+    "rfdetr": 0.6349206349206349
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.979669140383426
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009523809523809525,
+   "calib_rate_rfdetr": 0.009523809523809525,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.02",
+   "thr_yolo": 0.7161300182342529,
+   "thr_rfdetr": 0.5778515934944153,
+   "mean_D": -0.1897675736961451,
+   "median_D": -0.2232142857142857,
+   "boot_ci95_fixed_thr": [
+    -0.29677225056689344,
+    -0.07921981292517012
+   ],
+   "yolo_better": 2,
+   "rfdetr_better": 11,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.0224609375,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.875
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.8929,
+     "rfdetr": 0.5
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7778,
+     "rfdetr": 0.4286
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.8254,
+     "rfdetr": 0.4286
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.5357
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.4464
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3571
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3571
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5536,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.8393,
+     "rfdetr": 0.8036
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6607,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.75,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7679,
+     "rfdetr": 0.2679
+    }
+   },
+   "FPB_yolo": 0.02040816326530612,
+   "FPB_rfdetr": 0.025510204081632654,
+   "SFR_yolo": 0.01904761904761905,
+   "SFR_rfdetr": 0.025170068027210883,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.02040816326530612,
+   "FPB_unmatched_rfdetr": 0.025510204081632654,
+   "pooled_miss_8-25": {
+    "yolo": 0.026110444177671065,
+    "rfdetr": 0.04831932773109244
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7293083900226758,
+    "rfdetr": 0.5395408163265306
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9723252937538651
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.02,
+   "calib_rate_yolo": 0.01904761904761905,
+   "calib_rate_rfdetr": 0.01904761904761905,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.05",
+   "thr_yolo": 0.5373624563217163,
+   "thr_rfdetr": 0.4222034215927124,
+   "mean_D": -0.09509637188208618,
+   "median_D": -0.10714285714285714,
+   "boot_ci95_fixed_thr": [
+    -0.23186295351473926,
+    0.054000141723355925
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8214,
+     "rfdetr": 0.7857
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.6429,
+     "rfdetr": 0.3095
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.5079,
+     "rfdetr": 0.3333
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.5873,
+     "rfdetr": 0.3175
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.2857,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.1964,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5536,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.1964,
+     "rfdetr": 0.1071
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.2321,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.4464,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.5179,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.4464,
+     "rfdetr": 0.7857
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6429,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.06836734693877551,
+   "FPB_rfdetr": 0.058503401360544216,
+   "SFR_yolo": 0.05646258503401361,
+   "SFR_rfdetr": 0.05680272108843538,
+   "FPB_nonsig_yolo": 0.002380952380952381,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.06836734693877551,
+   "FPB_unmatched_rfdetr": 0.058503401360544216,
+   "pooled_miss_8-25": {
+    "yolo": 0.0018007202881152459,
+    "rfdetr": 0.01590636254501801
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.44430272108843544,
+    "rfdetr": 0.3492063492063492
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.944109461966605,
+    "rfdetr": 0.8734539270253555
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.1",
+   "thr_yolo": 0.3249818086624145,
+   "thr_rfdetr": 0.3300799131393432,
+   "mean_D": 0.013888888888888883,
+   "median_D": -0.024801587301587352,
+   "boot_ci95_fixed_thr": [
+    -0.12174744897959183,
+    0.1560515873015871
+   ],
+   "yolo_better": 5,
+   "rfdetr_better": 9,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.4239501953125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.75,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.3452,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3175,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.2698,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0714,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0357
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.625
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0536,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3036,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0714,
+     "rfdetr": 0.5536
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4286,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.13843537414965987,
+   "FPB_rfdetr": 0.10136054421768707,
+   "SFR_yolo": 0.10272108843537416,
+   "SFR_rfdetr": 0.09183673469387756,
+   "FPB_nonsig_yolo": 0.017346938775510204,
+   "FPB_nonsig_rfdetr": 0.006122448979591836,
+   "FPB_unmatched_yolo": 0.13843537414965987,
+   "FPB_unmatched_rfdetr": 0.10136054421768707,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.007743097238895558
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.2400793650793651,
+    "rfdetr": 0.25396825396825395
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8746134817563391,
+    "rfdetr": 0.7894248608534322
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.2",
+   "thr_yolo": 0.1190160065889358,
+   "thr_rfdetr": 0.2249746918678283,
+   "mean_D": 0.08871882086167802,
+   "median_D": 0.015873015873015872,
+   "boot_ci95_fixed_thr": [
+    0.010342261904761906,
+    0.1712018140589569
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.375,
+     "rfdetr": 0.6429
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1905,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1111,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0635,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.125,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.375
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.3393
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.23843537414965987,
+   "FPB_rfdetr": 0.18571428571428572,
+   "SFR_yolo": 0.1707482993197279,
+   "SFR_rfdetr": 0.15510204081632653,
+   "FPB_nonsig_yolo": 0.05204081632653061,
+   "FPB_nonsig_rfdetr": 0.03333333333333333,
+   "FPB_unmatched_yolo": 0.23843537414965987,
+   "FPB_unmatched_rfdetr": 0.18877551020408162,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.00510204081632653
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.08092403628117914,
+    "rfdetr": 0.16964285714285715
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7012987012987012,
+    "rfdetr": 0.680117501546073
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.3",
+   "thr_yolo": 0.0373520143330097,
+   "thr_rfdetr": 0.1630204916000366,
+   "mean_D": 0.0963718820861678,
+   "median_D": 0.03968253968253968,
+   "boot_ci95_fixed_thr": [
+    0.039540816326530615,
+    0.15943877551020408
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 1,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.0703125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.5893
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.1071
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0357,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.4095238095238095,
+   "FPB_rfdetr": 0.2969387755102041,
+   "SFR_yolo": 0.25578231292517006,
+   "SFR_rfdetr": 0.21156462585034014,
+   "FPB_nonsig_yolo": 0.16258503401360544,
+   "FPB_nonsig_rfdetr": 0.07448979591836735,
+   "FPB_unmatched_yolo": 0.4098639455782313,
+   "FPB_unmatched_rfdetr": 0.30238095238095236,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.0338718820861678,
+    "rfdetr": 0.1302437641723356
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5687229437229437,
+    "rfdetr": 0.5812461348175635
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_SFR_calib_fog0_target0.5",
+   "thr_yolo": 0.0037448620423674,
+   "thr_rfdetr": 0.0894730985164642,
+   "mean_D": 0.06646825396825397,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.01927437641723356,
+    0.12004322562358273
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 1,
+   "ties": 7,
+   "p_sign_two_sided_unadjusted": 0.125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.125,
+     "rfdetr": 0.4286
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0238,
+     "rfdetr": 0.0238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0159,
+     "rfdetr": 0.127
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1607
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1607
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 1.1387755102040817,
+   "FPB_rfdetr": 0.7690476190476191,
+   "SFR_yolo": 0.4387755102040816,
+   "SFR_rfdetr": 0.3874149659863946,
+   "FPB_nonsig_yolo": 0.6629251700680272,
+   "FPB_nonsig_rfdetr": 0.33503401360544216,
+   "FPB_unmatched_yolo": 1.1489795918367347,
+   "FPB_unmatched_rfdetr": 0.7918367346938775,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.014172335600907028,
+    "rfdetr": 0.08064058956916098
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.3372758194186765,
+    "rfdetr": 0.4284941249226964
+   },
+   "metric": "SFR",
+   "calibration": "fog0",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.01",
+   "thr_yolo": 0.3721191883087158,
+   "thr_rfdetr": 0.3030970096588135,
+   "mean_D": -0.041808390022675744,
+   "median_D": -0.07539682539682539,
+   "boot_ci95_fixed_thr": [
+    -0.17106717687074832,
+    0.09382086167800453
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7679,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.381,
+     "rfdetr": 0.2262
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3651,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.3492,
+     "rfdetr": 0.1587
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.1607,
+     "rfdetr": 0.0714
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0893,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.1071,
+     "rfdetr": 0.5714
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0893,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3214,
+     "rfdetr": 0.4107
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.5
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4464,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.11904761904761904,
+   "FPB_rfdetr": 0.12176870748299319,
+   "SFR_yolo": 0.09047619047619047,
+   "SFR_rfdetr": 0.10646258503401361,
+   "FPB_nonsig_yolo": 0.009863945578231292,
+   "FPB_nonsig_rfdetr": 0.009863945578231292,
+   "FPB_unmatched_yolo": 0.11904761904761904,
+   "FPB_unmatched_rfdetr": 0.12210884353741497,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.007142857142857143
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.27593537414965985,
+    "rfdetr": 0.2341269841269841
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8910791589363019,
+    "rfdetr": 0.7561842918985776
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009863945578231292,
+   "calib_rate_rfdetr": 0.009863945578231292,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.02",
+   "thr_yolo": 0.3180930316448211,
+   "thr_rfdetr": 0.2621833980083465,
+   "mean_D": -0.037556689342403624,
+   "median_D": -0.041666666666666664,
+   "boot_ci95_fixed_thr": [
+    -0.15873724489795915,
+    0.0782312925170068
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 9,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.266845703125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7321,
+     "rfdetr": 0.6964
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.3452,
+     "rfdetr": 0.1548
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3016,
+     "rfdetr": 0.254
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.254,
+     "rfdetr": 0.127
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.4821,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0357,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.2857,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0714,
+     "rfdetr": 0.375
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4107,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.1431972789115646,
+   "FPB_rfdetr": 0.14931972789115647,
+   "SFR_yolo": 0.10578231292517007,
+   "SFR_rfdetr": 0.12993197278911564,
+   "FPB_nonsig_yolo": 0.019727891156462583,
+   "FPB_nonsig_rfdetr": 0.019727891156462583,
+   "FPB_unmatched_yolo": 0.1431972789115646,
+   "FPB_unmatched_rfdetr": 0.1520408163265306,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.00510204081632653
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.23015873015873017,
+    "rfdetr": 0.19260204081632654
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8736858379715524,
+    "rfdetr": 0.7261904761904763
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.02,
+   "calib_rate_yolo": 0.019727891156462583,
+   "calib_rate_rfdetr": 0.019727891156462583,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.05",
+   "thr_yolo": 0.1283818483352661,
+   "thr_rfdetr": 0.1954635381698608,
+   "mean_D": 0.06859410430839001,
+   "median_D": 0.015873015873015872,
+   "boot_ci95_fixed_thr": [
+    0.00042517006802721336,
+    0.14158517573696144
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.4464,
+     "rfdetr": 0.625
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1905,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1111,
+     "rfdetr": 0.2063
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0635,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.2857
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.23231292517006802,
+   "FPB_rfdetr": 0.2316326530612245,
+   "SFR_yolo": 0.16700680272108845,
+   "SFR_rfdetr": 0.18061224489795918,
+   "FPB_nonsig_yolo": 0.05,
+   "FPB_nonsig_rfdetr": 0.05,
+   "FPB_unmatched_yolo": 0.23231292517006802,
+   "FPB_unmatched_rfdetr": 0.23537414965986395,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0030612244897959186
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.0873015873015873,
+    "rfdetr": 0.15589569160997732
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7123531230674088,
+    "rfdetr": 0.6289424860853432
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.1",
+   "thr_yolo": 0.0623679421842098,
+   "thr_rfdetr": 0.1459446251392364,
+   "mean_D": 0.070578231292517,
+   "median_D": 0.007936507936507936,
+   "boot_ci95_fixed_thr": [
+    0.0195578231292517,
+    0.12854308390022676
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.2679,
+     "rfdetr": 0.5714
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0952
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1071,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0893
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.3142857142857143,
+   "FPB_rfdetr": 0.3479591836734694,
+   "SFR_yolo": 0.21224489795918366,
+   "SFR_rfdetr": 0.23673469387755103,
+   "FPB_nonsig_yolo": 0.1,
+   "FPB_nonsig_rfdetr": 0.1,
+   "FPB_unmatched_yolo": 0.3142857142857143,
+   "FPB_unmatched_rfdetr": 0.35408163265306125,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.04634353741496599,
+    "rfdetr": 0.11692176870748298
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6114718614718615,
+    "rfdetr": 0.5574366110080397
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.2",
+   "thr_yolo": 0.027792815119028,
+   "thr_rfdetr": 0.1116561740636825,
+   "mean_D": 0.06646825396825397,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.0167233560090703,
+    0.12230725623582764
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.2143,
+     "rfdetr": 0.5
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0952,
+     "rfdetr": 0.0595
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1429
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.467687074829932,
+   "FPB_rfdetr": 0.5302721088435374,
+   "SFR_yolo": 0.27687074829931974,
+   "SFR_rfdetr": 0.31564625850340133,
+   "FPB_nonsig_yolo": 0.2,
+   "FPB_nonsig_rfdetr": 0.2,
+   "FPB_unmatched_yolo": 0.46802721088435373,
+   "FPB_unmatched_rfdetr": 0.5394557823129251,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.02806122448979592,
+    "rfdetr": 0.09452947845804989
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5276747062461348,
+    "rfdetr": 0.4848484848484849
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.3",
+   "thr_yolo": 0.0154866203665733,
+   "thr_rfdetr": 0.0943785309791565,
+   "mean_D": 0.06363378684807255,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.013321995464852607,
+    0.12216907596371877
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1607,
+     "rfdetr": 0.4821
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0833,
+     "rfdetr": 0.0238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.127
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1607
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1786
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.6129251700680272,
+   "FPB_rfdetr": 0.7105442176870749,
+   "SFR_yolo": 0.31326530612244896,
+   "SFR_rfdetr": 0.37244897959183676,
+   "FPB_nonsig_yolo": 0.3,
+   "FPB_nonsig_rfdetr": 0.3,
+   "FPB_unmatched_yolo": 0.6136054421768707,
+   "FPB_unmatched_rfdetr": 0.7289115646258504,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.022108843537414963,
+    "rfdetr": 0.08574263038548752
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.4619666048237477,
+    "rfdetr": 0.4403988868274582
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_allfogs_target0.5",
+   "thr_yolo": 0.0061045014299452,
+   "thr_rfdetr": 0.0744272843003273,
+   "mean_D": 0.05541383219954648,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.014030612244897961,
+    0.10360331632653057
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.125,
+     "rfdetr": 0.4107
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0159,
+     "rfdetr": 0.127
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1071
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.1607
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.9125850340136055,
+   "FPB_rfdetr": 1.0343537414965986,
+   "SFR_yolo": 0.38639455782312926,
+   "SFR_rfdetr": 0.4496598639455782,
+   "FPB_nonsig_yolo": 0.5,
+   "FPB_nonsig_rfdetr": 0.5,
+   "FPB_unmatched_yolo": 0.9163265306122449,
+   "FPB_unmatched_rfdetr": 1.0755102040816327,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.015022675736961453,
+    "rfdetr": 0.07043650793650792
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.359539270253556,
+    "rfdetr": 0.3831941867656153
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "all_fogs",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.01",
+   "thr_yolo": 0.3361409902572632,
+   "thr_rfdetr": 0.369669109582901,
+   "mean_D": 0.043792517006802714,
+   "median_D": -0.007936507936507908,
+   "boot_ci95_fixed_thr": [
+    -0.10800736961451245,
+    0.20819515306122446
+   ],
+   "yolo_better": 5,
+   "rfdetr_better": 7,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.7744140625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.75,
+     "rfdetr": 0.75
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.369,
+     "rfdetr": 0.2738
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3333,
+     "rfdetr": 0.3175
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.2857,
+     "rfdetr": 0.2063
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0893,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.6607
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0714,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.3036,
+     "rfdetr": 0.5357
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0714,
+     "rfdetr": 0.75
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.4286,
+     "rfdetr": 0.0179
+    }
+   },
+   "FPB_yolo": 0.13435374149659865,
+   "FPB_rfdetr": 0.0772108843537415,
+   "SFR_yolo": 0.1,
+   "SFR_rfdetr": 0.07346938775510205,
+   "FPB_nonsig_yolo": 0.015646258503401362,
+   "FPB_nonsig_rfdetr": 0.002380952380952381,
+   "FPB_unmatched_yolo": 0.13435374149659865,
+   "FPB_unmatched_rfdetr": 0.0772108843537415,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.011824729891956785
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.24914965986394558,
+    "rfdetr": 0.29294217687074825
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8772418058132344,
+    "rfdetr": 0.8211966604823747
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009523809523809525,
+   "calib_rate_rfdetr": 0.009523809523809525,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.02",
+   "thr_yolo": 0.3171515166759491,
+   "thr_rfdetr": 0.3333723247051239,
+   "mean_D": 0.027636054421768717,
+   "median_D": -0.007936507936507936,
+   "boot_ci95_fixed_thr": [
+    -0.10629606009070296,
+    0.16709537981859404
+   ],
+   "yolo_better": 5,
+   "rfdetr_better": 7,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.7744140625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7321,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.3452,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.3016,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.254,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0536,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.4821,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0893,
+     "rfdetr": 0.625
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0357,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.2857,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0714,
+     "rfdetr": 0.5714
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.3929,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.1435374149659864,
+   "FPB_rfdetr": 0.09795918367346938,
+   "SFR_yolo": 0.10612244897959183,
+   "SFR_rfdetr": 0.08877551020408163,
+   "FPB_nonsig_yolo": 0.020068027210884354,
+   "FPB_nonsig_rfdetr": 0.005782312925170068,
+   "FPB_unmatched_yolo": 0.1435374149659864,
+   "FPB_unmatched_rfdetr": 0.09795918367346938,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.008763505402160865
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.22888321995464855,
+    "rfdetr": 0.2565192743764172
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.8727581941867658,
+    "rfdetr": 0.7928262213976499
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.02,
+   "calib_rate_yolo": 0.01904761904761905,
+   "calib_rate_rfdetr": 0.01904761904761905,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.05",
+   "thr_yolo": 0.1617391109466552,
+   "thr_rfdetr": 0.2514431476593017,
+   "mean_D": 0.07752267573696144,
+   "median_D": 0.03373015873015873,
+   "boot_ci95_fixed_thr": [
+    -0.010204081632653073,
+    0.1692176870748299
+   ],
+   "yolo_better": 8,
+   "rfdetr_better": 4,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.3876953125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.5,
+     "rfdetr": 0.6964
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.2262,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1587,
+     "rfdetr": 0.254
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0952,
+     "rfdetr": 0.127
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0357
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1607,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0357,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1607,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.375
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.1607,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.2098639455782313,
+   "FPB_rfdetr": 0.1598639455782313,
+   "SFR_yolo": 0.15068027210884355,
+   "SFR_rfdetr": 0.13843537414965987,
+   "FPB_nonsig_yolo": 0.03877551020408163,
+   "FPB_nonsig_rfdetr": 0.023809523809523808,
+   "FPB_unmatched_yolo": 0.2098639455782313,
+   "FPB_unmatched_rfdetr": 0.16258503401360544,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.00510204081632653
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.10955215419501134,
+    "rfdetr": 0.18707482993197277
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7439703153988868,
+    "rfdetr": 0.7065553494124923
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.1",
+   "thr_yolo": 0.0947639793157577,
+   "thr_rfdetr": 0.1932878196239471,
+   "mean_D": 0.07893990929705215,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.014314058956916101,
+    0.14625850340136054
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3571,
+     "rfdetr": 0.6071
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1667,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0952,
+     "rfdetr": 0.2063
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.26598639455782314,
+   "FPB_rfdetr": 0.23503401360544218,
+   "SFR_yolo": 0.18775510204081633,
+   "SFR_rfdetr": 0.18231292517006803,
+   "FPB_nonsig_yolo": 0.06802721088435375,
+   "FPB_nonsig_rfdetr": 0.05136054421768708,
+   "FPB_unmatched_yolo": 0.26598639455782314,
+   "FPB_unmatched_rfdetr": 0.23877551020408164,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0030612244897959186
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.07185374149659864,
+    "rfdetr": 0.15079365079365079
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6661255411255411,
+    "rfdetr": 0.62639146567718
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.2",
+   "thr_yolo": 0.0346359573304653,
+   "thr_rfdetr": 0.1329976916313171,
+   "mean_D": 0.07738095238095237,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.026785714285714284,
+    0.13265306122448978
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.25,
+     "rfdetr": 0.5357
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0714
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0536
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.4248299319727891,
+   "FPB_rfdetr": 0.3989795918367347,
+   "SFR_yolo": 0.2612244897959184,
+   "SFR_rfdetr": 0.26360544217687076,
+   "FPB_nonsig_yolo": 0.17244897959183675,
+   "FPB_nonsig_rfdetr": 0.13095238095238096,
+   "FPB_unmatched_yolo": 0.42517006802721086,
+   "FPB_unmatched_rfdetr": 0.4057823129251701,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.031462585034013606,
+    "rfdetr": 0.10884353741496598
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5619202226345084,
+    "rfdetr": 0.5352504638218923
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.3",
+   "thr_yolo": 0.0160671267658472,
+   "thr_rfdetr": 0.1081503108143806,
+   "mean_D": 0.06986961451247166,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.01899092970521542,
+    0.12840844671201804
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1786,
+     "rfdetr": 0.5
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0833,
+     "rfdetr": 0.0595
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1429
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1786
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.6047619047619047,
+   "FPB_rfdetr": 0.5598639455782313,
+   "SFR_yolo": 0.3119047619047619,
+   "SFR_rfdetr": 0.3282312925170068,
+   "FPB_nonsig_yolo": 0.2945578231292517,
+   "FPB_nonsig_rfdetr": 0.21564625850340136,
+   "FPB_unmatched_yolo": 0.6051020408163266,
+   "FPB_unmatched_rfdetr": 0.5704081632653061,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.023384353741496597,
+    "rfdetr": 0.09325396825396826
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.46791898577612867,
+    "rfdetr": 0.47286641929499074
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_nonsig_calib_fog0_target0.5",
+   "thr_yolo": 0.0059025543741881,
+   "thr_rfdetr": 0.0841672718524932,
+   "mean_D": 0.05796485260770974,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    0.01445578231292517,
+    0.10983560090702948
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 2,
+   "ties": 6,
+   "p_sign_two_sided_unadjusted": 0.2890625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.125,
+     "rfdetr": 0.4286
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0159,
+     "rfdetr": 0.127
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0317
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1071
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0,
+     "rfdetr": 0.1786
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.9231292517006803,
+   "FPB_rfdetr": 0.8431972789115646,
+   "SFR_yolo": 0.3877551020408163,
+   "SFR_rfdetr": 0.40782312925170067,
+   "FPB_nonsig_yolo": 0.5078231292517007,
+   "FPB_nonsig_rfdetr": 0.3812925170068027,
+   "FPB_unmatched_yolo": 0.9268707482993197,
+   "FPB_unmatched_rfdetr": 0.8731292517006802,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.015022675736961453,
+    "rfdetr": 0.07298752834467119
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.35783858998144713,
+    "rfdetr": 0.41643475572047
+   },
+   "metric": "FPB_nonsig",
+   "calibration": "fog0",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.01",
+   "thr_yolo": 0.7932540774345398,
+   "thr_rfdetr": 0.6853607296943665,
+   "mean_D": -0.14682539682539683,
+   "median_D": -0.14285714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.24971655328798187,
+    -0.04846584467120185
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9643,
+     "rfdetr": 0.9286
+    },
+    "D2_Town05_j359": {
+     "yolo": 1.0,
+     "rfdetr": 0.631
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.9206,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j402": {
+     "yolo": 1.0,
+     "rfdetr": 0.6032
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.75,
+     "rfdetr": 0.8571
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.75,
+     "rfdetr": 0.5714
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.75,
+     "rfdetr": 0.5536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9286
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.7857,
+     "rfdetr": 0.6786
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7857,
+     "rfdetr": 0.8929
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.9107,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.9286,
+     "rfdetr": 0.4643
+    }
+   },
+   "FPB_yolo": 0.009863945578231292,
+   "FPB_rfdetr": 0.009863945578231292,
+   "SFR_yolo": 0.009863945578231292,
+   "SFR_rfdetr": 0.009523809523809525,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.009863945578231292,
+   "FPB_unmatched_rfdetr": 0.009863945578231292,
+   "pooled_miss_8-25": {
+    "yolo": 0.08721488595438175,
+    "rfdetr": 0.0794717887154862
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8501984126984128,
+    "rfdetr": 0.7033730158730159
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.9843073593073594
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009863945578231292,
+   "calib_rate_rfdetr": 0.009863945578231292,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.02",
+   "thr_yolo": 0.7226568460464478,
+   "thr_rfdetr": 0.6168379187583923,
+   "mean_D": -0.15575396825396823,
+   "median_D": -0.1517857142857143,
+   "boot_ci95_fixed_thr": [
+    -0.264172335600907,
+    -0.04790249433106575
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.8929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9167,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7937,
+     "rfdetr": 0.4444
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.8413,
+     "rfdetr": 0.4921
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.6429
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.5179
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5536,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.8571,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6964,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8393
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.75,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7679,
+     "rfdetr": 0.3036
+    }
+   },
+   "FPB_yolo": 0.019727891156462583,
+   "FPB_rfdetr": 0.019727891156462583,
+   "SFR_yolo": 0.01870748299319728,
+   "SFR_rfdetr": 0.019387755102040816,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.019727891156462583,
+   "FPB_unmatched_rfdetr": 0.019727891156462583,
+   "pooled_miss_8-25": {
+    "yolo": 0.02713085234093637,
+    "rfdetr": 0.06134453781512605
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7371031746031746,
+    "rfdetr": 0.5813492063492064
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9778138528138528
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.02,
+   "calib_rate_yolo": 0.019727891156462583,
+   "calib_rate_rfdetr": 0.019727891156462583,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.05",
+   "thr_yolo": 0.607749342918396,
+   "thr_rfdetr": 0.444362998008728,
+   "mean_D": -0.195578231292517,
+   "median_D": -0.20535714285714288,
+   "boot_ci95_fixed_thr": [
+    -0.3204400510204081,
+    -0.06575255102040824
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8393,
+     "rfdetr": 0.8214
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.75,
+     "rfdetr": 0.3214
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.6667,
+     "rfdetr": 0.3492
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.6825,
+     "rfdetr": 0.3333
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.5357,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.3214,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.6071,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0357
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.2857,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.4464,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.5536,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6071,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.6607,
+     "rfdetr": 0.8036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6786,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.05,
+   "FPB_rfdetr": 0.05,
+   "SFR_yolo": 0.04149659863945578,
+   "SFR_rfdetr": 0.04829931972789116,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.05,
+   "FPB_unmatched_rfdetr": 0.05,
+   "pooled_miss_8-25": {
+    "yolo": 0.003001200480192077,
+    "rfdetr": 0.016506602641056422
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.5555555555555556,
+    "rfdetr": 0.3599773242630386
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9658317872603588,
+    "rfdetr": 0.8949443413729128
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.1",
+   "thr_yolo": 0.4368153512477875,
+   "thr_rfdetr": 0.3320102989673614,
+   "mean_D": -0.08375850340136053,
+   "median_D": -0.08035714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.2260522959183673,
+    0.061511479591836685
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7857,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.5,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.4127,
+     "rfdetr": 0.2857
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.4762,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.2143,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.125,
+     "rfdetr": 0.0357
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.1429,
+     "rfdetr": 0.625
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.1607,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.4107,
+     "rfdetr": 0.4464
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.2321,
+     "rfdetr": 0.5714
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6071,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.1,
+   "FPB_rfdetr": 0.1,
+   "SFR_yolo": 0.0782312925170068,
+   "SFR_rfdetr": 0.09047619047619047,
+   "FPB_nonsig_yolo": 0.007482993197278911,
+   "FPB_nonsig_rfdetr": 0.006122448979591836,
+   "FPB_unmatched_yolo": 0.1,
+   "FPB_unmatched_rfdetr": 0.1,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.008763505402160865
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.3390022675736961,
+    "rfdetr": 0.2552437641723356
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9148886827458255,
+    "rfdetr": 0.791125541125541
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.2",
+   "thr_yolo": 0.1773779541254043,
+   "thr_rfdetr": 0.2154202759265899,
+   "mean_D": 0.04747732426303853,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    -0.034438775510204085,
+    0.1296804138321995
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 4,
+   "ties": 4,
+   "p_sign_two_sided_unadjusted": 0.75390625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.5179,
+     "rfdetr": 0.625
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.2262,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1746,
+     "rfdetr": 0.2381
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0952,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1607,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0357,
+     "rfdetr": 0.3571
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1607,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.3036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.2143,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.2,
+   "FPB_rfdetr": 0.19659863945578232,
+   "SFR_yolo": 0.14421768707482993,
+   "SFR_rfdetr": 0.1629251700680272,
+   "FPB_nonsig_yolo": 0.03639455782312925,
+   "FPB_nonsig_rfdetr": 0.03605442176870748,
+   "FPB_unmatched_yolo": 0.2,
+   "FPB_unmatched_rfdetr": 0.2,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.004081632653061225
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.11706349206349205,
+    "rfdetr": 0.16454081632653061
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7663883735312306,
+    "rfdetr": 0.6673623995052567
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.3",
+   "thr_yolo": 0.0690401345491409,
+   "thr_rfdetr": 0.1636257916688919,
+   "mean_D": 0.08007369614512472,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.024652777777777784,
+    0.1374716553287982
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3036,
+     "rfdetr": 0.5893
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1429,
+     "rfdetr": 0.1071
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0476,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.25
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1071,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.125
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.3,
+   "FPB_rfdetr": 0.29489795918367345,
+   "SFR_yolo": 0.2064625850340136,
+   "SFR_rfdetr": 0.21020408163265306,
+   "FPB_nonsig_yolo": 0.08945578231292517,
+   "FPB_nonsig_rfdetr": 0.07346938775510205,
+   "FPB_unmatched_yolo": 0.3,
+   "FPB_unmatched_rfdetr": 0.3,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.05144557823129252,
+    "rfdetr": 0.13151927437641725
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6209029066171923,
+    "rfdetr": 0.5812461348175635
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_allfogs_target0.5",
+   "thr_yolo": 0.024737324565649,
+   "thr_rfdetr": 0.117529883980751,
+   "mean_D": 0.07213718820861678,
+   "median_D": 0.008928571428571428,
+   "boot_ci95_fixed_thr": [
+    0.022392290249433105,
+    0.12840490362811785
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.1964,
+     "rfdetr": 0.5
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0833,
+     "rfdetr": 0.0595
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1587
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0476
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0179
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.4996598639455782,
+   "FPB_rfdetr": 0.4928571428571429,
+   "SFR_yolo": 0.2860544217687075,
+   "SFR_rfdetr": 0.3020408163265306,
+   "FPB_nonsig_yolo": 0.22517006802721087,
+   "FPB_nonsig_rfdetr": 0.1816326530612245,
+   "FPB_unmatched_yolo": 0.5,
+   "FPB_unmatched_rfdetr": 0.5,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.02593537414965987,
+    "rfdetr": 0.09807256235827665
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5132189239332097,
+    "rfdetr": 0.49938157081014223
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "all_fogs",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.01",
+   "thr_yolo": 0.7657957673072815,
+   "thr_rfdetr": 0.7029305100440979,
+   "mean_D": -0.05456349206349204,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    -0.1499433106575963,
+    0.03628117913832201
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 6,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 1.0,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9464
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9524,
+     "rfdetr": 0.6429
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.8889,
+     "rfdetr": 0.5397
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.9365,
+     "rfdetr": 0.6349
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.7321,
+     "rfdetr": 0.8571
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.6607,
+     "rfdetr": 0.7321
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.6786
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.6964,
+     "rfdetr": 0.6964
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.6964,
+     "rfdetr": 0.6786
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.9286,
+     "rfdetr": 0.9464
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.75,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.7143,
+     "rfdetr": 0.8929
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.8214,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.8571,
+     "rfdetr": 0.5536
+    }
+   },
+   "FPB_yolo": 0.012244897959183673,
+   "FPB_rfdetr": 0.008843537414965987,
+   "SFR_yolo": 0.012244897959183673,
+   "SFR_rfdetr": 0.008503401360544218,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.012244897959183673,
+   "FPB_unmatched_rfdetr": 0.008843537414965987,
+   "pooled_miss_8-25": {
+    "yolo": 0.05060024009603842,
+    "rfdetr": 0.09105642256902761
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.8081065759637188,
+    "rfdetr": 0.7535430839002268
+   },
+   "pooled_miss_40-60": {
+    "yolo": 1.0,
+    "rfdetr": 0.9870902906617193
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.01,
+   "calib_rate_yolo": 0.009523809523809525,
+   "calib_rate_rfdetr": 0.009523809523809525,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.02",
+   "thr_yolo": 0.7284161448478699,
+   "thr_rfdetr": 0.6002897024154663,
+   "mean_D": -0.1789965986394558,
+   "median_D": -0.20535714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.2851509353741497,
+    -0.06759849773242635
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 11,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.057373046875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.875,
+     "rfdetr": 0.8929
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.9286,
+     "rfdetr": 0.5238
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.7937,
+     "rfdetr": 0.4286
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.873,
+     "rfdetr": 0.4762
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.6786,
+     "rfdetr": 0.5893
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.5714,
+     "rfdetr": 0.5
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.75,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.5893,
+     "rfdetr": 0.3929
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.5714,
+     "rfdetr": 0.3571
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.875,
+     "rfdetr": 0.8214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.6964,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6964,
+     "rfdetr": 0.8393
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.7679,
+     "rfdetr": 1.0
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.7857,
+     "rfdetr": 0.3036
+    }
+   },
+   "FPB_yolo": 0.019387755102040816,
+   "FPB_rfdetr": 0.022108843537414966,
+   "SFR_yolo": 0.018367346938775512,
+   "SFR_rfdetr": 0.021768707482993196,
+   "FPB_nonsig_yolo": 0.0,
+   "FPB_nonsig_rfdetr": 0.0,
+   "FPB_unmatched_yolo": 0.019387755102040816,
+   "FPB_unmatched_rfdetr": 0.022108843537414966,
+   "pooled_miss_8-25": {
+    "yolo": 0.029351740696278508,
+    "rfdetr": 0.054621848739495805
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.7465986394557822,
+    "rfdetr": 0.5676020408163265
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9795918367346939,
+    "rfdetr": 0.9778138528138528
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.02,
+   "calib_rate_yolo": 0.01904761904761905,
+   "calib_rate_rfdetr": 0.01904761904761905,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.05",
+   "thr_yolo": 0.5974147915840149,
+   "thr_rfdetr": 0.4402387142181396,
+   "mean_D": -0.17842970521541948,
+   "median_D": -0.18750000000000003,
+   "boot_ci95_fixed_thr": [
+    -0.3015908446712018,
+    -0.0473320578231293
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.8214,
+     "rfdetr": 0.8214
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.7381,
+     "rfdetr": 0.3214
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.619,
+     "rfdetr": 0.3492
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.6825,
+     "rfdetr": 0.3175
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.4643,
+     "rfdetr": 0.1786
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.3214,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.6071,
+     "rfdetr": 0.1071
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.1429,
+     "rfdetr": 0.0179
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.2857,
+     "rfdetr": 0.125
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.4107,
+     "rfdetr": 0.75
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.5179,
+     "rfdetr": 0.3393
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.6071,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.625,
+     "rfdetr": 0.8036
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6607,
+     "rfdetr": 0.1071
+    }
+   },
+   "FPB_yolo": 0.05238095238095238,
+   "FPB_rfdetr": 0.05272108843537415,
+   "SFR_yolo": 0.04387755102040816,
+   "SFR_rfdetr": 0.05102040816326531,
+   "FPB_nonsig_yolo": 0.0003401360544217687,
+   "FPB_nonsig_rfdetr": 0.0003401360544217687,
+   "FPB_unmatched_yolo": 0.05238095238095238,
+   "FPB_unmatched_rfdetr": 0.05272108843537415,
+   "pooled_miss_8-25": {
+    "yolo": 0.003001200480192077,
+    "rfdetr": 0.016506602641056422
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.5359977324263038,
+    "rfdetr": 0.3575680272108843
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9624304267161411,
+    "rfdetr": 0.8940940012368584
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.05,
+   "calib_rate_yolo": 0.05,
+   "calib_rate_rfdetr": 0.05,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.1",
+   "thr_yolo": 0.4369322061538696,
+   "thr_rfdetr": 0.3429440557956695,
+   "mean_D": -0.07071995464852608,
+   "median_D": -0.07142857142857142,
+   "boot_ci95_fixed_thr": [
+    -0.21782879818594106,
+    0.08276998299319721
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.7857,
+     "rfdetr": 0.7321
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.5,
+     "rfdetr": 0.2619
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.4127,
+     "rfdetr": 0.3016
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.4762,
+     "rfdetr": 0.1746
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.2143,
+     "rfdetr": 0.125
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.5357,
+     "rfdetr": 0.0536
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0714,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.125,
+     "rfdetr": 0.0536
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.1429,
+     "rfdetr": 0.6429
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.1607,
+     "rfdetr": 0.2857
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.4107,
+     "rfdetr": 0.5
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.2321,
+     "rfdetr": 0.625
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.6071,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.09965986394557823,
+   "FPB_rfdetr": 0.09115646258503401,
+   "SFR_yolo": 0.07789115646258503,
+   "SFR_rfdetr": 0.08435374149659863,
+   "FPB_nonsig_yolo": 0.007142857142857143,
+   "FPB_nonsig_rfdetr": 0.004421768707482994,
+   "FPB_unmatched_yolo": 0.09965986394557823,
+   "FPB_unmatched_rfdetr": 0.09115646258503401,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.008763505402160865
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.3390022675736961,
+    "rfdetr": 0.26828231292517
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.9148886827458255,
+    "rfdetr": 0.8014842300556585
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.1,
+   "calib_rate_yolo": 0.1,
+   "calib_rate_rfdetr": 0.1,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.2",
+   "thr_yolo": 0.1927988082170486,
+   "thr_rfdetr": 0.2559503018856048,
+   "mean_D": 0.06505102040816327,
+   "median_D": 0.025793650793650785,
+   "boot_ci95_fixed_thr": [
+    -0.025938917233560104,
+    0.15901360544217688
+   ],
+   "yolo_better": 8,
+   "rfdetr_better": 4,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.3876953125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.5536,
+     "rfdetr": 0.6964
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.2381,
+     "rfdetr": 0.1429
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.1746,
+     "rfdetr": 0.254
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.1111,
+     "rfdetr": 0.127
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0357
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1786,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0536,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0357,
+     "rfdetr": 0.4286
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2679
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1607,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.375
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.2143,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.19149659863945578,
+   "FPB_rfdetr": 0.15510204081632653,
+   "SFR_yolo": 0.1380952380952381,
+   "SFR_rfdetr": 0.1346938775510204,
+   "FPB_nonsig_yolo": 0.03537414965986395,
+   "FPB_nonsig_rfdetr": 0.021768707482993196,
+   "FPB_unmatched_yolo": 0.19149659863945578,
+   "FPB_unmatched_rfdetr": 0.15782312925170067,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.00510204081632653
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.12414965986394559,
+    "rfdetr": 0.18920068027210882
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.7835497835497834,
+    "rfdetr": 0.7210884353741499
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.2,
+   "calib_rate_yolo": 0.2,
+   "calib_rate_rfdetr": 0.2,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.3",
+   "thr_yolo": 0.0947639793157577,
+   "thr_rfdetr": 0.2034755051136016,
+   "mean_D": 0.08531746031746032,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.016439909297052156,
+    0.1585884353741497
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.3571,
+     "rfdetr": 0.625
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.1667,
+     "rfdetr": 0.131
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0952,
+     "rfdetr": 0.2063
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0476,
+     "rfdetr": 0.0952
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.1071,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0179,
+     "rfdetr": 0.3214
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.2321
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.1429,
+     "rfdetr": 0.3036
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.2857
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0357,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.26598639455782314,
+   "FPB_rfdetr": 0.21564625850340136,
+   "SFR_yolo": 0.18775510204081633,
+   "SFR_rfdetr": 0.17210884353741496,
+   "FPB_nonsig_yolo": 0.06802721088435375,
+   "FPB_nonsig_rfdetr": 0.04285714285714286,
+   "FPB_unmatched_yolo": 0.26598639455782314,
+   "FPB_unmatched_rfdetr": 0.21904761904761905,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0030612244897959186
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.07185374149659864,
+    "rfdetr": 0.15717120181405894
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.6661255411255411,
+    "rfdetr": 0.6418521954236239
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.3,
+   "calib_rate_yolo": 0.3,
+   "calib_rate_rfdetr": 0.3,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "grid_FPB_unmatched_calib_fog0_target0.5",
+   "thr_yolo": 0.0269666537642478,
+   "thr_rfdetr": 0.1418010890483856,
+   "mean_D": 0.08545918367346939,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.031462585034013606,
+    0.14499362244897943
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875,
+   "per_encounter": {
+    "ALT_Town05_j1930_s533": {
+     "yolo": 0.2143,
+     "rfdetr": 0.5536
+    },
+    "D2_Town05_j359": {
+     "yolo": 0.0952,
+     "rfdetr": 0.0833
+    },
+    "D2_Town07_j260": {
+     "yolo": 0.0317,
+     "rfdetr": 0.1746
+    },
+    "D2_Town07_j402": {
+     "yolo": 0.0159,
+     "rfdetr": 0.0635
+    },
+    "LM_Town12_j15988": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j5463": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7847": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j7964": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    },
+    "LM_Town12_j8125": {
+     "yolo": 0.0179,
+     "rfdetr": 0.0
+    },
+    "LM_Town13_j11100": {
+     "yolo": 0.0,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j12673": {
+     "yolo": 0.0,
+     "rfdetr": 0.1964
+    },
+    "LM_Town13_j16147": {
+     "yolo": 0.0179,
+     "rfdetr": 0.2143
+    },
+    "LM_Town13_j19359": {
+     "yolo": 0.0,
+     "rfdetr": 0.0893
+    },
+    "LM_Town15_j1052": {
+     "yolo": 0.0,
+     "rfdetr": 0.0
+    }
+   },
+   "FPB_yolo": 0.47687074829931975,
+   "FPB_rfdetr": 0.35918367346938773,
+   "SFR_yolo": 0.2792517006802721,
+   "SFR_rfdetr": 0.2445578231292517,
+   "FPB_nonsig_yolo": 0.20782312925170068,
+   "FPB_nonsig_rfdetr": 0.10680272108843537,
+   "FPB_unmatched_yolo": 0.4772108843537415,
+   "FPB_unmatched_rfdetr": 0.3653061224489796,
+   "pooled_miss_8-25": {
+    "yolo": 0.0,
+    "rfdetr": 0.0010204081632653062
+   },
+   "pooled_miss_25-40": {
+    "yolo": 0.02806122448979592,
+    "rfdetr": 0.11352040816326531
+   },
+   "pooled_miss_40-60": {
+    "yolo": 0.5251236858379714,
+    "rfdetr": 0.5514069264069265
+   },
+   "metric": "FPB_unmatched",
+   "calibration": "fog0",
+   "target": 0.5,
+   "calib_rate_yolo": 0.5,
+   "calib_rate_rfdetr": 0.5,
+   "matching_abs_error": 0.0
+  },
+  {
+   "label": "LOEO_FPB_target0.01",
+   "target": 0.01,
+   "thr_yolo_range": [
+    0.7532708644866943,
+    0.7989351153373718
+   ],
+   "thr_rfdetr_range": [
+    0.6690481305122375,
+    0.6967793703079224
+   ],
+   "mean_D": -0.1302437641723356,
+   "median_D": -0.0892857142857143,
+   "boot_ci95_fixed_thr": [
+    -0.23143424036281177,
+    -0.033301445578231344
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 9,
+   "ties": 2,
+   "p_sign_two_sided_unadjusted": 0.14599609375
+  },
+  {
+   "label": "LOEO_FPB_target0.02",
+   "target": 0.02,
+   "thr_yolo_range": [
+    0.6797841191291809,
+    0.7335750460624695
+   ],
+   "thr_rfdetr_range": [
+    0.597075343132019,
+    0.6227315068244934
+   ],
+   "mean_D": -0.15717120181405897,
+   "median_D": -0.13392857142857145,
+   "boot_ci95_fixed_thr": [
+    -0.2660182823129252,
+    -0.045493197278911594
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625
+  },
+  {
+   "label": "LOEO_FPB_target0.05",
+   "target": 0.05,
+   "thr_yolo_range": [
+    0.5378206968307495,
+    0.6175068020820618
+   ],
+   "thr_rfdetr_range": [
+    0.4109065532684326,
+    0.4655247032642364
+   ],
+   "mean_D": -0.18083900226757368,
+   "median_D": -0.20535714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.30300807823129244,
+    -0.04988662131519273
+   ],
+   "yolo_better": 3,
+   "rfdetr_better": 10,
+   "ties": 1,
+   "p_sign_two_sided_unadjusted": 0.09228515625
+  },
+  {
+   "label": "LOEO_FPB_target0.1",
+   "target": 0.1,
+   "thr_yolo_range": [
+    0.3718716502189636,
+    0.4558140337467193
+   ],
+   "thr_rfdetr_range": [
+    0.3104718625545501,
+    0.3408376574516296
+   ],
+   "mean_D": -0.08645124716553286,
+   "median_D": -0.08035714285714285,
+   "boot_ci95_fixed_thr": [
+    -0.23668509070294785,
+    0.060533588435373896
+   ],
+   "yolo_better": 4,
+   "rfdetr_better": 10,
+   "ties": 0,
+   "p_sign_two_sided_unadjusted": 0.1795654296875
+  },
+  {
+   "label": "LOEO_FPB_target0.2",
+   "target": 0.2,
+   "thr_yolo_range": [
+    0.1280384063720703,
+    0.2062730193138122
+   ],
+   "thr_rfdetr_range": [
+    0.2003744840621948,
+    0.2249746918678283
+   ],
+   "mean_D": 0.04180839002267573,
+   "median_D": 0.0,
+   "boot_ci95_fixed_thr": [
+    -0.03656462585034015,
+    0.12727465986394548
+   ],
+   "yolo_better": 6,
+   "rfdetr_better": 4,
+   "ties": 4,
+   "p_sign_two_sided_unadjusted": 0.75390625
+  },
+  {
+   "label": "LOEO_FPB_target0.3",
+   "target": 0.3,
+   "thr_yolo_range": [
+    0.0488722249865531,
+    0.083923228085041
+   ],
+   "thr_rfdetr_range": [
+    0.1528487354516983,
+    0.1719410270452499
+   ],
+   "mean_D": 0.07582199546485262,
+   "median_D": 0.023809523809523808,
+   "boot_ci95_fixed_thr": [
+    0.024234693877551023,
+    0.13151927437641725
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 4,
+   "ties": 3,
+   "p_sign_two_sided_unadjusted": 0.548828125
+  },
+  {
+   "label": "LOEO_FPB_target0.5",
+   "target": 0.5,
+   "thr_yolo_range": [
+    0.0140882236883044,
+    0.0282859746366739
+   ],
+   "thr_rfdetr_range": [
+    0.1108343973755836,
+    0.1216137632727623
+   ],
+   "mean_D": 0.0677437641723356,
+   "median_D": 0.007936507936507936,
+   "boot_ci95_fixed_thr": [
+    0.018845663265306126,
+    0.12287414965986394
+   ],
+   "yolo_better": 7,
+   "rfdetr_better": 2,
+   "ties": 5,
+   "p_sign_two_sided_unadjusted": 0.1796875
+  }
+ ],
+ "boot_ci95_recalibrated_FPB_allfogs": {
+  "0.01": [
+   -0.2742382369614512,
+   0.013219246031745797
+  ],
+  "0.02": [
+   -0.2952274659863946,
+   -0.003794642857143038
+  ],
+  "0.05": [
+   -0.3269770408163265,
+   0.04172689909297023
+  ],
+  "0.1": [
+   -0.25227820294784586,
+   0.12632157029478433
+  ],
+  "0.2": [
+   -0.09469600340136056,
+   0.15008857709750567
+  ],
+  "0.3": [
+   -1.4172335600908304e-05,
+   0.14597505668934238
+  ],
+  "0.5": [
+   0.018845663265306123,
+   0.13095592403628117
+  ]
+ }
+}

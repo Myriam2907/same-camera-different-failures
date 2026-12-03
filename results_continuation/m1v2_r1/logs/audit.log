@@ -1,0 +1,15 @@
+[2026-11-19T15:32:31+00:00] A gt recompute True 7.958078640513122e-12 0
+[2026-11-19T15:32:31+00:00] B eligible cells 1125 perp ratio range 0.9611642856408098 1.0001420893953414 chord range 0.9981401680477523 1.8361886433474177
+[2026-11-19T15:32:36+00:00] C labels 16875 flips row->perp 18
+[2026-11-19T15:32:36+00:00] D eligibility decomposition written
+[2026-11-19T15:32:37+00:00] E/F pilot dynamic rows + GT-B3 written
+[2026-11-19T15:32:37+00:00] H 0 I000_Town03_straight
+[2026-11-19T15:32:39+00:00] H 20 I020_Town03_junction_approach
+[2026-11-19T15:32:42+00:00] H 40 I040_Town04_mild_curve
+[2026-11-19T15:32:44+00:00] H 60 I060_Town04_junction_approach
+[2026-11-19T15:32:47+00:00] H 80 I080_Town05_mild_curve
+[2026-11-19T15:32:49+00:00] H 100 I100_Town05_junction_approach
+[2026-11-19T15:32:52+00:00] H 120 I120_Town06_straight
+[2026-11-19T15:32:54+00:00] H 140 I140_Town06_junction_approach
+[2026-11-19T15:32:57+00:00] H 160 I160_Town07_strong_curve
+[2026-11-19T15:33:00+00:00] H inventory routes 177

@@ -1,0 +1,209 @@
+{
+ "name": "M1 v2.1-STOP (limited)",
+ "status": "FROZEN",
+ "utc": "2026-11-19T22:42:21+00:00",
+ "encounters_from_r2": [
+  {
+   "unit": "D2_Town05_j359",
+   "group": "P3",
+   "town": "Town05",
+   "junction_id": 359,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "group": "P3",
+   "town": "Town07",
+   "junction_id": 260,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "group": "P3",
+   "town": "Town07",
+   "junction_id": 402,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "group": "ALT",
+   "town": "Town05",
+   "junction_id": 1930,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town15_j1052",
+   "group": "LM",
+   "town": "Town15",
+   "junction_id": 1052,
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j19625",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 19625,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j11369",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 11369,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 5463,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j5684",
+   "group": "LM",
+   "town": "Town12",
+   "junction_id": 5684,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 19359,
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j1541",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 1541,
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 16147,
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "group": "LM",
+   "town": "Town13",
+   "junction_id": 14758,
+   "class": "ROI_ONLY_CANDIDATE"
+  }
+ ],
+ "expansion": {
+  "pool": "Town12/Town13/Town15 independent junctions (>= 150 m apart) in the frozen seeded order of plan_r2.py, continuing after the r2 sample",
+  "screen": "STOP G1 (SG1g/SG1r every fog 0/60, SG1s, SG3, SG4a-d, SG5) before any detector run; first passing junctions are added until the target or the screening cap is reached",
+  "target_encounters": 16,
+  "screening_cap": 40,
+  "measured_lm_pass_rate_r2": 0.6,
+  "planned_screen": 5,
+  "expected_encounters": 16,
+  "r2_lm_fog60_rescreen": {
+   "units": [
+    "LM_Town15_j1052",
+    "LM_Town12_j19625",
+    "LM_Town12_j11369",
+    "LM_Town12_j5463",
+    "LM_Town12_j5684",
+    "LM_Town13_j19359",
+    "LM_Town13_j1541",
+    "LM_Town13_j16147",
+    "LM_Town13_j14758"
+   ],
+   "rule": "r2 large-map encounters were screened at fog 0 only; each must pass SG1r (and SG1g for PRIMARY) at fog 60 in fresh sessions A/B before the encounter list is frozen; a failure removes it (or demotes PRIMARY->ROI_ONLY if only SG1g fails) and the seeded expansion continues",
+   "frames": 360
+  },
+  "encounter_list_freeze": "the final encounter list is frozen (sha256) after the re-screen and expansion and BEFORE any detector run"
+ },
+ "unit": "encounter (one approach per junction; adjacent frames, fog levels and repeated renders are never independent samples)",
+ "acquisition": {
+  "poses": "30 evenly spaced over eligible 8-60 m poses",
+  "fogs": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90
+  ],
+  "session_B_repeat_fogs": [
+   0,
+   60
+  ]
+ },
+ "detectors": "YOLO26s and RF-DETR-L with thresholds frozen from the development route (original + fpb 0.05); HSV and template baselines; no retuning",
+ "gt": "projected 3-D box of the ego-applicable sign (identity by trigger, SG4a); other STOP/sign boxes projected as ego-irrelevant signage",
+ "hypotheses": {
+  "H-S1": "per encounter, YOLO26s miss rate at 25-40 m (mean over fogs) < RF-DETR-L miss rate (development: 0.09 vs 0.24)",
+  "H-S2 (2 tests)": "per encounter and detector, miss rate at 25-40 m at fog 60/75/90 > fog 0",
+  "H-S3": "per PRIMARY encounter with >= 5 spurious frames: > 50 % of spurious boxes overlap projected ego-irrelevant signage (IoU >= 0.1)",
+  "test": "exact two-sided sign (binomial) test over encounters; Holm across H-S1..H-S3 (4 tests); ROI_ONLY encounters enter H-S1/H-S2 only",
+  "confirmatory_condition": ">= 10 encounters from >= 2 towns after SG2; otherwise all STOP results are descriptive per encounter"
+ },
+ "gates": {
+  "SG1-SG5": {
+   "SG1g": "global p95 over poses of mean |dGrey| <= 1e-3 (per fog, every fog rendered) - informational for STOP (r1)",
+   "SG1r": "ego-box ROI (x2, min 32 px) p95 over poses of mean |dGrey| <= 1e-3 in EVERY rendered fog",
+   "SG1s": "segmentation tags identical between sessions in >= 99.5 % of ROI pixels at >= 95 % of poses",
+   "SG3": "ego sign box <= 5 m from the STOP actor; coverage median >= 0.2 and > 0 at >= 90 % of poses (r1)",
+   "SG4a_identity": "matched STOP actor's TRIGGER within 1.0 m of the encounter's inventory trigger (Town05/07) or trigger waypoint on the approach lane within 25 m of the approach end (large maps)",
+   "SG4b_lane": "trigger waypoint road/lane == route's last pre-junction road/lane (sign governs the ego lane)",
+   "SG4c_face": "median over poses <= 30 m (fog 0, session A) of the red fraction of TrafficSign-tagged pixels in the GT box >= 0.20 (HSV H<=10 or >=170, S>=100, V>=50; front face of a STOP sign is red, the back is grey)",
+   "SG4d_align": "median over poses of (TrafficSign-tagged px inside the GT box) / (TrafficSign-tagged px inside the x2 ROI) >= 0.5 (box sits on the visible sign)",
+   "SG4e_face_geometry": "informational: angle between the sign box's thin axis and the approach heading at the stop line (0 = facing along the road)",
+   "SG5_visibility": "pose visible = >= 20 TrafficSign-tagged px inside the GT box and box height >= 8 px; >= 80 % of selected poses visible",
+   "classes": "PRIMARY = SG1g+SG1r+SG1s+SG3+SG4+SG5 (SG2 deferred, blind); ROI_ONLY = all except SG1g; EXCLUDED otherwise",
+   "LANE_G1": "per route and fog (0, 60): p95 over 20 poses of mean |dGrey| between fresh sessions A and B <= 1e-3 in both fogs; failing evaluation routes replaced by same-tier reserves in rank order (pass G1, town cap, >= 60 m from the final set)"
+  },
+  "SG2 (in acquisition, blind)": "per detector, fog and label: flips between sessions at the repeated fogs <= 1 (or <= 1 % if >= 100 poses); failing encounter excluded by rule (r1 rule)"
+ },
+ "stopping_rules": [
+  "screen reaches the cap with < 10 encounters: no confirmatory STOP claim",
+  "> 25 % of encounters fail SG2: stop; descriptive only",
+  "no detector output is inspected before the encounter list is frozen",
+  "expected_encounters assumes the r2 large-map pass rate also holds at fog 60; if the fog-60 re-screen + expansion cannot reach 10 within the cap, STOP is descriptive only"
+ ],
+ "power_statement": "sign test with n encounters: two-sided p for n/n = 2^(1-n); n = 10 -> 10/10 p = 0.002, 9/10 p = 0.021, 8/10 p = 0.109 (not significant); n = 16 -> 13/16 p = 0.021",
+ "domain_caveat": "large-map encounters (Town12/13/15) are a different asset set from the Town10HD development route; transfer is the question, not a nuisance",
+ "budget": {
+  "renders": 5080,
+  "storage_gb": 4.4,
+  "measured_s_per_frame": {
+   "small_map": {
+    "batches": 226,
+    "s_per_frame_incl_warmup": 3.02,
+    "s_per_batch_median": 58.8
+   },
+   "town15": {
+    "batches": 6,
+    "s_per_frame_incl_warmup": 5.13,
+    "s_per_batch_median": 99.7
+   },
+   "large_map_12_13": {
+    "batches": 22,
+    "s_per_frame_incl_warmup": 22.89,
+    "s_per_batch_median": 495.9
+   }
+  },
+  "gpu_hours": 24.8,
+  "wall_hours_2_gpus": 12.4
+ },
+ "code_sha256": {
+  "analyze_r2_lane.py": "baf1a88d39aa792a16ad0163d49d213727dc8de0563e7db8ccfeeace6a15d6fa",
+  "analyze_r2_stop.py": "259c98462dd26fa10765a6b8ddad1bc603459b835880b8531b5acc5687627dca",
+  "carla_r2.py": "a11573456475f319d800cbea107950fc58e1acda103aa7fd455847456025485f",
+  "design_r2_lane.py": "f1fdb6ba9ab21284b2b4647a6903f786c39b678c11b2274ab6740b6d5926b0c1",
+  "freeze_protocols_r2.py": "467e038cf4a7979808af79da3cffe39934c155752bfec6c47b41550844256f8e",
+  "plan_r2.py": "bcacd47de2e93142276e28aa2a98e8c58ae827cb052fe616ebb2b9877585701f",
+  "probe_r2.py": "3cd2e83a21dfea8305b672cb6569e8a50aea25a2952c7fab2daa82375c475747",
+  "r2_common.py": "08e85a82425fb086b7f1efda0c832b8fc4e082a64c96d8fbf1d965941b276578",
+  "recover_routes_r2.py": "34890db11a2c660f9d774d2776738d7a86ab73ee62317caae01fc24bd39a3be9",
+  "stop_inventory_r2.py": "fea0b43948b923c784e3c57117cb882cd1f4c9f8a54245f81448ceb26b76d14e"
+ }
+}

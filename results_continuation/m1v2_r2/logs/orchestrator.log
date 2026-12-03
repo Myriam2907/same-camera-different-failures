@@ -1,0 +1,27 @@
+[2026-11-19T16:56:29Z] STATUS stop_inventory offline OpenDRIVE STOP approaches: Town05 Town07 Town15 Town12 Town13 (CPU)
+[2026-11-19T16:56:29Z] START inv_Town12
+[2026-11-19T16:56:29Z] START inv_Town13
+[2026-11-19T16:56:31Z] END inv_Town12 rc=0
+[2026-11-19T16:56:31Z] END inv_Town13 rc=0
+[2026-11-19T16:57:12Z] STATUS probe large maps Town15, Town12, Town13 on gpu 0
+[2026-11-19T16:57:12Z] START probe
+[2026-11-19T17:24:56Z] END probe rc=0
+[2026-11-19T17:24:56Z] STATUS PHASE1_DONE inventory + probe; phase 2 (survey, screen) is a separate stage file
+[2026-11-19T17:25:04Z] STATUS stop_inventory offline OpenDRIVE STOP approaches (CPU)
+[2026-11-19T17:25:04Z] STATUS freeze_plan r2 diagnostic plan
+[2026-11-19T17:25:04Z] START plan
+[2026-11-19T17:25:05Z] END plan rc=0
+[2026-11-19T17:25:45Z] STATUS stop_gt gpu 0
+[2026-11-19T17:25:45Z] START stop_gt
+[2026-11-19T17:50:01Z] END stop_gt rc=0
+[2026-11-19T17:50:41Z] STATUS rendering A on gpu 0, B on gpu 1 (parallel): STOP P3/ALT/LM then lane G1
+[2026-11-19T17:50:41Z] START render_A
+[2026-11-19T17:50:41Z] START render_B
+[2026-11-19T21:17:15Z] END render_B rc=0
+[2026-11-19T21:19:07Z] END render_A rc=0
+[2026-11-19T21:19:07Z] STATUS analysis STOP gates + lane G1
+[2026-11-19T21:19:07Z] START analyze_stop
+[2026-11-19T21:19:14Z] END analyze_stop rc=1
+[2026-11-19T21:19:14Z] START analyze_lane
+[2026-11-19T21:20:12Z] END analyze_lane rc=0
+[2026-11-19T21:20:12Z] STATUS COMPLETED_WITH_ERRORS  analyze_stop

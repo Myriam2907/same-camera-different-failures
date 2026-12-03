@@ -1,0 +1,22 @@
+{
+ "source": "https://github.com/Myriam2907/same-camera-different-failures.git (repo origin) via Git LFS batch API",
+ "pointers_from": "git HEAD of ~/Do_with_collected_data/scdf (last commit touching file f9124e80), identical to working-tree pointer files",
+ "objects": [
+  {
+   "file": "stop_template.png",
+   "oid": "ae65261ea04fadc6a3c2f9f9e40250aeaa276a5c05ba5cde3797cc4b0ac68546",
+   "size_pointer": 10545,
+   "size_downloaded": 10545,
+   "sha256_downloaded": "ae65261ea04fadc6a3c2f9f9e40250aeaa276a5c05ba5cde3797cc4b0ac68546",
+   "match": true
+  },
+  {
+   "file": "stop_template_mask.png",
+   "oid": "2705dc3b47577218ea4de3dabf642580e51c95ec413509cda9a1b586d819dc5e",
+   "size_pointer": 435,
+   "size_downloaded": 435,
+   "sha256_downloaded": "2705dc3b47577218ea4de3dabf642580e51c95ec413509cda9a1b586d819dc5e",
+   "match": true
+  }
+ ]
+}

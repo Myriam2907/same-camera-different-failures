@@ -1,0 +1,173 @@
+{
+ "utc": "2026-11-20T20:27:28+00:00",
+ "stop_reason": "target_reached",
+ "n_encounters": 16,
+ "n_primary": 12,
+ "n_towns": 5,
+ "expansion_attempts": 11,
+ "rescreen": [
+  {
+   "unit": "LM_Town15_j1052",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j19625",
+   "class": "EXCLUDED"
+  },
+  {
+   "unit": "LM_Town12_j11369",
+   "class": "EXCLUDED"
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j5684",
+   "class": "EXCLUDED"
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j1541",
+   "class": "EXCLUDED"
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "class": "ROI_ONLY_CANDIDATE"
+  }
+ ],
+ "confirmatory_possible": true,
+ "encounters": [
+  {
+   "unit": "D2_Town05_j359",
+   "group": "P3",
+   "town": "Town05",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "D2_Town07_j260",
+   "group": "P3",
+   "town": "Town07",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "D2_Town07_j402",
+   "group": "P3",
+   "town": "Town07",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "ALT_Town05_j1930_s533",
+   "group": "ALT",
+   "town": "Town05",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town15_j1052",
+   "group": "LM_r2_rescreen",
+   "town": "Town15",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j5463",
+   "group": "LM_r2_rescreen",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j19359",
+   "group": "LM_r2_rescreen",
+   "town": "Town13",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j16147",
+   "group": "LM_r2_rescreen",
+   "town": "Town13",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j14758",
+   "group": "LM_r2_rescreen",
+   "town": "Town13",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j15988",
+   "group": "LM_expansion",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j15186",
+   "group": "LM_expansion",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j12673",
+   "group": "LM_expansion",
+   "town": "Town13",
+   "class": "ROI_ONLY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j8125",
+   "group": "LM_expansion",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town13_j11100",
+   "group": "LM_expansion",
+   "town": "Town13",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j7964",
+   "group": "LM_expansion",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  },
+  {
+   "unit": "LM_Town12_j7847",
+   "group": "LM_expansion",
+   "town": "Town12",
+   "class": "PRIMARY_CANDIDATE"
+  }
+ ],
+ "note": "screening only; no detector has been run. SG2 is applied blind during detector acquisition (not approved).",
+ "technical_exclusions": [
+  "LM_Town13_j4277"
+ ],
+ "n_technical_exclusions": 1,
+ "scientific_exclusions": [
+  "LM_Town12_j19625",
+  "LM_Town12_j11369",
+  "LM_Town12_j5684",
+  "LM_Town13_j1541",
+  "LM_Town13_j14111",
+  "LM_Town13_j3939",
+  "LM_Town12_j15094",
+  "LM_Town13_j6174"
+ ],
+ "n_scientific_exclusions": 8,
+ "n_expansion_attempts": 11,
+ "technical_failure_rate_expansion": 0.0,
+ "incident_I1_technical_attempts": {
+  "LM_Town13_j6174": [
+   {
+    "utc": "2026-11-20T05:58:13+00:00",
+    "step": "gt",
+    "detail": "hang: first unit on the CARLA server restarted after the LM_Town13_j4277 queue.Empty error; client 1200 s timeout -> std::terminate (rc -6). Attribution to j6174 vs the restart is uncertain; counted conservatively as attempt 1 (recorded before resume)."
+   }
+  ]
+ },
+ "incident_I1_note": "EXCLUDED_ONLINE_ERROR = technical (CARLA/sensor) failure, not a gate outcome; it still counts as an expansion attempt toward the cap exactly as in the frozen code"
+}

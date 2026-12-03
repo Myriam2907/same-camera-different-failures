@@ -1,0 +1,6 @@
+[2026-11-19T22:54:52Z] START orchestrator pid 4033949
+[2026-11-19T22:54:52Z] STATUS preflight verifying protocol/code sha256, seeded order reproduction (CPU)
+[2026-11-19T23:17:47Z] STOP screen relaunched (only waiting, 0 batches, no CARLA) to deploy nvidia-smi retry fix in v21_common.py; Lane untouched (already rendering with its GPU locks)
+[2026-11-19T23:17:47Z] START orchestrator pid 4178607
+[2026-11-19T23:17:47Z] STATUS preflight verifying protocol/code sha256, seeded order reproduction (CPU)
+[2026-11-20T05:58:11Z] STATUS COMPLETED_WITH_ERRORS driver rc=1 (see logs/driver.log); rerun this script to resume

@@ -1,0 +1,14 @@
+{
+ "rows_old": 1134,
+ "rows_matched": 1134,
+ "max_abs_diff_auroc": 1.1102230246251565e-16,
+ "max_abs_diff_auprc": 1.1102230246251565e-16,
+ "mahalanobis_ledoit_wolf_shrinkage_by_heldout_trial": {
+  "1": 0.01817945054153183,
+  "2": 0.01815375297042616,
+  "3": 0.01821117577969775,
+  "4": 0.018165155576308746,
+  "5": 0.01794453520860732
+ },
+ "PASS": false
+}

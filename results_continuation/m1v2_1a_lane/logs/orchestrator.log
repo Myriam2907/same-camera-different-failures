@@ -1,0 +1,10 @@
+[2026-11-20T20:16:59Z] START orchestrator pid 2471133
+[2026-11-20T20:16:59Z] STATUS preflight verifying amendment/code sha256, v2.1 manifest, preservation manifest (CPU)
+[2026-11-20T20:16:59Z] STATUS waiting_for_stop_screen STOP screen orchestrator still running (rendering - session B gpu 1: LM_Town13_j3939 fog60 (20/24)); recheck in 300 s
+[2026-11-20T20:21:59Z] STATUS waiting_for_stop_screen STOP screen orchestrator still running (rendering - session B gpu 1: LM_Town13_j6174 fog60 (24/24)); recheck in 300 s
+[2026-11-20T20:26:59Z] STATUS waiting_for_stop_screen STOP screen orchestrator still running (rendering - session A gpu 0: LM_Town13_j6174 fog60 (24/24)); recheck in 300 s
+[2026-11-20T20:31:59Z] STOP screen finished (stage COMPLETED); proceeding to GPU lock + idle checks
+[2026-11-20T20:31:59Z] STATUS queued workers A1 (gpu 0) and B->A2 (gpu 1) waiting for project GPU lock + idle GPU (3 checks)
+[2026-11-20T20:31:59Z] workers started: A1 pid 2500063, B pid 2500064
+[2026-11-21T01:48:42Z] workers finished rc A1=0 B=0
+[2026-11-21T01:50:34Z] STATUS COMPLETED 252/252 batches; L-G2 + S-INIT pass, no duplicates; see analysis/acquisition_checks.json (L-G3 label flips need inference: not run)

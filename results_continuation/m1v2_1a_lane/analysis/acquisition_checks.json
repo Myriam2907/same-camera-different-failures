@@ -1,0 +1,33 @@
+{
+ "utc": "2026-11-21T01:50:34+00:00",
+ "batches_done": 252,
+ "batches_total": 252,
+ "LG2_pass": true,
+ "LG2_failures": [],
+ "duplicates_or_unplanned": [],
+ "missing": [],
+ "stale_partial_dirs": [],
+ "SINIT": {
+  "batches": 252,
+  "max_abs_diff_s": 0.05000000074505806,
+  "elapsed_range": [
+   0.05000000074505806,
+   0.10000000149011612
+  ],
+  "first_render_frame_offset_unique": [
+   123
+  ],
+  "pass": true
+ },
+ "LG3_pixel_pairs": 56,
+ "LG3_pixel_pairs_pass": 56,
+ "LG3_pixel_routes_failing": [],
+ "LG3_pixel_fail_share": 0.0,
+ "stopping_rule_gt25pct_fail_triggered_pixel_only": false,
+ "LG6_provisional_pixel_only": {
+  "primary_routes_remaining": 22,
+  "towns": 6,
+  "met": true
+ },
+ "note": "PROVISIONAL: L-G3 also requires per-model label flips <= 1 % of eligible cells and <= 5 % of failure cells (needs inference on session A/B fog 0/60; not run, awaiting approval). L-G4/L-G5 need inference as well."
+}

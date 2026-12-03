@@ -1,0 +1,3 @@
+model,frames,cand_in_median,cand_in_max,kept_median,frames_with_suppression,frames_min_rel_margin_lt_1e-3,frames_min_rel_margin_lt_1e-5,overall_min_rel_margin,frames_with_tied_scores
+clrnet,3045,12.0,15,4.0,3045,0,0,0.0786463967347756,0
+laneatt,3045,18.0,25,4.0,3045,0,0,0.52466943359375,573

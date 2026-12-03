@@ -1,0 +1,6 @@
+[2026-11-21T17:25:02Z] START orchestrator pid 671918
+[2026-11-21T17:25:02Z] STATUS preflight amendment/code/encounter-list sha, frozen acquisition poses (CPU)
+[2026-11-21T17:25:02Z] STATUS queued workers A1 (gpu 0) and B->A2 (gpu 1) waiting for project GPU lock + idle GPU (3 checks)
+[2026-11-21T17:25:02Z] workers started: A1 pid 672023, B pid 672024
+[2026-11-22T01:49:30Z] workers finished rc A1=0 B=0
+[2026-11-22T01:50:08Z] STATUS COMPLETED_WITH_ERRORS worker A1 rc=0, B rc=0, check rc=3; inspect logs before any rerun

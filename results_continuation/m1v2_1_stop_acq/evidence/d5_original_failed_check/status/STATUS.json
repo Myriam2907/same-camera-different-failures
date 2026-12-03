@@ -1,0 +1,1 @@
+{"utc": "2026-11-22T01:50:08Z", "stage": "COMPLETED_WITH_ERRORS", "detail": "worker A1 rc=0, B rc=0, check rc=3; inspect logs before any rerun", "orchestrator_pid": 671918}

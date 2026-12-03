@@ -1,0 +1,12 @@
+2026-11-23T17:33:49Z
+    PID    PPID USER                      STARTED     ELAPSED CMD
+3417593       1 user1    Wed Nov 18 00:46:36 2026  5-16:47:12 bash -c while pgrep -f scdf_pilot_worker >/dev/null; do nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv,noheader; sleep 15; done
+pilot workers (excluding the loop itself):
+none
+open handles on gpu_samples.csv:
+sleep      795900                                 user1    1w      REG              252,0  2734187 115373040 /home/user1/Do_with_collected_data/scdf/results_continuation/m1_lane_pilot/logs/gpu_samples.csv
+sleep      795900                                 user1    2w      REG              252,0  2734187 115373040 /home/user1/Do_with_collected_data/scdf/results_continuation/m1_lane_pilot/logs/gpu_samples.csv
+bash      3417593                                 user1    1w      REG              252,0  2734187 115373040 /home/user1/Do_with_collected_data/scdf/results_continuation/m1_lane_pilot/logs/gpu_samples.csv
+bash      3417593                                 user1    2w      REG              252,0  2734187 115373040 /home/user1/Do_with_collected_data/scdf/results_continuation/m1_lane_pilot/logs/gpu_samples.csv
+code references:
+none

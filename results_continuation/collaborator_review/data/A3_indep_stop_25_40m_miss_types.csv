@@ -1,0 +1,5 @@
+detector,op,frames_25_40m,misses,miss_no_accepted_box,miss_with_box_present
+rfdetr,fpb_0.05,826,184,182,2
+rfdetr,original,826,36,31,5
+yolo,fpb_0.05,826,28,28,0
+yolo,original,826,32,32,0

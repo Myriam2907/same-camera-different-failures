@@ -1,0 +1,7 @@
+{
+  "v1": "server_v1",
+  "v2": "server_v2",
+  "v2_sens": "server_v2_sens_aspect",
+  "label": "server_v2 = POST-HOC eligibility correction",
+  "evidence": "development scene only; no independent validation"
+}

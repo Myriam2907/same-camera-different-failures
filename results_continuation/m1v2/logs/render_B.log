@@ -1,0 +1,15 @@
+[2026-11-18T23:38:20+00:00] session B: 14/14 batches to render on gpu 1
+[2026-11-18T23:41:19+00:00] done lane P_straight_Town06 fog0 session B: 50 frames, 170 s
+[2026-11-18T23:43:35+00:00] done lane P_straight_Town06 fog60 session B: 50 frames, 136 s
+[2026-11-18T23:46:17+00:00] done lane P_curve_Town04 fog0 session B: 50 frames, 161 s
+[2026-11-18T23:48:24+00:00] done lane P_curve_Town04 fog60 session B: 50 frames, 128 s
+[2026-11-18T23:50:59+00:00] done lane P_strong_curve_Town05 fog0 session B: 50 frames, 155 s
+[2026-11-18T23:52:57+00:00] done lane P_strong_curve_Town05 fog60 session B: 50 frames, 118 s
+[2026-11-18T23:55:22+00:00] done lane P_junction_approach_Town03 fog0 session B: 50 frames, 144 s
+[2026-11-18T23:57:18+00:00] done lane P_junction_approach_Town03 fog60 session B: 50 frames, 117 s
+[2026-11-19T00:00:09+00:00] done lane P_curve_Town07 fog0 session B: 50 frames, 171 s
+[2026-11-19T00:02:06+00:00] done lane P_curve_Town07 fog60 session B: 50 frames, 117 s
+[2026-11-19T00:08:01+00:00] done stop S_Town05_j2062 fog0 session B: 110 frames, 355 s
+[2026-11-19T00:12:36+00:00] done stop S_Town05_j2062 fog60 session B: 110 frames, 275 s
+[2026-11-19T00:19:26+00:00] done stop S_Town07_j169 fog0 session B: 105 frames, 410 s
+[2026-11-19T00:24:14+00:00] done stop S_Town07_j169 fog60 session B: 105 frames, 288 s

@@ -1,0 +1,178 @@
+{
+ "gpu": "NVIDIA H200 NVL",
+ "torch": "2.1.2+cu121",
+ "clrnet": {
+  "frames": 305,
+  "identical_keep_order": 305,
+  "identical_keep_set": 305,
+  "differences": [],
+  "n_diff": 0
+ },
+ "laneatt": {
+  "frames": 305,
+  "identical_keep_order": 292,
+  "identical_keep_set": 292,
+  "differences": [
+   {
+    "frame": "0_4_60",
+    "cpu": [
+     4,
+     2,
+     13
+    ],
+    "cuda": [
+     4,
+     2,
+     14
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "30_5_53",
+    "cpu": [
+     2,
+     10,
+     15,
+     18
+    ],
+    "cuda": [
+     2,
+     10,
+     16,
+     18
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "30_5_63",
+    "cpu": [
+     3,
+     8,
+     15,
+     12
+    ],
+    "cuda": [
+     3,
+     8,
+     15,
+     13
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "45_1_66",
+    "cpu": [
+     2,
+     4,
+     16,
+     14
+    ],
+    "cuda": [
+     2,
+     4,
+     16,
+     13
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "45_2_69",
+    "cpu": [
+     3,
+     7,
+     16,
+     13
+    ],
+    "cuda": [
+     3,
+     7,
+     16,
+     12
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "45_3_62",
+    "cpu": [
+     2,
+     4,
+     15,
+     13
+    ],
+    "cuda": [
+     2,
+     4,
+     15,
+     12
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "45_5_68",
+    "cpu": [
+     6,
+     9,
+     18,
+     14
+    ],
+    "cuda": [
+     6,
+     9,
+     18,
+     15
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "60_3_67",
+    "cpu": [
+     3,
+     7,
+     15,
+     11
+    ],
+    "cuda": [
+     3,
+     7,
+     15,
+     12
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "60_4_70",
+    "cpu": [
+     6,
+     9,
+     14,
+     19
+    ],
+    "cuda": [
+     6,
+     9,
+     15,
+     19
+    ],
+    "max_box_diff_of_swapped": 0.0
+   },
+   {
+    "frame": "75_3_62",
+    "cpu": [
+     4,
+     2,
+     11,
+     14
+    ],
+    "cuda": [
+     4,
+     2,
+     12,
+     14
+    ],
+    "max_box_diff_of_swapped": 0.0
+   }
+  ],
+  "n_diff": 13
+ },
+ "max_mem_mb": 0.01123046875
+}

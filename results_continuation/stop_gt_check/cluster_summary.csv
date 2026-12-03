@@ -1,0 +1,6 @@
+cluster,boxes_with_real_image,datasets,sample_range
+centre x600-720 (original thr 0.043),3867,15,40-142
+centre x600-720 (fpb0.05 thr 0.292),54,12,84-103
+left x160-280 (thr 0.292),183,31,121-130
+far left x0-120 (thr 0.292),35,30,132-140
+left x480-560 (original thr),957,35,27-142

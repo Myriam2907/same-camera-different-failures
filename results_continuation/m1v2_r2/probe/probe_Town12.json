@@ -1,0 +1,312 @@
+{
+ "town": "Town12",
+ "utc": "2026-11-19T17:00:41+00:00",
+ "load_s": 18.0,
+ "get_map_s": 2.8,
+ "stop_actors": 609,
+ "signs_level_bbs_initial": 40,
+ "landmarks_206": 1378,
+ "samples": [
+  {
+   "stop_actor": 626,
+   "actor_xyz": [
+    1384.0029296875,
+    2191.1650390625,
+    364.655029296875
+   ],
+   "trigger_xyz": [
+    1382.172119140625,
+    2194.071533203125,
+    362.4762878417969
+   ],
+   "wp": [
+    911,
+    -1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 818,
+     "nearest_sign_box_to_trigger_m": 3.86,
+     "sign_px": 6107
+    },
+    {
+     "tick": 60,
+     "level_bbs": 818,
+     "nearest_sign_box_to_trigger_m": 3.86,
+     "sign_px": 6107
+    },
+    {
+     "tick": 120,
+     "level_bbs": 818,
+     "nearest_sign_box_to_trigger_m": 3.86,
+     "sign_px": 6107
+    },
+    {
+     "tick": 200,
+     "level_bbs": 818,
+     "nearest_sign_box_to_trigger_m": 3.86,
+     "sign_px": 6107
+    },
+    {
+     "tick": 300,
+     "level_bbs": 818,
+     "nearest_sign_box_to_trigger_m": 3.86,
+     "sign_px": 6107
+    }
+   ]
+  },
+  {
+   "stop_actor": 462,
+   "actor_xyz": [
+    2651.2890625,
+    2399.5400390625,
+    360.3062438964844
+   ],
+   "trigger_xyz": [
+    2653.133544921875,
+    2396.430419921875,
+    358.0564270019531
+   ],
+   "wp": [
+    400,
+    -1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 746,
+     "nearest_sign_box_to_trigger_m": 5.48,
+     "sign_px": 4134
+    },
+    {
+     "tick": 60,
+     "level_bbs": 746,
+     "nearest_sign_box_to_trigger_m": 5.48,
+     "sign_px": 4134
+    },
+    {
+     "tick": 120,
+     "level_bbs": 746,
+     "nearest_sign_box_to_trigger_m": 5.48,
+     "sign_px": 4134
+    },
+    {
+     "tick": 200,
+     "level_bbs": 746,
+     "nearest_sign_box_to_trigger_m": 5.48,
+     "sign_px": 4134
+    },
+    {
+     "tick": 300,
+     "level_bbs": 746,
+     "nearest_sign_box_to_trigger_m": 5.48,
+     "sign_px": 4134
+    }
+   ]
+  },
+  {
+   "stop_actor": 374,
+   "actor_xyz": [
+    255.69911193847656,
+    5413.15283203125,
+    369.1600646972656
+   ],
+   "trigger_xyz": [
+    263.61712646484375,
+    5412.33984375,
+    366.7762756347656
+   ],
+   "wp": [
+    635,
+    -1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 1139,
+     "nearest_sign_box_to_trigger_m": 8.17,
+     "sign_px": 6421
+    },
+    {
+     "tick": 60,
+     "level_bbs": 1139,
+     "nearest_sign_box_to_trigger_m": 8.17,
+     "sign_px": 6421
+    },
+    {
+     "tick": 120,
+     "level_bbs": 1139,
+     "nearest_sign_box_to_trigger_m": 8.17,
+     "sign_px": 6421
+    },
+    {
+     "tick": 200,
+     "level_bbs": 1139,
+     "nearest_sign_box_to_trigger_m": 8.17,
+     "sign_px": 6421
+    },
+    {
+     "tick": 300,
+     "level_bbs": 1139,
+     "nearest_sign_box_to_trigger_m": 8.17,
+     "sign_px": 6421
+    }
+   ]
+  },
+  {
+   "stop_actor": 355,
+   "actor_xyz": [
+    -1383.9180908203125,
+    5326.90673828125,
+    376.8144836425781
+   ],
+   "trigger_xyz": [
+    -1389.603759765625,
+    5323.15478515625,
+    374.4222717285156
+   ],
+   "wp": [
+    201,
+    -1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 769,
+     "nearest_sign_box_to_trigger_m": 8.01,
+     "sign_px": 10335
+    },
+    {
+     "tick": 60,
+     "level_bbs": 757,
+     "nearest_sign_box_to_trigger_m": 8.01,
+     "sign_px": 10335
+    },
+    {
+     "tick": 120,
+     "level_bbs": 757,
+     "nearest_sign_box_to_trigger_m": 8.01,
+     "sign_px": 10335
+    },
+    {
+     "tick": 200,
+     "level_bbs": 757,
+     "nearest_sign_box_to_trigger_m": 8.01,
+     "sign_px": 10335
+    },
+    {
+     "tick": 300,
+     "level_bbs": 757,
+     "nearest_sign_box_to_trigger_m": 8.01,
+     "sign_px": 10335
+    }
+   ]
+  },
+  {
+   "stop_actor": 261,
+   "actor_xyz": [
+    2390.557861328125,
+    1843.18798828125,
+    357.1794128417969
+   ],
+   "trigger_xyz": [
+    2388.70654296875,
+    1846.2498779296875,
+    354.6601257324219
+   ],
+   "wp": [
+    1140,
+    1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 682,
+     "nearest_sign_box_to_trigger_m": 5.66,
+     "sign_px": 4276
+    },
+    {
+     "tick": 60,
+     "level_bbs": 680,
+     "nearest_sign_box_to_trigger_m": 5.66,
+     "sign_px": 4276
+    },
+    {
+     "tick": 120,
+     "level_bbs": 664,
+     "nearest_sign_box_to_trigger_m": 5.66,
+     "sign_px": 4276
+    },
+    {
+     "tick": 200,
+     "level_bbs": 664,
+     "nearest_sign_box_to_trigger_m": 5.66,
+     "sign_px": 4276
+    },
+    {
+     "tick": 300,
+     "level_bbs": 664,
+     "nearest_sign_box_to_trigger_m": 5.66,
+     "sign_px": 4276
+    }
+   ]
+  },
+  {
+   "stop_actor": 249,
+   "actor_xyz": [
+    -3427.40185546875,
+    1816.461669921875,
+    350.89202880859375
+   ],
+   "trigger_xyz": [
+    -3424.615966796875,
+    1830.931640625,
+    348.59375
+   ],
+   "wp": [
+    279,
+    1,
+    false
+   ],
+   "trace": [
+    {
+     "tick": 30,
+     "level_bbs": 119,
+     "nearest_sign_box_to_trigger_m": 6.35,
+     "sign_px": 2768
+    },
+    {
+     "tick": 60,
+     "level_bbs": 116,
+     "nearest_sign_box_to_trigger_m": 6.35,
+     "sign_px": 2768
+    },
+    {
+     "tick": 120,
+     "level_bbs": 116,
+     "nearest_sign_box_to_trigger_m": 6.35,
+     "sign_px": 2768
+    },
+    {
+     "tick": 200,
+     "level_bbs": 116,
+     "nearest_sign_box_to_trigger_m": 6.35,
+     "sign_px": 2768
+    },
+    {
+     "tick": 300,
+     "level_bbs": 116,
+     "nearest_sign_box_to_trigger_m": 6.35,
+     "sign_px": 2768
+    }
+   ]
+  }
+ ],
+ "ok": true
+}

@@ -1,0 +1,23 @@
+{
+ "model": "yolo26s.pt",
+ "feature": "C2PSA (layer 10) GAP",
+ "logits": "Detect.cv3 per-scale class logits",
+ "stop_class_index": 11,
+ "predict_args": {
+  "imgsz": 1280,
+  "conf": 0.001,
+  "iou": 0.7,
+  "classes": [
+   11
+  ],
+  "max_det": 50,
+  "device": "cpu",
+  "verbose": false
+ },
+ "frames": 3045,
+ "device": "cpu",
+ "seconds": 270.4,
+ "torch": "2.11.0+cu128",
+ "hook_check_max_abs(sigmoid(top STOP logit) - max STOP box conf)": 0.01894973637536168
+}
+rc=0
